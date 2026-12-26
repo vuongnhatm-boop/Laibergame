@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Laiber Football Manager — Quản lí đội bóng sân 11</title>
 <meta name="description" content="Game quản lí đội bóng đá sân 11: đội hình, chiến thuật, chuyển nhượng, huấn luyện, mô phỏng trận đấu và mùa giải.">
 <style>/* ============================================================
@@ -2530,5 +2530,18 @@ body.forceLandscape .commentary{max-height:150px}
 })();
 </script>
 <!-- /LAIBER LANDSCAPE v1 -->
-<a href="/" aria-label="Về LaiberGame" style="position:fixed;top:10px;left:10px;z-index:2147482000;background:rgba(6,14,30,.72);color:#fff;text-decoration:none;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)">← LaiberGame</a></body>
+<a href="/" aria-label="Về LaiberGame" style="position:fixed;top:10px;left:10px;z-index:2147482000;background:rgba(6,14,30,.72);color:#fff;text-decoration:none;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)">← LaiberGame</a>
+<!-- LaiberGame: khoa phong to thu nho -->
+<style>html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}canvas,button{touch-action:none}</style>
+<script>
+(function(){
+ ['gesturestart','gesturechange','gestureend'].forEach(function(t){addEventListener(t,function(e){e.preventDefault()},{passive:false})});
+ addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+ var last=0;
+ addEventListener('touchend',function(e){var n=Date.now();if(n-last<320)e.preventDefault();last=n},{passive:false});
+ addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
+ addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()});
+})();
+</script>
+</body>
 </html>

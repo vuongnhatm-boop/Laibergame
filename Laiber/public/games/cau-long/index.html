@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Laiber Badminton — Cầu lông 3D</title>
 <meta name="description" content="Game cầu lông 3D đôi 2v2 chơi trên trình duyệt, tối ưu điện thoại và máy tính.">
 <script>window.LBW=function(){return document.body&&document.body.classList.contains('forceLandscape')?innerHeight:innerWidth};
@@ -1036,5 +1036,18 @@ body.forceLandscape #btnPlay{margin-top:12px;padding:12px}
 })();
 </script>
 <!-- /LAIBER LANDSCAPE v1 -->
-<a href="/" aria-label="Về LaiberGame" style="position:fixed;top:10px;left:10px;z-index:2147482000;background:rgba(6,14,30,.72);color:#fff;text-decoration:none;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)">← LaiberGame</a></body>
+<a href="/" aria-label="Về LaiberGame" style="position:fixed;top:10px;left:10px;z-index:2147482000;background:rgba(6,14,30,.72);color:#fff;text-decoration:none;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)">← LaiberGame</a>
+<!-- LaiberGame: khoa phong to thu nho -->
+<style>html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}canvas,button{touch-action:none}</style>
+<script>
+(function(){
+ ['gesturestart','gesturechange','gestureend'].forEach(function(t){addEventListener(t,function(e){e.preventDefault()},{passive:false})});
+ addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+ var last=0;
+ addEventListener('touchend',function(e){var n=Date.now();if(n-last<320)e.preventDefault();last=n},{passive:false});
+ addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
+ addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()});
+})();
+</script>
+</body>
 </html>

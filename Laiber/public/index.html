@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#060d1f">
 <title>LaiberGame — Chơi game ngay trên trình duyệt</title>
 <meta name="description" content="LaiberGame: jet ski sóng lớn, cầu lông 3D, quản lí đội bóng sân 11. Chơi ngay trên điện thoại và máy tính, xoay ngang để chơi đẹp nhất.">
@@ -112,5 +112,18 @@ footer{margin-top:44px;padding:26px 20px 34px;border-top:1px solid rgba(255,255,
   <b style="color:#c7d8f5">LaiberGame</b> · Game chạy trực tiếp trên trình duyệt, tiến trình lưu trên thiết bị của bạn.<br>
   Mẹo: xoay ngang điện thoại và bật toàn màn hình để chơi đẹp nhất.
 </footer>
+
+<!-- LaiberGame: khoa phong to thu nho -->
+<style>html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}canvas,button{touch-action:none}</style>
+<script>
+(function(){
+ ['gesturestart','gesturechange','gestureend'].forEach(function(t){addEventListener(t,function(e){e.preventDefault()},{passive:false})});
+ addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+ var last=0;
+ addEventListener('touchend',function(e){var n=Date.now();if(n-last<320)e.preventDefault();last=n},{passive:false});
+ addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
+ addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()});
+})();
+</script>
 </body>
 </html>
