@@ -20,13 +20,13 @@ app.use((req, res, next) => {
   res.setHeader('Content-Security-Policy', (isGamePage ? [
     "default-src 'self'",
     "img-src 'self' data: blob: https:",
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
     "font-src 'self' data: https://fonts.gstatic.com",
-    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://accounts.google.com",
     "media-src 'self' data: blob:",
     "worker-src 'self' blob:",
     "frame-src 'self' https: http:",
-    "connect-src 'self' https://cdn.jsdelivr.net",
+    "connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com",
     "base-uri 'self'",
     "form-action 'self'",
   ] : [

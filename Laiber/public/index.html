@@ -113,6 +113,166 @@ footer{margin-top:44px;padding:26px 20px 34px;border-top:1px solid rgba(255,255,
   Mẹo: xoay ngang điện thoại và bật toàn màn hình để chơi đẹp nhất.
 </footer>
 
+<!-- LaiberGame: dang nhap Google that + lich su choi -->
+<style>
+.lg-auth{margin-left:6px;display:flex;align-items:center;gap:8px;position:relative}
+.lg-gbtn{display:flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:#fff;color:#1f2937;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.lg-gbtn:hover{filter:brightness(.96)}
+.lg-user{display:flex;align-items:center;gap:9px;padding:5px 14px 5px 5px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#eef4ff;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;max-width:220px}
+.lg-user img{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#334155}
+.lg-user span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:240px;background:#0b1730;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px;box-shadow:0 18px 44px rgba(0,0,0,.5);z-index:80}
+.lg-menu .em{color:#93a9cf;font-size:13px;word-break:break-all;margin:2px 0 10px}
+.lg-menu button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#eef4ff;font-size:14.5px;font-weight:650;cursor:pointer;font-family:inherit}
+.lg-menu button:hover{background:rgba(255,255,255,.09)}
+.lg-hist{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:18px}
+.lg-hist .row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.07)}
+.lg-hist .row:last-child{border-bottom:0}
+.lg-hist .ic{font-size:24px}
+.lg-hist .nm{font-weight:800;font-size:15.5px}
+.lg-hist .mt{color:#93a9cf;font-size:13px;margin-top:2px}
+.lg-hist .ct{margin-left:auto;background:rgba(56,189,248,.16);color:#7dd3fc;font-weight:800;font-size:13px;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.lg-hist .empty{color:#93a9cf;font-size:14.5px;line-height:1.6}
+.lg-clear{margin-left:auto;padding:8px 14px;border-radius:999px;border:1px solid rgba(248,113,113,.45);background:transparent;color:#fca5a5;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit}
+.lg-modal{position:fixed;inset:0;z-index:120;background:rgba(2,6,18,.78);display:flex;align-items:center;justify-content:center;padding:18px}
+.lg-box{max-width:560px;width:100%;max-height:92vh;overflow:auto;background:#0b1730;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px;color:#eef4ff}
+.lg-box h3{font-size:21px;margin-bottom:10px}
+.lg-box p,.lg-box li{color:#b9cdf2;font-size:14.5px;line-height:1.65}
+.lg-box ol{padding-left:20px;margin:10px 0}
+.lg-box code{background:rgba(255,255,255,.1);padding:2px 7px;border-radius:6px;font-size:13px;word-break:break-all}
+.lg-box a{color:#38bdf8;font-weight:700;text-decoration:underline}
+.lg-box input{width:100%;margin:12px 0 6px;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#060d1f;color:#fff;font-size:14px;font-family:inherit}
+.lg-box .acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.lg-box .save{flex:1;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,#34d399,#38bdf8);color:#04121f;font-weight:850;font-size:15px;cursor:pointer;font-family:inherit}
+.lg-box .close{padding:13px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#eef4ff;font-weight:700;cursor:pointer;font-family:inherit}
+.lg-err{color:#fca5a5;font-size:13.5px;min-height:18px}
+@media(max-width:560px){.lg-auth{margin-left:auto}.lg-gbtn{padding:8px 12px;font-size:13.5px}.lg-user{max-width:170px}}
+</style>
+<script>
+(function(){
+'use strict';
+/* ===== CAU HINH DANG NHAP GOOGLE =====
+   Dan OAuth Client ID (Web application) vao day, hoac dan trong giao dien cai dat tren hub.
+   Client ID la ma cong khai, KHONG phai secret. Tuyet doi khong dan client secret vao day. */
+var GOOGLE_CLIENT_ID = '';
+var K_CID='laibergame_google_client_id', K_PROFILE='laibergame_profile';
+var GAMES={'/games/jet-ski/':['🌊','Jet Ski — Sóng Lớn'],'/games/cau-long/':['🏸','Cầu lông 3D'],'/games/quan-li-bong-da/':['⚽','Quản lí bóng đá sân 11'],'/kho.html':['📦','Kho game cộng đồng']};
+function $(s){return document.querySelector(s)}
+function clientId(){try{return (localStorage.getItem(K_CID)||GOOGLE_CLIENT_ID||'').trim()}catch(e){return GOOGLE_CLIENT_ID}}
+function profile(){try{return JSON.parse(localStorage.getItem(K_PROFILE)||'null')}catch(e){return null}}
+function histKey(){var p=profile();return 'laibergame_history_'+(p&&p.sub?p.sub:'guest')}
+function history(){try{return JSON.parse(localStorage.getItem(histKey())||'[]')}catch(e){return[]}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function rel(ts){var d=Date.now()-ts;if(d<6e4)return'vừa xong';if(d<36e5)return Math.floor(d/6e4)+' phút trước';if(d<864e5)return Math.floor(d/36e5)+' giờ trước';return new Date(ts).toLocaleDateString('vi-VN')+' '+new Date(ts).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}
+
+/* --- Lich su choi --- */
+function renderHistory(){
+  var host=$('#lgHistory');if(!host)return;
+  var p=profile(),h=history();
+  var counts={},last={};
+  h.forEach(function(e){counts[e.path]=(counts[e.path]||0)+1;if(!last[e.path]||e.ts>last[e.path])last[e.path]=e.ts});
+  var paths=Object.keys(last).sort(function(a,b){return last[b]-last[a]});
+  var head='<div class="sec" style="margin-top:38px"><h2>🕘 Lịch sử chơi</h2><span>'+(p?'của '+esc(p.name||p.email||'bạn'):'khách — đăng nhập Google để gắn với tài khoản')+' · lưu trên thiết bị này</span>'+(h.length?'<button class="lg-clear" id="lgClearHist">Xóa lịch sử</button>':'')+'</div>';
+  var body;
+  if(!paths.length){body='<div class="lg-hist"><div class="empty">Chưa chơi game nào. Bấm <b>▶ Chơi ngay</b> ở một game phía trên, lịch sử sẽ hiện ở đây.</div></div>'}
+  else{body='<div class="lg-hist">'+paths.map(function(path){var g=GAMES[path]||['🎮',path];return '<div class="row"><div class="ic">'+g[0]+'</div><div><div class="nm">'+esc(g[1])+'</div><div class="mt">Chơi gần nhất: '+rel(last[path])+'</div></div><div class="ct">'+counts[path]+' lần</div><a href="'+esc(path)+'" style="font-weight:800;color:#38bdf8">Chơi tiếp →</a></div>'}).join('')+'</div>'}
+  host.innerHTML=head+body;
+  var clr=$('#lgClearHist');
+  if(clr)clr.onclick=function(){if(confirm('Xóa toàn bộ lịch sử chơi trên thiết bị này?')){try{localStorage.removeItem(histKey())}catch(e){}renderHistory()}};
+  bindPlayLinks();
+}
+function bindPlayLinks(){
+  document.querySelectorAll('a[href^="/games/"],a[href="/kho.html"]').forEach(function(a){
+    if(a.dataset.lgBound)return;a.dataset.lgBound='1';
+    a.addEventListener('click',function(){
+      try{var path=new URL(a.href).pathname;if(!GAMES[path])return;var h=history();h.push({path:path,ts:Date.now()});if(h.length>300)h=h.slice(-300);localStorage.setItem(histKey(),JSON.stringify(h))}catch(e){}
+    });
+  });
+}
+
+/* --- Dang nhap Google --- */
+function decodeJwt(t){var p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');while(p.length%4)p+='=';return JSON.parse(decodeURIComponent(escape(atob(p))))}
+function onCredential(resp){
+  try{
+    var c=decodeJwt(resp.credential);
+    if(c.aud!==clientId())throw new Error('aud');
+    if(c.exp&&c.exp*1000<Date.now())throw new Error('exp');
+    localStorage.setItem(K_PROFILE,JSON.stringify({sub:c.sub,name:c.name||'',email:c.email||'',picture:c.picture||'',loginAt:Date.now()}));
+  }catch(e){alert('Đăng nhập Google chưa thành công, bạn thử lại nhé.')}
+  renderAuth();renderHistory();
+}
+function loadGsi(cb){
+  if(window.google&&google.accounts&&google.accounts.id)return cb();
+  var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.defer=true;
+  s.onload=cb;s.onerror=function(){renderAuth(true)};
+  document.head.appendChild(s);
+}
+function gLogo(){return '<svg width="19" height="19" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>'}
+function renderAuth(gsiFailed){
+  var host=$('#lgAuth');if(!host)return;
+  var p=profile();
+  if(p){
+    host.innerHTML='<button class="lg-user" id="lgUserBtn"><img src="'+esc(p.picture||'')+'" alt="" referrerpolicy="no-referrer"><span>'+esc(p.name||p.email||'Người chơi')+'</span>▾</button>';
+    $('#lgUserBtn').onclick=function(){
+      var old=$('#lgMenu');if(old){old.remove();return}
+      var m=document.createElement('div');m.className='lg-menu';m.id='lgMenu';
+      m.innerHTML='<b>'+esc(p.name||'')+'</b><div class="em">'+esc(p.email||'')+'</div><button id="lgLogout">Đăng xuất</button><button id="lgSettings">⚙️ Cài đặt đăng nhập Google</button>';
+      host.appendChild(m);
+      $('#lgLogout').onclick=function(){try{localStorage.removeItem(K_PROFILE);if(window.google&&google.accounts)google.accounts.id.disableAutoSelect()}catch(e){}renderAuth();renderHistory()};
+      $('#lgSettings').onclick=function(){m.remove();openSetup()};
+    };
+    return;
+  }
+  var cid=clientId();
+  if(cid&&!gsiFailed){
+    host.innerHTML='<div id="lgGsiBtn"></div>';
+    loadGsi(function(){
+      try{
+        google.accounts.id.initialize({client_id:cid,callback:onCredential,auto_select:false,cancel_on_tap_outside:true});
+        google.accounts.id.renderButton($('#lgGsiBtn'),{type:'standard',theme:'filled_black',size:'large',shape:'pill',text:'signin_with',locale:'vi'});
+        google.accounts.id.prompt();
+      }catch(e){renderAuth(true)}
+    });
+  }else{
+    host.innerHTML='<button class="lg-gbtn" id="lgLoginBtn">'+gLogo()+'Đăng nhập Google</button>';
+    $('#lgLoginBtn').onclick=openSetup;
+  }
+}
+function openSetup(){
+  var old=$('#lgModal');if(old)old.remove();
+  var m=document.createElement('div');m.className='lg-modal';m.id='lgModal';
+  m.innerHTML='<div class="lg-box"><h3>'+gLogo()+' Đăng nhập Google thật</h3>'
+    +'<p>LaiberGame dùng đăng nhập chính thức của Google. Chỉ cần tạo <b>OAuth Client ID</b> một lần trong tài khoản Google của bạn:</p>'
+    +'<ol><li>Mở <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console → Credentials</a>, tạo project nếu chưa có.</li>'
+    +'<li>Bấm <b>Create credentials → OAuth client ID</b>, chọn <b>Web application</b>. Nếu Google hỏi màn hình đồng ý (OAuth consent screen), chọn <b>External</b> và điền tên app <b>LaiberGame</b>.</li>'
+    +'<li>Ở mục <b>Authorized JavaScript origins</b>, thêm đúng địa chỉ: <code>https://laibergame.vercel.app</code></li>'
+    +'<li>Bấm <b>Create</b>, copy <b>Client ID</b> (dạng <code>....apps.googleusercontent.com</code>) rồi dán vào ô dưới đây.</li></ol>'
+    +'<p>Client ID là mã công khai, dán vào đây an toàn. <b>Không</b> dán Client secret. Lịch sử chơi lưu trên thiết bị này, chưa đồng bộ đám mây.</p>'
+    +'<input id="lgCidInput" placeholder="Dán Client ID vào đây" value="'+esc(clientId())+'" autocomplete="off" spellcheck="false">'
+    +'<div class="lg-err" id="lgCidErr"></div>'
+    +'<div class="acts"><button class="save" id="lgCidSave">Lưu và đăng nhập</button><button class="close" id="lgCidClose">Để sau</button></div></div>';
+  document.body.appendChild(m);
+  $('#lgCidClose').onclick=function(){m.remove()};
+  m.addEventListener('click',function(e){if(e.target===m)m.remove()});
+  $('#lgCidSave').onclick=function(){
+    var v=$('#lgCidInput').value.trim();
+    if(!/^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$/i.test(v)){$('#lgCidErr').textContent='Client ID chưa đúng dạng ....apps.googleusercontent.com, bạn kiểm tra lại nhé.';return}
+    try{localStorage.setItem(K_CID,v)}catch(e){}
+    m.remove();renderAuth();
+  };
+}
+document.addEventListener('click',function(e){var m=$('#lgMenu');if(m&&!e.target.closest('#lgAuth'))m.remove()});
+function init(){
+  var nav=document.querySelector('.top nav');
+  if(nav){var d=document.createElement('div');d.className='lg-auth';d.id='lgAuth';nav.parentNode.insertBefore(d,nav.nextSibling)}
+  var main=document.querySelector('main.wrap');
+  if(main){var h=document.createElement('div');h.id='lgHistory';var them=$('#them');if(them)main.insertBefore(h,them);else main.appendChild(h)}
+  renderAuth();renderHistory();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
 <!-- LaiberGame: khoa phong to thu nho -->
 <style>html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}canvas,button{touch-action:none}</style>
 <script>
