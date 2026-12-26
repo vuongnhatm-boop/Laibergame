@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Laiber Football Manager — Quản lí đội bóng sân 11</title>
 <meta name="description" content="Game quản lí bóng đá: 6 giải thật (Premier League, La Liga, Bundesliga, Serie A, Ligue 1, V.League 1), đội hình, chuyển nhượng, huấn luyện và trận đấu 3D.">
-<meta name="laiber-build" content="laiber-fm-v2-4e371bcb7101-3d">
+<meta name="laiber-build" content="laiber-fm-v2-2f3bc9a641aa-3d">
 <style>/* ============================================================
    LAIBER FOOTBALL MANAGER — UI
    Một file CSS, tiếng Việt, nền tối xanh đen kiểu Football Manager
@@ -807,8 +807,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 /* ===== v2: 6 giải thật + sân 3D + khoá zoom ===== */
 html,body{touch-action:manipulation;overscroll-behavior:none}
 button,.navBtn,.segBtn,.chip,.teamCard,.leagueCard,.trainCard{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.match3dWrap,.match3dWrap canvas,#matchCanvas,.pitch{touch-action:none}
-.scrollList,.commentary,.tableWrap,.benchList,.fixturesScroll{touch-action:pan-y}
+.match3dWrap,.match3dWrap canvas,#matchCanvas,.pitch{touch-action:pan-y}
+.scrollList,.commentary,.benchList,.fixturesScroll{touch-action:pan-y}
+.tableWrap{touch-action:pan-x pan-y}
 input{touch-action:manipulation}
 .shield{display:inline-flex;align-items:center;justify-content:center;width:38px;height:42px;flex:none;
   clip-path:polygon(50% 0,100% 12%,100% 55%,50% 100%,0 55%,0 12%);
@@ -880,6 +881,15 @@ input{touch-action:manipulation}
   .navBtn{min-height:39px;padding:7px 11px;font-size:14px}
   .sidebarFoot{padding-top:8px}
   .sidebarFoot .btnGhost{min-height:34px;padding:5px 10px;font-size:12.5px}
+}
+
+/* Điện thoại ngang chiều cao thấp: bỏ cuộn lồng nhau trong danh sách dài,
+   vuốt ở đâu cũng cuộn cả trang tới cuối (bình luận trận giữ cuộn riêng).
+   Trước đây vuốt trên danh sách/bảng bị vùng cuộn trong nuốt, trang đứng im. */
+@media(max-height:500px){
+  #view-squad .scrollList{max-height:none;overflow:visible}
+  #view-transfers .scrollList,.fixturesScroll{max-height:52dvh;overflow-y:auto}
+  .view{padding-bottom:10px}
 }
 </style>
 <!-- Three.js 0.188.0 (r188, stable mới nhất 21/12/2026) qua CDN, bản .min.js.
@@ -2355,7 +2365,7 @@ window.__loadThree = function () {
 
     /* Khóa zoom ngay từ đầu, kể cả trước khi canvas xuất hiện */
     var prevTouchAction = container.style.touchAction;
-    container.style.touchAction = "none";
+    container.style.touchAction = "pan-y"; // vuot doc cuon trang, pinch van bi chan
     if (getComputedStyle(container).position === "static") container.style.position = "relative";
     function blockGesture(e) { e.preventDefault(); }
     function blockPinch(e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }
@@ -2450,7 +2460,7 @@ window.__loadThree = function () {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
     var canvas = renderer.domElement;
-    canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none";
+    canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y";
     container.appendChild(canvas);
 
     var scene = new THREE.Scene();
@@ -4497,13 +4507,21 @@ window.LaiberFM={version:SAVE_V,state:()=>S,match:()=>match,leagues,showView,sta
 
 <!-- LAIBER LANDSCAPE v1: xoay ngang cho điện thoại -->
 <style>
-#lbRotateWrap{position:fixed;inset:0;overflow:hidden;background:inherit}
+/* Khung bọc chỉ cố định khi xoay cưỡng bức. Bình thường (ngang thật/máy tính)
+   để static cho trang cuộn tự nhiên — trước đây fixed+overflow:hidden cắt cụt
+   nội dung dài hơn màn hình và vuốt không cuộn được. */
+#lbRotateWrap{position:static;overflow:visible;background:inherit}
 body.forceLandscape{overflow:hidden!important}
 body.forceLandscape #lbRotateWrap{
+  position:fixed;
   left:50%;top:50%;right:auto;bottom:auto;
   width:100dvh;height:100dvw;
   transform:translate(-50%,-50%) rotate(90deg);
   transform-origin:center center;
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  /* Vuốt do JS tự xử lí (trục cuộn bị xoay 90° nên cuộn gốc không ăn) */
+  touch-action:none;
 }
 #lbRotateGate{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;
   background:linear-gradient(rgba(5,13,22,.94),rgba(5,13,22,.97)),radial-gradient(ellipse at 50% 30%,rgba(46,224,111,.30),#050d16 75%);color:#fff;text-align:center;
@@ -4521,13 +4539,29 @@ body.forceLandscape #lbRotateWrap{
 #lbRotateSkip{display:block;width:100%;margin-top:12px;padding:13px;border-radius:14px;cursor:pointer;
   background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.3);color:#fff;font-size:15px;font-weight:800}
 
-body.forceLandscape #lbRotateWrap{overflow-y:auto;-webkit-overflow-scrolling:touch}
 body.forceLandscape #app,body.forceLandscape #startScreen{min-height:100%}
-body.forceLandscape .startHero{padding:16px 16px 30px}
+body.forceLandscape .startHero{padding:16px 16px 48px}
 body.forceLandscape .gridCards,body.forceLandscape .gridCards.two{grid-template-columns:repeat(2,1fr)}
 body.forceLandscape .card.span2{grid-column:span 2}
 body.forceLandscape .benchList{grid-template-columns:1fr 1fr}
 body.forceLandscape .commentary{max-height:150px}
+/* Xoay cưỡng bức: chiều cao thật của khung = 100dvw (390px), các max-height
+   tính theo dvh (844px) sẽ cao hơn khung và bị cắt. Bỏ cuộn lồng nhau cho
+   danh sách dài — một vùng cuộn duy nhất là khung xoay, vuốt là tới cuối.
+   Bình luận trận giữ cuộn riêng (JS vuốt xử lí lồng nhau). */
+body.forceLandscape #view-squad .scrollList{
+  max-height:none!important;overflow:visible!important}
+body.forceLandscape #view-transfers .scrollList,body.forceLandscape .fixturesScroll{
+  max-height:calc(100dvw*.62)!important;overflow-y:auto!important}
+body.forceLandscape .match3dWrap{height:calc(100dvw*.46);max-height:calc(100dvw*.58);min-height:160px}
+body.forceLandscape .modalBox,body.forceLandscape .modalCard{max-height:calc(100dvw - 24px)}
+body.forceLandscape #main{padding-bottom:calc(var(--tabbar-h) + 30px)}
+body.forceLandscape .view{padding-bottom:8px}
+/* Ngang thật chiều cao thấp: chừa khoảng cuối trang, xem được tới đáy */
+@media(max-height:500px){
+  #main{padding-bottom:30px}
+  .startHero{padding-bottom:40px}
+}
 
 </style>
 <div id="lbRotateGate" role="dialog" aria-label="Xoay ngang điện thoại để chơi">
@@ -4564,6 +4598,17 @@ body.forceLandscape .commentary{max-height:150px}
     }
     var st=document.body.className+'|'+gate.className;
     if(st!==lastState){lastState=st;window.dispatchEvent(new Event('resize'));}
+    syncPinned();
+  }
+  /* Thanh tab dưới + toast là position:fixed; trong khung xoay chúng neo theo
+     khung và trôi theo cuộn. Bù translateY = scrollTop để luôn dính đáy. */
+  function syncPinned(){
+    var on=document.body.classList.contains('forceLandscape');
+    var y=on?wrap.scrollTop:0;
+    ['sidebar','toast'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el)el.style.transform=y?('translateY('+y+'px)'):'';
+    });
   }
   function forceNow(){chosen=true;apply();}
   document.getElementById('lbRotateSkip').addEventListener('click',forceNow);
@@ -4585,19 +4630,100 @@ body.forceLandscape .commentary{max-height:150px}
   window.addEventListener('orientationchange',function(){setTimeout(apply,120);});
   document.addEventListener('fullscreenchange',function(){setTimeout(apply,120);});
   if(window.visualViewport)visualViewport.addEventListener('resize',function(){setTimeout(apply,60);});
+  /* --- Vuốt cuộn khi xoay cưỡng bức ---
+     Khung bị rotate(90deg) nên cuộn cảm ứng gốc của trình duyệt không ăn
+     (trục vuốt lệch 90°). Tự xử lí 1 ngón: vuốt LÊN hoặc vuốt sang PHẢI
+     (về phía đỉnh giao diện) = cuộn xuống xem tiếp; vuốt ngược lại = cuộn lên.
+     Vùng cuộn lồng nhau (bình luận trận, bảng cuộn ngang) được ưu tiên,
+     chạm đáy thì cuộn tiếp khung chính. Có quán tính, vuốt không bấm nhầm nút. */
+  wrap.addEventListener('scroll',syncPinned,{passive:true});
+  var drag=null,momRaf=0,suppressClickUntil=0;
+  function forced(){return document.body.classList.contains('forceLandscape');}
+  function nearestScroller(el,axis){
+    var n=el;
+    while(n&&n!==wrap){
+      if(n.nodeType===1){
+        var cs=getComputedStyle(n);
+        if(axis==='y'&&(cs.overflowY==='auto'||cs.overflowY==='scroll')&&n.scrollHeight>n.clientHeight+1)return n;
+        if(axis==='x'&&(cs.overflowX==='auto'||cs.overflowX==='scroll')&&n.scrollWidth>n.clientWidth+1)return n;
+      }
+      n=n.parentNode;
+    }
+    return axis==='y'?wrap:null;
+  }
+  function canScroll(el,delta){
+    if(!el)return false;
+    if(delta>0)return el.scrollTop<el.scrollHeight-el.clientHeight-1;
+    if(delta<0)return el.scrollTop>0;
+    return false;
+  }
+  function stopMomentum(){if(momRaf)cancelAnimationFrame(momRaf);momRaf=0;}
+  wrap.addEventListener('touchstart',function(e){
+    stopMomentum();
+    if(!forced()||e.touches.length!==1){drag=null;return;}
+    var t=e.touches[0],tag=e.target&&e.target.tagName;
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'){drag=null;return;}
+    drag={x:t.clientX,y:t.clientY,lx:t.clientX,ly:t.clientY,time:performance.now(),
+      moved:false,vel:0,scroller:null,
+      yEl:nearestScroller(e.target,'y'),xEl:nearestScroller(e.target,'x')};
+  },{passive:true});
+  wrap.addEventListener('touchmove',function(e){
+    if(!drag||!forced())return;
+    if(e.touches.length!==1){drag=null;return;}
+    var t=e.touches[0],dx=t.clientX-drag.lx,dy=t.clientY-drag.ly;
+    var now=performance.now(),dt=Math.max(1,now-drag.time);
+    drag.lx=t.clientX;drag.ly=t.clientY;drag.time=now;
+    if(!drag.moved&&Math.hypot(t.clientX-drag.x,t.clientY-drag.y)<7)return;
+    drag.moved=true;
+    e.preventDefault();
+    /* Bảng rộng: vuốt dọc vật lí = trục ngang của giao diện -> cuộn ngang bảng */
+    if(drag.xEl&&Math.abs(dy)>Math.abs(dx)){
+      var before=drag.xEl.scrollLeft;
+      drag.xEl.scrollLeft-=dy;
+      if(drag.xEl.scrollLeft!==before){drag.scroller=null;drag.vel=0;return;}
+    }
+    var delta=Math.abs(dx)>=Math.abs(dy)?dx:-dy;
+    if(!delta)return;
+    var el=canScroll(drag.yEl,delta)?drag.yEl:wrap;
+    el.scrollTop+=delta;
+    drag.scroller=el;
+    drag.vel=drag.vel*0.7+(delta/dt)*0.3;
+  },{passive:false});
+  function endDrag(){
+    if(!drag)return;
+    var d=drag;drag=null;
+    if(!d.moved)return;
+    suppressClickUntil=Date.now()+350;
+    var el=d.scroller,vel=d.vel;
+    if(!el||Math.abs(vel)<0.05)return;
+    var last=performance.now();
+    function step(now){
+      var dt=Math.min(50,now-last);last=now;
+      el.scrollTop+=vel*dt;
+      vel*=Math.pow(0.94,dt/16.7);
+      if(Math.abs(vel)>0.02&&canScroll(el,vel))momRaf=requestAnimationFrame(step);
+      else momRaf=0;
+    }
+    momRaf=requestAnimationFrame(step);
+  }
+  wrap.addEventListener('touchend',endDrag,{passive:true});
+  wrap.addEventListener('touchcancel',endDrag,{passive:true});
+  document.addEventListener('click',function(e){
+    if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();}
+  },true);
   apply();
 })();
 </script>
 <!-- /LAIBER LANDSCAPE v1 -->
 <a href="/" aria-label="Về LaiberGame" style="position:fixed;top:10px;left:10px;z-index:2147482000;background:rgba(6,14,30,.72);color:#fff;text-decoration:none;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)">← LaiberGame</a>
-<!-- LaiberGame: khoa phong to thu nho -->
-<style>html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}canvas,button{touch-action:none}</style>
+<!-- LaiberGame: khoa phong to thu nho (van cho vuot cuon trang) -->
+<style>html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}button{touch-action:manipulation}canvas{touch-action:pan-y}</style>
 <script>
 (function(){
  ['gesturestart','gesturechange','gestureend'].forEach(function(t){addEventListener(t,function(e){e.preventDefault()},{passive:false})});
  addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
  var last=0;
- addEventListener('touchend',function(e){var n=Date.now();if(n-last<320)e.preventDefault();last=n},{passive:false});
+ addEventListener('touchend',function(e){var n=Date.now();if(n-last<320&&e.target.tagName!=='INPUT')e.preventDefault();last=n},{passive:false});
  addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
  addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()});
 })();
