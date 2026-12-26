@@ -2435,52 +2435,100 @@ function init(){
 }
 document.addEventListener("DOMContentLoaded",init);
 </script>
-<a href="/" aria-label="Về LaiberGame" style="position:fixed;top:10px;left:10px;z-index:2147482000;background:rgba(6,14,30,.72);color:#fff;text-decoration:none;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)">← LaiberGame</a>
-<!-- LaiberGame: xoay ngang de choi -->
+
+<!-- LAIBER LANDSCAPE v1: xoay ngang cho điện thoại -->
 <style>
-#lg-rotate{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:rgba(4,10,24,.94);color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:24px}
-#lg-rotate .box{max-width:340px}
-#lg-rotate .ico{font-size:54px;display:inline-block;animation:lgr 1.6s ease-in-out infinite}
-@keyframes lgr{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
-#lg-rotate h2{margin:14px 0 6px;font-size:22px}
-#lg-rotate p{margin:0 0 18px;color:#bcd3f5;font-size:15px;line-height:1.45}
-#lg-rotate button{background:linear-gradient(135deg,#22c55e,#0ea5e9);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:17px;font-weight:700;cursor:pointer}
-body.lg-force{position:fixed!important;top:0!important;left:100vw!important;width:100vh!important;height:100vw!important;transform:rotate(90deg);transform-origin:0 0;overflow:hidden!important}
+#lbRotateWrap{position:fixed;inset:0;overflow:hidden;background:inherit}
+body.forceLandscape{overflow:hidden!important}
+body.forceLandscape #lbRotateWrap{
+  left:50%;top:50%;right:auto;bottom:auto;
+  width:100dvh;height:100dvw;
+  transform:translate(-50%,-50%) rotate(90deg);
+  transform-origin:center center;
+}
+#lbRotateGate{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;
+  background:linear-gradient(rgba(5,13,22,.94),rgba(5,13,22,.97)),radial-gradient(ellipse at 50% 30%,rgba(46,224,111,.30),#050d16 75%);color:#fff;text-align:center;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px}
+#lbRotateGate.show{display:flex}
+#lbRotateGate .lbCard{max-width:340px;width:100%}
+#lbRotateGate .lbPhone{font-size:64px;display:inline-block;animation:lbTilt 1.6s ease-in-out infinite}
+@keyframes lbTilt{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(90deg)}}
+#lbRotateGate h2{margin:14px 0 6px;font-size:26px;font-weight:900}
+#lbRotateGate p{margin:0 0 20px;color:#cfe6d8;font-size:15px;line-height:1.5}
+#lbRotateBtn{display:block;width:100%;padding:16px;border:0;border-radius:16px;cursor:pointer;
+  background:linear-gradient(135deg,#2ee06f,#17a34a);color:#fff;font-size:18px;font-weight:900;
+  box-shadow:0 12px 32px rgba(0,0,0,.45)}
+#lbRotateBtn:active{transform:scale(.98)}
+#lbRotateSkip{display:block;width:100%;margin-top:12px;padding:13px;border-radius:14px;cursor:pointer;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.3);color:#fff;font-size:15px;font-weight:800}
+
+body.forceLandscape #lbRotateWrap{overflow-y:auto;-webkit-overflow-scrolling:touch}
+body.forceLandscape #app,body.forceLandscape #startScreen{min-height:100%}
+body.forceLandscape .startHero{padding:16px 16px 30px}
+body.forceLandscape .gridCards,body.forceLandscape .gridCards.two{grid-template-columns:repeat(2,1fr)}
+body.forceLandscape .card.span2{grid-column:span 2}
+body.forceLandscape .benchList{grid-template-columns:1fr 1fr}
+body.forceLandscape .commentary{max-height:150px}
+
 </style>
-<div id="lg-rotate"><div class="box"><span class="ico">📱</span><h2>Xoay ngang để chơi</h2>
-<p>Game này chơi đẹp nhất ở màn hình ngang. Bấm nút dưới hoặc xoay điện thoại của bạn.</p>
-<button id="lg-rotate-btn" type="button">↻ Chơi xoay ngang</button></div></div>
+<div id="lbRotateGate" role="dialog" aria-label="Xoay ngang điện thoại để chơi">
+  <div class="lbCard">
+    <div class="lbPhone">📱</div>
+    <h2>Xoay ngang để chơi quản lí bóng đá</h2>
+    <p>Game chơi đẹp nhất ở màn hình ngang. Bấm nút dưới để vào toàn màn hình ngang, hoặc xoay máy của bạn.</p>
+    <button id="lbRotateBtn" type="button">↻ XOAY NGANG / TOÀN MÀN HÌNH</button>
+    <button id="lbRotateSkip" type="button">Chơi ngang ngay (xoay giao diện)</button>
+  </div>
+</div>
 <script>
 (function(){
- var gate=document.getElementById('lg-rotate'),forced=false;
- function portrait(){return matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth&&innerWidth<=1024}
- function check(){gate.style.display=(!forced&&portrait())?'flex':'none'}
- function remap(e){
-   if(!forced)return;
-   var W=innerWidth,vx=e.clientX,vy=e.clientY;
-   try{Object.defineProperty(e,'clientX',{value:vy});Object.defineProperty(e,'clientY',{value:W-vx})}catch(_){}
- }
- ['pointerdown','pointermove','pointerup','mousedown','mousemove','mouseup','click'].forEach(function(t){
-   addEventListener(t,remap,true);
- });
- function force(){
-   if(forced||!portrait()){check();return}
-   forced=true;document.body.classList.add('lg-force');gate.style.display='none';
-   var W=innerWidth,H=innerHeight;
-   try{Object.defineProperty(window,'innerWidth',{get:function(){return forced?H:W},configurable:true});
-       Object.defineProperty(window,'innerHeight',{get:function(){return forced?W:H},configurable:true})}catch(_){}
-   setTimeout(function(){dispatchEvent(new Event('resize'))},60);
- }
- document.getElementById('lg-rotate-btn').addEventListener('click',function(){
-   var p=document.documentElement.requestFullscreen?document.documentElement.requestFullscreen().catch(function(){}):Promise.resolve();
-   Promise.resolve(p).then(function(){
-     if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape').catch(function(){});
-   }).then(function(){setTimeout(function(){if(portrait())force();else check()},450)});
- });
- addEventListener('resize',function(){if(forced&&innerWidth>innerHeight){forced=false;document.body.classList.remove('lg-force');setTimeout(function(){dispatchEvent(new Event('resize'))},60)}check()});
- addEventListener('orientationchange',function(){setTimeout(check,250)});
- check();
+  var gate=document.getElementById('lbRotateGate');
+  var wrap=document.createElement('div');wrap.id='lbRotateWrap';
+  Array.prototype.slice.call(document.body.childNodes).forEach(function(n){
+    if(n!==gate && !(n.nodeType===1 && n.tagName==='SCRIPT')) wrap.appendChild(n);
+  });
+  document.body.insertBefore(wrap,gate);
+  var chosen=false,lastState='';
+  function isTouch(){return window.matchMedia('(pointer:coarse)').matches||'ontouchstart' in window;}
+  function isPortrait(){return window.innerHeight>window.innerWidth;}
+  function apply(){
+    var touch=isTouch(),port=isPortrait();
+    if(!touch||!port){
+      document.body.classList.remove('forceLandscape');
+      gate.classList.remove('show');
+    }else if(chosen){
+      document.body.classList.add('forceLandscape');
+      gate.classList.remove('show');
+    }else{
+      document.body.classList.remove('forceLandscape');
+      gate.classList.add('show');
+    }
+    var st=document.body.className+'|'+gate.className;
+    if(st!==lastState){lastState=st;window.dispatchEvent(new Event('resize'));}
+  }
+  function forceNow(){chosen=true;apply();}
+  document.getElementById('lbRotateSkip').addEventListener('click',forceNow);
+  document.getElementById('lbRotateBtn').addEventListener('click',function(){
+    var done=false;
+    function fallback(){if(!done){done=true;setTimeout(function(){if(isPortrait())forceNow();else apply();},450);}}
+    try{
+      var el=document.documentElement;
+      var p=el.requestFullscreen?el.requestFullscreen():Promise.reject(new Error('no fs'));
+      Promise.resolve(p).then(function(){
+        if(screen.orientation&&screen.orientation.lock){
+          return screen.orientation.lock('landscape');
+        }
+      }).then(fallback).catch(fallback);
+    }catch(e){fallback();}
+    setTimeout(fallback,900);
+  });
+  window.addEventListener('resize',function(){setTimeout(apply,60);});
+  window.addEventListener('orientationchange',function(){setTimeout(apply,120);});
+  document.addEventListener('fullscreenchange',function(){setTimeout(apply,120);});
+  if(window.visualViewport)visualViewport.addEventListener('resize',function(){setTimeout(apply,60);});
+  apply();
 })();
 </script>
-</body>
+<!-- /LAIBER LANDSCAPE v1 -->
+<a href="/" aria-label="Về LaiberGame" style="position:fixed;top:10px;left:10px;z-index:2147482000;background:rgba(6,14,30,.72);color:#fff;text-decoration:none;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)">← LaiberGame</a></body>
 </html>
