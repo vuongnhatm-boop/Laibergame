@@ -16,7 +16,20 @@ app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'same-origin');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
-  res.setHeader('Content-Security-Policy', [
+  const isGamePage = req.path === '/' || req.path === '/index.html' || req.path.startsWith('/games/');
+  res.setHeader('Content-Security-Policy', (isGamePage ? [
+    "default-src 'self'",
+    "img-src 'self' data: blob: https:",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' data: https://fonts.gstatic.com",
+    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+    "media-src 'self' data: blob:",
+    "worker-src 'self' blob:",
+    "frame-src 'self' https: http:",
+    "connect-src 'self' https://cdn.jsdelivr.net",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ] : [
     "default-src 'self'",
     "img-src 'self' data: blob: https:",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
@@ -26,7 +39,7 @@ app.use((req, res, next) => {
     "connect-src 'self'",
     "base-uri 'self'",
     "form-action 'self'",
-  ].join('; '));
+  ]).join('; '));
   next();
 });
 

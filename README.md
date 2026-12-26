@@ -78,3 +78,17 @@ Laiber/              toàn bộ app (Root Directory của Vercel)
 
 - `data/`, `uploads/`, `node_modules/`, `.env` đã nằm trong `.gitignore` — không đưa database, file game hay khoá bí mật lên git.
 - Game do thành viên gửi lên kho ngay; admin/quản lý nội dung có thể sửa, xoá và xử lý báo cáo ở mục **Quản trị**.
+
+## LaiberGame hub — 3 game chơi ngay (2026-12-26)
+
+Trang chủ https://laibergame.vercel.app là hub chọn game chuyên nghiệp; kho game cộng đồng cũ giữ nguyên tại `/kho.html`.
+
+| Game | Đường dẫn | Ghi chú |
+| --- | --- | --- |
+| Laiber Jet Ski — Sóng Lớn | `/games/jet-ski/` | Jet ski 3D vượt sóng, nhảy sóng, combo cổng vòng |
+| Laiber Badminton — Cầu lông 3D | `/games/cau-long/` | Đấu đôi AI, phông/đập/bỏ nhỏ/lốp cầu |
+| Football Manager — Sân 11 | `/games/quan-li-bong-da/` | Quản lí đội bóng: đội hình, chiến thuật, chuyển nhượng, mùa giải |
+
+- Cả 3 game chơi **xoay ngang** trên điện thoại: cầm dọc sẽ hiện nhắc xoay ngang, nút toàn màn hình/khóa landscape, iPhone Safari chặn khóa thì CSS xoay giao diện 90° dự phòng.
+- File game nằm ở `Laiber/public/games/<tên>/index.html`, hub ở `Laiber/public/index.html`.
+- CSP trong `Laiber/server.js` được nới riêng cho `/` và `/games/*` (script inline + CDN Three.js); các trang/API còn lại giữ CSP chặt như cũ.
