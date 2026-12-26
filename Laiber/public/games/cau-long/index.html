@@ -2,11 +2,13 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Laiber Badminton — Cầu lông 3D</title>
 <meta name="description" content="Game cầu lông 3D đôi 2v2 chơi trên trình duyệt, tối ưu điện thoại và máy tính.">
 <script>window.LBW=function(){return document.body&&document.body.classList.contains('forceLandscape')?innerHeight:innerWidth};
-window.LBH=function(){return document.body&&document.body.classList.contains('forceLandscape')?innerWidth:innerHeight};</script>
+window.LBH=function(){return document.body&&document.body.classList.contains('forceLandscape')?innerWidth:innerHeight};
+/*ZOOM_LOCK_V1*/window.__ZOOM_LOCK__='v1';(function(){var last=0;['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});function ctrl(e){return e.target&&e.target.closest&&e.target.closest('button,.tbtn,.shotbtn,#joy,.iconbtn,input,textarea,select')}document.addEventListener('touchmove',function(e){if(e.touches.length>1&&!ctrl(e))e.preventDefault()},{passive:false});document.addEventListener('touchend',function(e){var now=Date.now();if(now-last<300&&!ctrl(e))e.preventDefault();last=now},{passive:false});addEventListener('wheel',function(e){if(e.ctrlKey||e.metaKey)e.preventDefault()},{passive:false});addEventListener('keydown',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;if((e.ctrlKey||e.metaKey)&&['+','-','=','0','_'].indexOf(e.key)>-1)e.preventDefault()},true)})();
+</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#07131f;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -28,15 +30,36 @@ canvas{display:block}
 #btnSound{right:calc(60px + env(safe-area-inset-right))}
 #touch{position:fixed;inset:0;z-index:6;pointer-events:none;display:none}
 body.touch #touch{display:block}
-#joy{position:absolute;left:calc(18px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));width:118px;height:118px;border-radius:50%;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.28);pointer-events:auto}
-#joyKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.32);border:1.5px solid rgba(255,255,255,.55);transform:translate(-50%,-50%)}
-#btns{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:212px;height:176px;pointer-events:none}
-.shotbtn{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);color:#fff;font-weight:800;pointer-events:auto;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
-.shotbtn:active{transform:scale(.93);filter:brightness(1.35)}
-#bHit{right:0;bottom:0;width:92px;height:92px;font-size:17px;background:rgba(22,163,74,.78)}
-#bSmash{right:106px;bottom:6px;width:74px;height:74px;font-size:14px;background:rgba(220,38,38,.78)}
-#bDrop{right:8px;bottom:100px;width:68px;height:68px;font-size:12.5px;background:rgba(37,99,235,.78)}
-#bClear{right:98px;bottom:94px;width:68px;height:68px;font-size:12.5px;background:rgba(217,119,6,.82)}
+/* Cụm nút cảm ứng kiểu game mobile: joystick mờ trái, 4 nút tròn mờ vòng cung phải */
+#joy{position:absolute;left:calc(20px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;pointer-events:auto;
+background:radial-gradient(circle,rgba(255,255,255,.05) 0 34%,rgba(255,255,255,.10) 35% 62%,rgba(255,255,255,.04) 63% 100%);
+border:2px solid rgba(255,255,255,.34);box-shadow:inset 0 0 0 10px rgba(255,255,255,.035),0 8px 24px rgba(0,0,0,.35);backdrop-filter:blur(2px)}
+#joy:before,#joy:after{content:"";position:absolute;inset:9px;border-radius:50%;border:1px dashed rgba(255,255,255,.22);pointer-events:none}
+#joy:after{inset:50% auto auto 50%;width:5px;height:5px;border:0;background:rgba(255,255,255,.55);transform:translate(-50%,-50%)}
+#joyKnob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;z-index:1;
+background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.72),rgba(255,255,255,.28) 55%,rgba(148,197,255,.30));
+border:2px solid rgba(255,255,255,.68);box-shadow:0 6px 18px rgba(0,0,0,.42),inset 0 -6px 12px rgba(15,45,75,.25);transform:translate(-50%,-50%)}
+#btns{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:238px;height:196px;pointer-events:none}
+.shotbtn{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.48);color:#fff;pointer-events:auto;cursor:pointer;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;line-height:1;
+backdrop-filter:blur(3px);box-shadow:0 8px 22px rgba(0,0,0,.42),inset 0 2px 8px rgba(255,255,255,.28),inset 0 -10px 18px rgba(0,0,0,.22);
+text-shadow:0 1px 4px rgba(0,0,0,.55);transition:transform .07s ease,filter .07s ease,box-shadow .07s ease}
+.shotbtn .bi{font-size:19px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.shotbtn .bl{font-size:15px;font-weight:900;letter-spacing:.06em}
+.shotbtn .bs{font-size:9.5px;font-weight:700;letter-spacing:.08em;opacity:.92}
+.shotbtn:active,.shotbtn.pressed{transform:scale(.90);filter:brightness(1.45) saturate(1.15);box-shadow:0 0 0 5px rgba(255,255,255,.22),0 4px 14px rgba(0,0,0,.45),inset 0 2px 10px rgba(255,255,255,.45)}
+#bHit{right:0;bottom:0;width:96px;height:96px;background:radial-gradient(circle at 35% 28%,rgba(134,239,172,.82),rgba(22,163,74,.62) 58%,rgba(20,101,52,.72))}
+#bHit .bl{font-size:19px}#bHit .bi{font-size:23px}
+#bSmash{right:108px;bottom:2px;width:80px;height:80px;background:radial-gradient(circle at 35% 28%,rgba(254,202,202,.85),rgba(220,38,38,.66) 58%,rgba(127,29,29,.74))}
+#bSmash .bl{font-size:14px}
+#bDrop{right:14px;bottom:106px;width:72px;height:72px;background:radial-gradient(circle at 35% 28%,rgba(191,219,254,.82),rgba(37,99,235,.60) 58%,rgba(30,58,138,.72))}
+#bDrop .bl{font-size:13px}
+#bClear{right:102px;bottom:92px;width:72px;height:72px;background:radial-gradient(circle at 35% 28%,rgba(253,230,138,.86),rgba(217,119,6,.62) 58%,rgba(146,64,14,.72))}
+#bClear .bl{font-size:14px}
+#fps{position:fixed;top:calc(8px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));z-index:7;
+background:rgba(6,18,32,.62);border:1px solid rgba(255,255,255,.22);border-radius:8px;color:#a7f3d0;
+font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:6px 8px;cursor:pointer;backdrop-filter:blur(4px)}
+#fps.off{opacity:.28;color:#fff}
 @media (max-height:480px){#joy{width:96px;height:96px}#btns{transform:scale(.82);transform-origin:bottom right}
 .card{padding:14px 18px;max-height:calc(100vh - 20px);overflow:auto}.card h1{font-size:26px}
 .card .sub{margin:2px 0 8px}.controls{display:none}#btnPlay{margin-top:12px;padding:12px}}
@@ -61,6 +84,8 @@ body.touch #touch{display:block}
 #pauseOverlay .card{max-width:320px}
 #pauseOverlay button{width:100%;margin-top:10px;padding:13px;border-radius:13px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
 #endTitle{font-size:30px;font-weight:900;margin:0}
+
+/*zoom-lock*/html,body{overscroll-behavior:none;-webkit-touch-callout:none}canvas,.tbtn,.shotbtn,#joy,.iconbtn{touch-action:none}button{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -73,6 +98,7 @@ body.touch #touch{display:block}
   <div class="team">ĐỐI THỦ<span class="dot" style="background:#fb7185"></span></div>
 </div>
 <div id="rally">Rally: 0 chạm</div>
+<button id="fps" type="button" title="FPS thật — bấm để mờ/hiện">-- FPS</button>
 <div id="toast"></div>
 <div id="hint">WASD / mũi tên: di chuyển &nbsp;·&nbsp; <b>J</b> đánh &nbsp;<b>K</b> đập &nbsp;<b>L</b> bỏ nhỏ &nbsp;<b>U</b> lốp &nbsp;<b>Space</b> nhảy đập</div>
 <button class="iconbtn" id="btnSound" title="Âm thanh">🔊</button>
@@ -80,10 +106,10 @@ body.touch #touch{display:block}
 <div id="touch">
   <div id="joy"><div id="joyKnob"></div></div>
   <div id="btns">
-    <button class="shotbtn" id="bClear">LỐP</button>
-    <button class="shotbtn" id="bDrop">BỎ<br>NHỎ</button>
-    <button class="shotbtn" id="bSmash">ĐẬP</button>
-    <button class="shotbtn" id="bHit">ĐÁNH</button>
+    <button class="shotbtn" id="bClear" aria-label="LOB — lốp cầu"><span class="bi">↗</span><span class="bl">LOB</span><span class="bs">LỐP</span></button>
+    <button class="shotbtn" id="bDrop" aria-label="DROP — bỏ nhỏ"><span class="bi">↘</span><span class="bl">DROP</span><span class="bs">BỎ NHỎ</span></button>
+    <button class="shotbtn" id="bSmash" aria-label="SMASH — đập cầu"><span class="bi">⚡</span><span class="bl">SMASH</span><span class="bs">ĐẬP</span></button>
+    <button class="shotbtn" id="bHit" aria-label="HIT — đánh thường"><span class="bi">🏸</span><span class="bl">HIT</span><span class="bs">ĐÁNH</span></button>
   </div>
 </div>
 <div id="menu">
@@ -116,15 +142,15 @@ body.touch #touch{display:block}
 </script>
 <script type="module">
 import * as THREE from 'three';
-/* LAIBER_BADMINTON_V1 */
+/* LAIBER_BADMINTON_V2_BUTTONS */ window.__BUTTONS_V2__=true;
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a,b)=>a+Math.random()*(b-a);
 const isTouch=matchMedia('(pointer:coarse)').matches||'ontouchstart'in window;
 if(isTouch)document.body.classList.add('touch');
 $('controlsText').innerHTML=isTouch
- ?'📱 <b>Joystick trái</b> di chuyển · <b>ĐÁNH / ĐẬP / BỎ NHỎ / LỐP</b> góc phải<br>Không bấm gì nhân vật tự chạy về vị trí đỡ cầu.'
- :'⌨️ <b>WASD/mũi tên</b> di chuyển · <b>J</b> đánh · <b>K</b> đập · <b>L</b> bỏ nhỏ · <b>U</b> lốp<br><b>Space</b> nhảy đập · không bấm gì nhân vật tự về vị trí đỡ.';
+ ?'📱 <b>Joystick trái</b> di chuyển · <b>HIT / SMASH / DROP / LOB</b> góc phải<br>Không bấm gì nhân vật tự chạy về vị trí đỡ cầu.'
+ :'⌨️ <b>WASD/mũi tên</b> di chuyển · <b>J</b> HIT · <b>K</b> SMASH · <b>L</b> DROP · <b>U</b> LOB<br><b>Space</b> nhảy đập · không bấm gì nhân vật tự về vị trí đỡ.';
 
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 let pixelCap=isTouch?1.6:2;
@@ -631,7 +657,12 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>keys[e.code]=false);
 function bindBtn(id,type){
-  $(id).addEventListener('pointerdown',e=>{e.preventDefault();humanShot(type);});
+  const el=$(id);
+  el.addEventListener('pointerdown',e=>{e.preventDefault();el.classList.add('pressed');
+    try{el.setPointerCapture(e.pointerId);}catch(_){} humanShot(type);});
+  const off=()=>el.classList.remove('pressed');
+  el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off);
+  el.addEventListener('lostpointercapture',off);
 }
 bindBtn('bHit','hit');bindBtn('bSmash','smash');bindBtn('bDrop','drop');bindBtn('bClear','clear');
 {
@@ -884,7 +915,8 @@ addEventListener('resize',()=>{
   renderer.setSize(LBW(),LBH());
   camera.aspect=LBW()/LBH();camera.updateProjectionMatrix();
 });
-let last=performance.now(),fpsAcc=0,fpsN=0,fpsTimer=0;
+let last=performance.now(),fpsAcc=0,fpsN=0,fpsTimer=0,fpsFrames=0,fpsClock=performance.now();
+$('fps').onclick=()=>$('fps').classList.toggle('off');
 function loop(now){
   requestAnimationFrame(loop);
   const dt=Math.min(.05,(now-last)/1000);last=now;
@@ -892,6 +924,9 @@ function loop(now){
   players.forEach(p=>animatePlayer(p,dt,now/1000));
   placeCamera(now/1000,dt);
   renderer.render(scene,camera);
+  fpsFrames++;
+  if(now-fpsClock>=500){const fps=Math.round(fpsFrames*1000/(now-fpsClock));
+    $('fps').textContent=fps+' FPS';fpsFrames=0;fpsClock=now;}
   fpsAcc+=dt;fpsN++;fpsTimer+=dt;
   if(fpsTimer>2.5){
     const avg=fpsAcc/fpsN;fpsAcc=0;fpsN=0;fpsTimer=0;
@@ -1038,13 +1073,14 @@ body.forceLandscape #btnPlay{margin-top:12px;padding:12px}
 <!-- /LAIBER LANDSCAPE v1 -->
 <a href="/" aria-label="Về LaiberGame" style="position:fixed;top:10px;left:10px;z-index:2147482000;background:rgba(6,14,30,.72);color:#fff;text-decoration:none;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)">← LaiberGame</a>
 <!-- LaiberGame: khoa phong to thu nho -->
-<style>html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}canvas,button{touch-action:none}</style>
+<style>html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}canvas,button{touch-action:none}#fps{top:calc(52px + env(safe-area-inset-top))}</style>
 <script>
 (function(){
+ function ctrl(e){return e.target&&e.target.closest&&e.target.closest('button,.shotbtn,#joy,.iconbtn,#fps,input,textarea,select')}
  ['gesturestart','gesturechange','gestureend'].forEach(function(t){addEventListener(t,function(e){e.preventDefault()},{passive:false})});
- addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+ addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1&&!ctrl(e))e.preventDefault()},{passive:false});
  var last=0;
- addEventListener('touchend',function(e){var n=Date.now();if(n-last<320)e.preventDefault();last=n},{passive:false});
+ addEventListener('touchend',function(e){var n=Date.now();if(n-last<320&&!ctrl(e))e.preventDefault();last=n},{passive:false});
  addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
  addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()});
 })();
