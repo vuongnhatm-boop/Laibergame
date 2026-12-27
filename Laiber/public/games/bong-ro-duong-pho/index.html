@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#7dd3fc">
+<title>Bóng Rổ Đường Phố 3v3 — LaiberGame</title>
+<meta name="description" content="Bóng rổ streetball chibi 3v3 trong nhà: chuyền, ném, úp rổ, phòng thủ, block, đồng hồ 24 giây.">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(#bae6fd,#fff);color:#0c4a6e;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:fixed;inset:0;display:block}
+.hud{position:fixed;z-index:10;pointer-events:none}
+#scorebar{top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:7px;align-items:stretch}
+.chip{background:rgba(255,255,255,.94);border:2px dashed #7dd3fc;border-radius:16px;padding:5px 10px;text-align:center;box-shadow:0 4px 14px rgba(2,132,199,.18);min-width:62px}
+.chip small{display:block;font-size:10px;font-weight:800;letter-spacing:.5px;color:#0284c7}
+.chip b{font-size:20px;line-height:1.1}
+.chip.blue b{color:#2563eb}.chip.pink b{color:#db2777}
+#shotClock.low{background:#fee2e2;border-color:#f87171}
+#shotClock.low b{color:#dc2626}
+#homeBtn{top:calc(8px + env(safe-area-inset-top));left:10px;pointer-events:auto;display:flex;align-items:center;height:52px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.94);border:2px dashed #7dd3fc;color:#0369a1;font-weight:900;text-decoration:none;font-size:13.5px;box-shadow:0 4px 14px rgba(2,132,199,.18)}
+#pauseBtn{top:calc(8px + env(safe-area-inset-top));right:10px;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.94);color:#0369a1;font-size:19px;border:2px dashed #7dd3fc;pointer-events:auto;cursor:pointer;font-family:inherit;font-weight:900}
+#msg{top:calc(66px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(12,74,110,.85);color:#fff;font-weight:800;font-size:14.5px;padding:7px 17px;border-radius:999px;white-space:nowrap}
+#joy{left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:118px;height:118px;border-radius:50%;background:rgba(255,255,255,.35);border:2px dashed rgba(255,255,255,.95);pointer-events:auto;touch-action:none}
+#joyKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bae6fd);border:3px solid #38bdf8;transform:translate(-50%,-50%);box-shadow:0 4px 12px rgba(2,132,199,.35)}
+#btns{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:flex-end}
+.btn{pointer-events:auto;border:3px solid #fff;color:#fff;font-family:inherit;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(2,132,199,.35);touch-action:none;border-radius:50%}
+.btn:active{transform:scale(.93)}
+#btnPass{width:70px;height:70px;background:radial-gradient(circle at 35% 30%,#7dd3fc,#0284c7);font-size:12.5px}
+#btnDef{width:70px;height:70px;background:radial-gradient(circle at 35% 30%,#c4b5fd,#7c3aed);font-size:12.5px}
+#btnShoot{width:92px;height:92px;background:radial-gradient(circle at 35% 30%,#fdba74,#ea580c);font-size:15px}
+.overlay{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:14px;background:linear-gradient(rgba(186,230,253,.4),rgba(255,255,255,.6))}
+.card{background:#fff;border:3px dashed #7dd3fc;border-radius:30px;max-width:640px;width:100%;max-height:95vh;overflow:auto;padding:22px 26px;text-align:center;box-shadow:0 18px 50px rgba(2,132,199,.28)}
+.card h1{font-size:clamp(28px,6vw,44px);font-weight:950;color:#0284c7;line-height:1.05}
+.card h1 .org{color:#ea580c}
+.card p{margin:9px auto;color:#155e75;font-size:15px;line-height:1.55;max-width:540px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin:13px 0;text-align:left}
+.rule{background:#f0f9ff;border:2px dashed #bae6fd;border-radius:16px;padding:10px 12px;font-size:13px;line-height:1.5}
+.rule b{display:block;font-size:14px}
+.bigbtn{display:inline-block;margin-top:6px;padding:15px 40px;border:3px solid #fff;border-radius:999px;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;font-family:inherit;font-size:19px;font-weight:950;cursor:pointer;box-shadow:0 10px 24px rgba(37,99,235,.4)}
+.hidden{display:none!important}
+#toast{top:36%;left:50%;transform:translate(-50%,-50%);font-size:clamp(28px,7vw,50px);font-weight:950;color:#ea580c;text-shadow:0 3px 0 #fff,0 6px 24px rgba(234,88,12,.5);opacity:0;transition:opacity .25s;white-space:nowrap;z-index:20}
+@media(max-height:430px){.chip{min-width:60px;padding:4px 10px}.chip b{font-size:17px}#msg{top:calc(58px + env(safe-area-inset-top));font-size:13px}#joy{width:102px;height:102px}#btnShoot{width:80px;height:80px}#btnPass,#btnDef{width:62px;height:62px}.rules{grid-template-columns:repeat(4,1fr);gap:7px;margin:9px 0}.rule{font-size:11.5px;padding:8px 9px}.card{padding:15px 20px}.card h1{font-size:29px}.bigbtn{padding:11px 34px;font-size:17px}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<a id="homeBtn" class="hud" href="/">← LaiberGame</a>
+<button id="pauseBtn" class="hud" aria-label="Tạm dừng">⏸</button>
+<div id="scorebar" class="hud">
+  <div class="chip blue"><small>XANH (BẠN)</small><b id="scoreMe">0</b></div>
+  <div class="chip"><small>THỜI GIAN</small><b id="clock">2:00</b></div>
+  <div class="chip" id="shotClock"><small>NÉM TRONG</small><b id="shotLeft">24</b></div>
+  <div class="chip pink"><small>HỒNG</small><b id="scoreOpp">0</b></div>
+</div>
+<div id="msg" class="hud">Sẵn sàng ném bóng!</div>
+<div id="toast" class="hud"></div>
+<div id="joy" class="hud"><div id="joyKnob"></div></div>
+<div id="btns" class="hud">
+  <button id="btnPass" class="btn">🏀<br>CHUYỀN</button>
+  <button id="btnDef" class="btn">🖐️<br>PHÒNG THỦ</button>
+  <button id="btnShoot" class="btn">🎯<br>NÉM / ÚP</button>
+</div>
+
+<div id="startScreen" class="overlay"><div class="card">
+  <h1>🏀 Bóng Rổ Đường Phố <span class="org">3v3</span></h1>
+  <p>Đội Xanh của bạn đấu đội Hồng trong nhà thi đấu vải nỉ. Trận <b>2 phút</b>, mỗi lượt tấn công có <b>24 giây</b> để ném. Ném trong vạch 2 điểm, ngoài vạch 3 điểm, úp rổ cho thật cháy!</p>
+  <div class="rules">
+    <div class="rule"><b>🕹️ Kéo để chạy</b>Cần trái / WASD / mũi tên. Bạn điều khiển cầu thủ có vòng sáng.</div>
+    <div class="rule"><b>🏀 Chuyền</b>Chạm CHUYỀN / phím J để chuyền cho đồng đội trống nhất.</div>
+    <div class="rule"><b>🎯 Ném / Úp rổ</b>Chạm NÉM / Space. Gần rổ sẽ úp rổ, xa thì ném vòng cung.</div>
+    <div class="rule"><b>🖐️ Phòng thủ</b>Khi mất bóng: PHÒNG THỦ / K để áp sát, cướp bóng và block.</div>
+  </div>
+  <button id="startBtn" class="bigbtn">▶ Vào sân!</button>
+  <p style="font-size:13px;color:#0284c7">📱 Xoay ngang điện thoại để chơi đẹp nhất</p>
+</div></div>
+
+<div id="endScreen" class="overlay hidden"><div class="card">
+  <h1 id="endTitle">🏆 Thắng rồi!</h1><p id="endText"></p>
+  <button id="againBtn" class="bigbtn">↻ Đấu lại</button>
+  <p><a href="/" style="color:#0284c7;font-weight:800">← Về LaiberGame</a></p>
+</div></div>
+<div id="pauseScreen" class="overlay hidden"><div class="card">
+  <h1>⏸ Tạm dừng</h1><p>Uống ngụm nước đã nhé.</p>
+  <button id="resumeBtn" class="bigbtn">▶ Đấu tiếp</button>
+  <p><a href="/" style="color:#0284c7;font-weight:800">← Về LaiberGame</a></p>
+</div></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';}
+addEventListener('resize',resize);resize();
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const rand=(a,b)=>a+Math.random()*(b-a);
+
+// Court in world units: x -14..14 (length), y -7.5..7.5 (width), z height
+const COURT={x:14,y:7.5};
+const HOOPS=[{x:-12.6,y:0,team:1},{x:12.6,y:0,team:0}]; // team0 attacks right hoop
+const RIM_Z=3.05;
+const NAMES=[['Mây','Bông','Tí'],['Hồng','Kẹo','Sữa']];
+const SKIN=['#ffd9b3','#f2b98a','#c98a5e'];
+let players=[],ball=null;
+const S={mode:'menu',time:120,shot:24,score:[0,0],poss:0,control:0,camX:0,zoom:1,zoomT:0,msgT:0,freeze:0};
+function mkPlayer(team,i,x,y){
+  return {team,i,x,y,vx:0,vy:0,z:0,vz:0,face:team? -1:1,run:Math.random()*9,
+    name:NAMES[team][i],skin:SKIN[(i+team)%3],bubble:'',bubbleT:0,stealCool:0,home:{x,y}};
+}
+function resetPositions(possTeam){
+  players=[
+    mkPlayer(0,0,-4,0),mkPlayer(0,1,-7,-4),mkPlayer(0,2,-7,4),
+    mkPlayer(1,0,4,0),mkPlayer(1,1,7,-4),mkPlayer(1,2,7,4)
+  ];
+  if(possTeam===1){players.forEach(p=>{p.x*=-1;p.home.x*=-1;});}
+  ball={x:players[possTeam*3].x,y:players[possTeam*3].y,z:1.1,vx:0,vy:0,vz:0,owner:possTeam*3,state:'held',target:null,shotBy:-1,willScore:false,arc:0};
+  S.poss=possTeam;S.shot=24;S.control=0;
+}
+function reset(){S.time=120;S.score=[0,0];S.freeze=0;resetPositions(0);updateHUD();setMsg('Đội Xanh cầm bóng — tấn công rổ bên phải!');}
+function setMsg(t){$('msg').textContent=t;}
+function toast(t,color){const e=$('toast');e.textContent=t;e.style.color=color||'#ea580c';e.style.opacity=1;clearTimeout(e._h);e._h=setTimeout(()=>e.style.opacity=0,1300);}
+function say(p,t){p.bubble=t;p.bubbleT=1.6;}
+function fmt(t){t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+function updateHUD(){
+  $('scoreMe').textContent=S.score[0];$('scoreOpp').textContent=S.score[1];
+  $('clock').textContent=fmt(S.time);$('shotLeft').textContent=Math.max(0,Math.ceil(S.shot));
+  $('shotClock').className='chip'+(S.shot<=5?' low':'');
+}
+let AC=null;
+function tone(f,d,type,v,slide){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+  const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;
+  if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(40,f+slide),AC.currentTime+d);
+  g.gain.setValueAtTime(v||0.1,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+d);
+  o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+const sfx={bounce(){tone(140,0.09,'sine',0.06,-60);},pass(){tone(600,0.1,'triangle',0.07,200);},
+  score(){[784,988,1318].forEach((f,i)=>setTimeout(()=>tone(f,0.2,'triangle',0.12),i*80));},
+  dunk(){tone(90,0.35,'sine',0.2,-40);setTimeout(()=>tone(1174,0.25,'triangle',0.12),90);},
+  block(){tone(300,0.15,'square',0.06,-150);},steal(){tone(900,0.12,'triangle',0.09,-400);},
+  buzzer(){tone(220,0.7,'square',0.08);}};
+
+// ---------- actions ----------
+function hoopFor(team){return HOOPS[team===0?1:0];}
+function passBall(from){
+  const mates=players.filter(p=>p.team===from.team&&p!==from);
+  // pass to most open mate (farthest from nearest defender), prefer forward
+  let best=mates[0],bs=-1e9;
+  for(const m of mates){
+    const nd=Math.min(...players.filter(p=>p.team!==from.team).map(p=>dist(p,m)));
+    const fwd=(from.team===0?m.x-from.x:from.x-m.x);
+    const sc=nd*2+fwd; if(sc>bs){bs=sc;best=m;}
+  }
+  ball.state='pass';ball.owner=-1;ball.target=best;ball.from=from;
+  const d=dist(from,best),t=clamp(d/16,0.28,0.8);
+  ball.vx=(best.x-from.x)/t;ball.vy=(best.y-from.y)/t;ball.vz=4.5;ball.z=1.5;
+  say(from,'Chuyền nè!');sfx.pass();
+}
+function shootBall(p){
+  const hoop=hoopFor(p.team),d=dist(p,hoop);
+  const isDunk=d<2.6;
+  const defenderD=Math.min(...players.filter(q=>q.team!==p.team).map(q=>dist(q,p)));
+  let acc=isDunk?0.94:clamp(0.86-d*0.045-(defenderD<1.6?0.22:0),0.22,0.85);
+  if(p.team===1)acc*=0.92;
+  ball.willScore=Math.random()<acc;
+  ball.points=d>6.2?3:2;
+  ball.state=isDunk?'dunk':'shot';ball.owner=-1;ball.shotBy=p.team;ball.shooter=p;
+  const t=isDunk?0.42:clamp(0.55+d*0.055,0.7,1.25);
+  const missX=ball.willScore?0:rand(-0.55,0.55),missY=ball.willScore?0:rand(-0.5,0.5);
+  if(isDunk){p.vz=4.6;p.x+=(hoop.x-p.x)*0.45;p.y+=(hoop.y-p.y)*0.45;S.zoomT=0.9;say(p,'ÚP RỔ! 🔥');}
+  ball.x=p.x+p.face*0.5;ball.y=p.y;ball.z=p.z+1.7;ball.arc=t;
+  ball.vx=(hoop.x+missX-ball.x)/t;ball.vy=(hoop.y+missY-ball.y)/t;
+  ball.vz=(RIM_Z-ball.z)/t+0.5*9.8*t;
+  if(!isDunk)say(p,ball.points===3?'Ném 3 điểm!':'Ném nè!');
+  // block chance
+  const blocker=players.filter(q=>q.team!==p.team&&dist(q,p)<1.7)[0];
+  if(blocker&&!isDunk&&Math.random()<0.18){
+    ball.willScore=false;ball.state='loose';
+    ball.vx=rand(-4,4);ball.vy=rand(-4,4);ball.vz=3;
+    blocker.vz=4.2;say(blocker,'BLOCK! 🖐️');toast('🖐️ BLOCK!','#7c3aed');sfx.block();
+  }
+}
+function defendAction(){
+  if(S.mode!=='play')return;
+  const me=players[S.control];
+  if(ball.owner>=0&&players[ball.owner].team===0)return; // attacking: ignore
+  me.vz=4.4;
+  if(ball.owner>=0){
+    const holder=players[ball.owner];
+    if(dist(me,holder)<1.9&&me.stealCool<=0){
+      me.stealCool=1.6;
+      if(Math.random()<0.55){
+        ball.owner=S.control;S.poss=0;S.shot=24;
+        say(me,'Cướp được rồi!');toast('⚡ CƯỚP BÓNG!','#2563eb');sfx.steal();setMsg('Phản công nhanh — rổ bên phải!');
+      }else{say(holder,'Không dễ đâu!');}
+    }
+  }else if(ball.state==='shot'&&ball.shotBy===1&&dist(me,ball)<1.8&&ball.z>2){
+    ball.state='loose';ball.vx=rand(-3,3);ball.vy=rand(-3,3);ball.vz=2;
+    say(me,'BLOCK! 🖐️');toast('🖐️ BLOCK!','#7c3aed');sfx.block();
+  }
+}
+function playerPass(){if(S.mode==='play'&&ball.owner===S.control)passBall(players[S.control]);}
+function playerShoot(){
+  if(S.mode!=='play')return;
+  if(ball.owner===S.control)shootBall(players[S.control]);
+  else if(ball.owner>=0&&players[ball.owner].team===0){S.control=ball.owner;} // switch to holder
+}
+function scoreBasket(team,points,dunk){
+  S.score[team]+=points;updateHUD();
+  if(dunk){toast('🔥 ÚP RỔ! +'+points,team?'#db2777':'#ea580c');sfx.dunk();}
+  else{toast((points===3?'🎯 3 ĐIỂM! +3':'🏀 VÀO RỔ! +2'),team?'#db2777':'#2563eb');sfx.score();}
+  say(players[team*3],team?'Vào rồi! 😎':'Vào rồi! 🎉');
+  S.freeze=1.1;
+  setTimeout(()=>{if(S.mode==='play'||S.mode==='pause'){resetPositions(1-team);setMsg(team===0?'Đội Hồng cầm bóng — phòng thủ!':'Đội Xanh cầm bóng — tấn công!');updateHUD();}},1100);
+}
+function turnover(reason){
+  toast(reason,'#7c3aed');sfx.buzzer();
+  const next=1-S.poss;S.freeze=1.0;
+  setTimeout(()=>{if(S.mode==='play'){resetPositions(next);setMsg(next===0?'Đội Xanh cầm bóng!':'Đội Hồng cầm bóng — phòng thủ!');updateHUD();}},1000);
+}
+
+// ---------- AI ----------
+function moveToward(p,tx,ty,speed,dt){
+  const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy);
+  if(d<0.15){p.vx*=0.8;p.vy*=0.8;return;}
+  p.vx=dx/d*speed;p.vy=dy/d*speed;
+  p.x+=p.vx*dt;p.y+=p.vy*dt;p.face=dx>=0?1:-1;p.run+=dt*speed*2.4;
+}
+function aiThink(dt){
+  const holder=ball.owner>=0?players[ball.owner]:null;
+  for(const p of players){
+    if(p.stealCool>0)p.stealCool-=dt;
+    if(p.bubbleT>0)p.bubbleT-=dt;
+    const idx=players.indexOf(p);
+    if(idx===S.control&&S.mode==='play')continue; // human
+    const myTeamBall=holder&&holder.team===p.team;
+    const hoop=hoopFor(p.team),ownHoop=hoopFor(1-p.team);
+    if(holder===p){
+      // AI ball handler (only team1, or team0 mate briefly)
+      const dHoop=dist(p,hoop);
+      const nearestDef=Math.min(...players.filter(q=>q.team!==p.team).map(q=>dist(q,p)));
+      p.aiT=(p.aiT||0)-dt;
+      if(dHoop<2.7||(dHoop<5.5&&nearestDef>2.2&&Math.random()<dt*0.9))shootBall(p);
+      else if(nearestDef<1.7&&Math.random()<dt*1.6)passBall(p);
+      else if(p.aiT<=0){p.aiT=rand(0.7,1.6);p.tx=hoop.x+rand(-3,3)*(p.team?1:-1);p.ty=clamp(hoop.y+rand(-3.4,3.4),-5.5,5.5);
+        if(Math.random()<0.22)passBall(p);}
+      else moveToward(p,p.tx??hoop.x,p.ty??0,4.6,dt);
+    }else if(myTeamBall){
+      // get open near attacking hoop
+      const spotX=hoop.x+(p.team===0?-1:1)*rand(3.5,6.5)*(0.6+p.i*0.25);
+      const spotY=(p.i-1)*3.6+Math.sin(performance.now()/1400+p.i*2)*1.2;
+      moveToward(p,clamp(spotX,-12.5,12.5),clamp(spotY,-6,6),4.2,dt);
+      // team0 mate with ball passes back / shoots
+      if(holder&&holder.team===0&&players.indexOf(holder)!==S.control){}
+    }else if(holder){
+      // defense: nearest guards holder, others mark / protect hoop
+      const mates=players.filter(q=>q.team===p.team);
+      const sorted=[...mates].sort((a,b)=>dist(a,holder)-dist(b,holder));
+      if(sorted[0]===p){
+        moveToward(p,holder.x+(ownHoop.x>holder.x?0.9:-0.9),holder.y,5.1,dt);
+        if(dist(p,holder)<1.5&&p.stealCool<=0&&holder.team===0){
+          p.stealCool=2.2;
+          if(Math.random()<dt*0.3){
+            ball.owner=players.indexOf(p);S.poss=1;S.shot=24;
+            say(p,'Cướp nè!');toast('⚡ BỊ CƯỚP BÓNG!','#db2777');sfx.steal();setMsg('Mất bóng! Phòng thủ rổ bên trái!');
+          }
+        }
+        if(holder.team===1&&dist(p,holder)<1.6&&Math.random()<dt*0.4)p.vz=4.2;
+      }else{
+        const mark=players[p.team===0?3+p.i:p.i];
+        moveToward(p,(mark.x+ownHoop.x)/2,(mark.y+ownHoop.y)/2,4.4,dt);
+      }
+    }else{
+      // loose / shot: crash boards
+      moveToward(p,ball.x+rand(-0.5,0.5),ball.y+rand(-0.5,0.5),4.8,dt);
+    }
+    p.x=clamp(p.x,-13.4,13.4);p.y=clamp(p.y,-6.9,6.9);
+  }
+  // team0 AI mate holding ball: shoot if close, else pass to human soon
+  if(holder&&holder.team===0&&players.indexOf(holder)!==S.control){
+    holder.aiT=(holder.aiT||0)-dt;
+    if(dist(holder,hoopFor(0))<3)shootBall(holder);
+    else if(holder.aiT<=0){holder.aiT=1.4;
+      if(Math.random()<0.65){ // pass to human
+        ball.state='pass';ball.owner=-1;ball.target=players[S.control];ball.from=holder;
+        const t=clamp(dist(holder,players[S.control])/16,0.28,0.8);
+        ball.vx=(players[S.control].x-holder.x)/t;ball.vy=(players[S.control].y-holder.y)/t;ball.vz=4.5;ball.z=1.5;
+        say(holder,'Của bạn nè!');sfx.pass();
+      }else shootBall(holder);
+    }
+  }
+}
+
+// ---------- update ----------
+let joyX=0,joyY=0;const keys={};
+function update(dt){
+  if(S.freeze>0){S.freeze-=dt;}
+  else{
+    S.time-=dt;S.shot-=dt;
+    if(S.time<=0){S.time=0;updateHUD();return endGame();}
+    if(S.shot<=0){updateHUD();return turnover('⏱ Hết 24 giây!');}
+  }
+  // human movement
+  const me=players[S.control];
+  let mx=joyX,my=joyY;
+  if(keys.KeyA||keys.ArrowLeft)mx-=1; if(keys.KeyD||keys.ArrowRight)mx+=1;
+  if(keys.KeyW||keys.ArrowUp)my-=1; if(keys.KeyS||keys.ArrowDown)my+=1;
+  const mm=Math.hypot(mx,my); if(mm>1){mx/=mm;my/=mm;}
+  const spd=ball.owner===S.control?5.6:6.2;
+  me.vx=mx*spd;me.vy=my*spd;
+  me.x=clamp(me.x+me.vx*dt,-13.4,13.4);me.y=clamp(me.y+me.vy*dt,-6.9,6.9);
+  if(Math.abs(mx)>0.1)me.face=mx>0?1:-1;
+  if(mm>0.1)me.run+=dt*spd*2.4;
+  if(me.bubbleT>0)me.bubbleT-=dt;
+  if(me.stealCool>0)me.stealCool-=dt;
+
+  aiThink(dt);
+  // separation
+  for(let i=0;i<players.length;i++)for(let j=i+1;j<players.length;j++){
+    const a=players[i],b=players[j],d=dist(a,b);
+    if(d<1.05&&d>0.01){const push=(1.05-d)/2,ux=(b.x-a.x)/d,uy=(b.y-a.y)/d;
+      a.x-=ux*push;a.y-=uy*push;b.x+=ux*push;b.y+=uy*push;}
+  }
+  // jumps
+  for(const p of players){if(p.z>0||p.vz>0){p.z+=p.vz*dt;p.vz-=11*dt;if(p.z<=0){p.z=0;p.vz=0;}}}
+  // ball
+  if(ball.state==='held'&&ball.owner>=0){
+    const h=players[ball.owner];
+    const dribble=Math.abs(Math.sin(performance.now()/130+h.run))*0.75;
+    ball.x=h.x+h.face*0.55;ball.y=h.y+0.25;ball.z=h.z+0.35+dribble;
+    if(Math.sin(performance.now()/130+h.run)>0.96)sfx.bounce();
+  }else{
+    ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.z+=ball.vz*dt;ball.vz-=9.8*dt;
+    if(ball.state==='pass'&&ball.target){
+      const t=ball.target;
+      // steer slightly to moving target
+      ball.vx+=(t.x-ball.x)*dt*6;ball.vy+=(t.y-ball.y)*dt*6;
+      if(dist(ball,t)<0.85&&ball.z<2.4){
+        ball.owner=players.indexOf(t);ball.state='held';
+        if(t.team===0)S.control=ball.owner;
+        S.poss=t.team;
+        if(t.team!==S.poss){}
+      }
+      // interception
+      for(const p of players){
+        if(ball.from&&p.team!==ball.from.team&&dist(ball,p)<0.7&&ball.z<2.2&&Math.random()<0.5){
+          ball.owner=players.indexOf(p);ball.state='held';S.poss=p.team;S.shot=24;
+          say(p,'Chặn được!');toast('✋ CHẶN ĐƯỜNG CHUYỀN!','#7c3aed');sfx.steal();
+          if(p.team===0)S.control=ball.owner;
+          break;
+        }
+      }
+    }
+    if((ball.state==='shot'||ball.state==='dunk')){
+      const hoop=hoopFor(ball.shotBy);
+      if(ball.vz<0&&ball.z<=RIM_Z+0.15&&ball.z>RIM_Z-0.7){
+        if(ball.willScore&&Math.hypot(ball.x-hoop.x,ball.y-hoop.y)<0.55){
+          const pts=ball.points,team=ball.shotBy,dunk=ball.state==='dunk';
+          ball.state='loose';ball.vx=0;ball.vy=0;ball.vz=-1;ball.x=hoop.x;ball.y=hoop.y;
+          scoreBasket(team,pts,dunk);
+        }
+      }
+      if(ball.z<0.35&&ball.vz<0){ball.state='loose';ball.z=0.35;ball.vz*=-0.55;ball.vx*=0.7;ball.vy*=0.7;sfx.bounce();}
+    }
+    if(ball.state==='loose'){
+      if(ball.z<0.35&&ball.vz<0){ball.z=0.35;ball.vz*=-0.55;ball.vx*=0.75;ball.vy*=0.75;}
+      ball.vx*=Math.pow(0.4,dt);ball.vy*=Math.pow(0.4,dt);
+      // pickup
+      let best=null,bd=1.15;
+      for(const p of players){const d=dist(ball,p);if(d<bd&&ball.z<2.3){bd=d;best=p;}}
+      if(best&&S.freeze<=0){
+        ball.owner=players.indexOf(best);ball.state='held';
+        if(best.team!==S.poss){S.shot=24;}
+        S.poss=best.team;
+        if(best.team===0){S.control=ball.owner;setMsg('Có bóng! Tấn công rổ bên phải!');}
+        else setMsg('Đội Hồng có bóng — phòng thủ!');
+        say(best,'Bóng của mình!');
+      }
+      if(Math.abs(ball.x)>14.2||Math.abs(ball.y)>8){
+        turnover('🏀 Bóng ra ngoài sân!');
+      }
+    }
+  }
+  // camera follows ball / holder
+  const focusX=ball.owner>=0?players[ball.owner].x:ball.x;
+  S.camX+=(clamp(focusX,-6.5,6.5)-S.camX)*Math.min(1,dt*3);
+  if(S.zoomT>0){S.zoomT-=dt;S.zoom+=(1.28-S.zoom)*Math.min(1,dt*6);}
+  else S.zoom+=(1-S.zoom)*Math.min(1,dt*3);
+  updateHUD();
+}
+function endGame(){
+  S.mode='end';sfx.buzzer();
+  const win=S.score[0]>S.score[1],draw=S.score[0]===S.score[1];
+  $('endTitle').textContent=draw?'🤝 Hòa rồi!':win?'🏆 Đội Xanh thắng!':'☁️ Đội Hồng thắng';
+  $('endText').textContent=`Tỉ số chung cuộc ${S.score[0]} – ${S.score[1]}. `+(win?'Úp rổ cháy quá!':draw?'Đấu lại phân thắng bại nhé!':'Đấu lại phục thù nhé!');
+  $('endScreen').classList.remove('hidden');
+}
+
+// ---------- drawing ----------
+function proj(x,y,z){
+  const scale=Math.min(W/30,H/17)*S.zoom;
+  const horizon=H*0.30;
+  const depth=1+(y+7.5)/15*0.55; // nearer (y+) bigger
+  return {x:W/2+(x-S.camX)*scale*depth, y:horizon+(y+7.5)*scale*0.52 - z*scale*depth, s:scale*depth};
+}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+function drawCourt(){
+  // wall
+  const wall=ctx.createLinearGradient(0,0,0,H*0.42);
+  wall.addColorStop(0,'#7dd3fc');wall.addColorStop(1,'#e0f2fe');
+  ctx.fillStyle=wall;ctx.fillRect(0,0,W,H*0.42);
+  // crowd dots + banners
+  for(let i=0;i<90;i++){
+    const x=(i*97)%W,y=18+((i*53)%Math.max(40,H*0.2));
+    ctx.fillStyle=['#fff','#fde68a','#f9a8d4','#a7f3d0'][i%4];
+    ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();
+  }
+  ctx.fillStyle='rgba(255,255,255,.92)';
+  rr(W/2-150,10,300,34,17);ctx.fill();
+  ctx.setLineDash([6,5]);ctx.strokeStyle='#38bdf8';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#0284c7';ctx.font='900 17px system-ui';ctx.textAlign='center';
+  ctx.fillText('🏀 LAIBER STREETBALL 3v3',W/2,33);
+  // floor
+  const fl=ctx.createLinearGradient(0,H*0.3,0,H);
+  fl.addColorStop(0,'#f6c177');fl.addColorStop(1,'#e89b4e');
+  ctx.fillStyle=fl;ctx.fillRect(0,H*0.3,W,H*0.7);
+  // court lines via projection
+  const line=(pts,color,width)=>{
+    ctx.strokeStyle=color;ctx.lineWidth=width||3;ctx.beginPath();
+    pts.forEach(([x,y],i)=>{const p=proj(x,y,0);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);});
+    ctx.stroke();
+  };
+  line([[-14,-7.5],[14,-7.5],[14,7.5],[-14,7.5],[-14,-7.5]],'#fff',4);
+  line([[0,-7.5],[0,7.5]],'#fff',3);
+  // center circle
+  ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();
+  for(let a=0;a<=Math.PI*2+0.1;a+=0.2){const p=proj(Math.cos(a)*1.8,Math.sin(a)*1.8,0);a?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}
+  ctx.stroke();
+  // keys + 3pt arcs
+  [-1,1].forEach(s=>{
+    line([[s*14,-2.4],[s*8.2,-2.4],[s*8.2,2.4],[s*14,2.4]],s<0?'#f9a8d4':'#7dd3fc',4);
+    ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();
+    for(let a=-1.25;a<=1.25;a+=0.12){
+      const hx=s*12.6,px=hx-s*Math.cos(a)*6.2,py=Math.sin(a)*6.2;
+      const p=proj(px,py,0);a===-1.25?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);
+    }
+    ctx.stroke();
+  });
+  // felt stitch dots on floor
+  ctx.fillStyle='rgba(255,255,255,.35)';
+  for(let i=0;i<60;i++){const p=proj(-14+(i*37%28),-7+(i*23%14),0);ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,7);ctx.fill();}
+}
+function drawHoop(hoop){
+  const base=proj(hoop.x+(hoop.x<0?-1.1:1.1),0,0);
+  const top=proj(hoop.x+(hoop.x<0?-0.55:0.55),0,3.9);
+  ctx.strokeStyle='#475569';ctx.lineWidth=Math.max(5,base.s*0.16);ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.lineTo(top.x,top.y);ctx.stroke();
+  const board=proj(hoop.x+(hoop.x<0?-0.45:0.45),0,3.45);
+  ctx.fillStyle='rgba(255,255,255,.95)';
+  rr(board.x-board.s*0.08,board.y-board.s*0.62,board.s*0.16,board.s*1.05,6);ctx.fill();
+  ctx.strokeStyle=hoop.team===0?'#db2777':'#0284c7';ctx.lineWidth=3;ctx.stroke();
+  const rim=proj(hoop.x,0,RIM_Z);
+  ctx.strokeStyle='#ea580c';ctx.lineWidth=Math.max(4,rim.s*0.11);
+  ctx.beginPath();ctx.ellipse(rim.x,rim.y,rim.s*0.34,rim.s*0.13,0,0,7);ctx.stroke();
+  // net
+  ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=2;
+  for(let i=-2;i<=2;i++){
+    ctx.beginPath();ctx.moveTo(rim.x+i*rim.s*0.15,rim.y+2);
+    ctx.lineTo(rim.x+i*rim.s*0.07,rim.y+rim.s*0.52);ctx.stroke();
+  }
+  ctx.beginPath();ctx.ellipse(rim.x,rim.y+rim.s*0.52,rim.s*0.17,rim.s*0.07,0,0,7);ctx.stroke();
+}
+function drawPlayer(p){
+  const pos=proj(p.x,p.y,p.z),s=pos.s;
+  const ground=proj(p.x,p.y,0);
+  // shadow
+  ctx.fillStyle='rgba(120,53,15,.28)';
+  ctx.beginPath();ctx.ellipse(ground.x,ground.y,s*0.52,s*0.16,0,0,7);ctx.fill();
+  const teamCol=p.team===0?'#2563eb':'#db2777';
+  const teamLight=p.team===0?'#93c5fd':'#f9a8d4';
+  const bob=Math.abs(Math.sin(p.run))*s*0.06;
+  const cx=pos.x,feetY=pos.y-bob;
+  const legSwing=Math.sin(p.run)*s*0.3;
+  // legs + shoes (voxel-ish blocks)
+  ctx.fillStyle='#1e293b';
+  rr(cx-s*0.34,feetY-s*0.62+Math.max(0,legSwing)*0.4,s*0.26,s*0.6,5);ctx.fill();
+  rr(cx+s*0.1,feetY-s*0.62+Math.max(0,-legSwing)*0.4,s*0.26,s*0.6,5);ctx.fill();
+  ctx.fillStyle='#fff';
+  rr(cx-s*0.4,feetY-s*0.16+Math.max(0,legSwing)*0.4,s*0.38,s*0.17,5);ctx.fill();
+  rr(cx+s*0.04,feetY-s*0.16+Math.max(0,-legSwing)*0.4,s*0.38,s*0.17,5);ctx.fill();
+  // shorts + jersey
+  ctx.fillStyle=teamCol;rr(cx-s*0.44,feetY-s*1.02,s*0.88,s*0.46,7);ctx.fill();
+  ctx.fillStyle=teamLight;rr(cx-s*0.47,feetY-s*1.72,s*0.94,s*0.78,10);ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.setLineDash([5,4]);
+  rr(cx-s*0.47,feetY-s*1.72,s*0.94,s*0.78,10);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=teamCol;ctx.font=`950 ${s*0.52}px system-ui`;ctx.textAlign='center';
+  ctx.fillText(String(p.i+1),cx,feetY-s*1.12);
+  // arms
+  const hasBall=ball&&ball.owner===players.indexOf(p);
+  const armY=hasBall?feetY-s*1.05:feetY-s*1.35+Math.sin(p.run)*s*0.12;
+  ctx.strokeStyle=p.skin;ctx.lineWidth=s*0.21;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(cx-s*0.45,feetY-s*1.6);ctx.lineTo(cx-s*0.72,armY);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx+s*0.45,feetY-s*1.6);ctx.lineTo(cx+s*0.72,hasBall?armY:feetY-s*1.35-Math.sin(p.run)*s*0.12);ctx.stroke();
+  // big chibi head
+  const hy=feetY-s*2.28;
+  ctx.fillStyle=p.skin;ctx.beginPath();ctx.arc(cx,hy,s*0.56,0,7);ctx.fill();
+  // hair / headband
+  ctx.fillStyle=p.team===0?'#1d4ed8':'#831843';
+  ctx.beginPath();ctx.arc(cx,hy-s*0.14,s*0.57,Math.PI*1.02,Math.PI*1.98);ctx.fill();
+  ctx.fillStyle=teamCol;rr(cx-s*0.57,hy-s*0.42,s*1.14,s*0.24,6);ctx.fill();
+  // eyes + smile
+  ctx.fillStyle='#1e293b';
+  ctx.beginPath();ctx.arc(cx+p.face*s*0.16-s*0.17,hy+s*0.05,s*0.065,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(cx+p.face*s*0.16+s*0.17,hy+s*0.05,s*0.065,0,7);ctx.fill();
+  ctx.strokeStyle='#1e293b';ctx.lineWidth=2.4;
+  ctx.beginPath();ctx.arc(cx+p.face*s*0.14,hy+s*0.2,s*0.17,0.25,Math.PI-0.6);ctx.stroke();
+  ctx.fillStyle='rgba(244,114,182,.55)';
+  ctx.beginPath();ctx.arc(cx-s*0.36,hy+s*0.22,s*0.11,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(cx+s*0.38,hy+s*0.22,s*0.11,0,7);ctx.fill();
+  // control ring + name
+  if(players.indexOf(p)===S.control&&S.mode==='play'){
+    ctx.strokeStyle='#f59e0b';ctx.lineWidth=4;
+    ctx.beginPath();ctx.ellipse(ground.x,ground.y,s*0.68,s*0.22,0,0,7);ctx.stroke();
+    ctx.fillStyle='#f59e0b';ctx.font=`950 ${Math.max(13,s*0.42)}px system-ui`;
+    ctx.fillText('▼ BẠN',cx,hy-s*0.95);
+  }else{
+    ctx.fillStyle='rgba(12,74,110,.85)';ctx.font=`800 ${Math.max(11,s*0.34)}px system-ui`;
+    ctx.fillText(p.name,cx,hy-s*0.82);
+  }
+  // speech bubble
+  if(p.bubbleT>0&&p.bubble){
+    ctx.font=`800 ${Math.max(12,s*0.4)}px system-ui`;
+    const tw=ctx.measureText(p.bubble).width+22;
+    const bx=clamp(cx-tw/2,6,W-tw-6),by=hy-s*1.75;
+    ctx.fillStyle='rgba(255,255,255,.96)';rr(bx,by,tw,30,15);ctx.fill();
+    ctx.strokeStyle=teamCol;ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(cx-7,by+29);ctx.lineTo(cx+7,by+29);ctx.lineTo(cx,by+40);ctx.closePath();
+    ctx.fillStyle='rgba(255,255,255,.96)';ctx.fill();
+    ctx.fillStyle='#0c4a6e';ctx.fillText(p.bubble,bx+tw/2,by+21);
+  }
+}
+function drawBall(){
+  const pos=proj(ball.x,ball.y,ball.z),s=pos.s;
+  const ground=proj(ball.x,ball.y,0);
+  ctx.fillStyle='rgba(120,53,15,.3)';
+  ctx.beginPath();ctx.ellipse(ground.x,ground.y,s*0.3,s*0.1,0,0,7);ctx.fill();
+  const r=Math.max(9,s*0.34);
+  const g=ctx.createRadialGradient(pos.x-r*0.35,pos.y-r*0.35,r*0.2,pos.x,pos.y,r);
+  g.addColorStop(0,'#fdba74');g.addColorStop(1,'#ea580c');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(pos.x,pos.y,r,0,7);ctx.fill();
+  ctx.strokeStyle='#7c2d12';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(pos.x,pos.y,r,0,7);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(pos.x-r,pos.y);ctx.lineTo(pos.x+r,pos.y);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(pos.x,pos.y-r);ctx.lineTo(pos.x,pos.y+r);ctx.stroke();
+  ctx.beginPath();ctx.ellipse(pos.x,pos.y,r*0.55,r,0,0,7);ctx.stroke();
+}
+function draw(){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  drawCourt();
+  drawHoop(HOOPS[0]);drawHoop(HOOPS[1]);
+  const sorted=[...players].sort((a,b)=>a.y-b.y);
+  for(const p of sorted){
+    if(ball&&ball.y<p.y&&!sorted._ballDrawn){/* ball behind */}
+    drawPlayer(p);
+  }
+  if(ball)drawBall();
+}
+
+// ---------- input ----------
+addEventListener('keydown',e=>{
+  keys[e.code]=true;
+  if(e.code==='Space'){e.preventDefault();playerShoot();}
+  if(e.code==='KeyJ')playerPass();
+  if(e.code==='KeyK')defendAction();
+  if(e.code==='KeyP'||e.code==='Escape')togglePause();
+});
+addEventListener('keyup',e=>keys[e.code]=false);
+const joy=$('joy'),knob=$('joyKnob');let joyId=null;
+function joyMove(e){
+  const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  let dx=(e.clientX-cx)/(r.width/2),dy=(e.clientY-cy)/(r.height/2);
+  const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m;}
+  joyX=dx;joyY=dy;
+  knob.style.transform=`translate(calc(-50% + ${dx*32}px),calc(-50% + ${dy*32}px))`;
+}
+joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);joyMove(e);e.preventDefault();});
+joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e);});
+const joyEnd=e=>{if(e.pointerId===joyId){joyId=null;joyX=joyY=0;knob.style.transform='translate(-50%,-50%)';}};
+joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
+const tap=(el,fn)=>el.addEventListener('pointerdown',e=>{e.preventDefault();fn();});
+tap($('btnPass'),playerPass);tap($('btnShoot'),playerShoot);tap($('btnDef'),defendAction);
+function togglePause(){
+  if(S.mode==='play'){S.mode='pause';$('pauseScreen').classList.remove('hidden');}
+  else if(S.mode==='pause'){S.mode='play';$('pauseScreen').classList.add('hidden');}
+}
+$('pauseBtn').addEventListener('click',togglePause);
+$('resumeBtn').addEventListener('click',togglePause);
+$('startBtn').addEventListener('click',()=>{$('startScreen').classList.add('hidden');reset();S.mode='play';toast('🏀 VÀO SÂN!','#2563eb');});
+$('againBtn').addEventListener('click',()=>{$('endScreen').classList.add('hidden');reset();S.mode='play';});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+
+reset();S.mode='menu';
+let last=performance.now();
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt=Math.min((now-last)/1000,0.05);last=now;
+  if(S.mode==='play')update(dt);
+  else{ // menu idle animation
+    for(const p of players){p.run+=dt*3;if(p.bubbleT>0)p.bubbleT-=dt;}
+    if(ball&&ball.owner>=0){const h=players[ball.owner];ball.x=h.x+h.face*0.55;ball.y=h.y+0.25;ball.z=0.35+Math.abs(Math.sin(now/130))*0.75;}
+    S.camX=Math.sin(now/2600)*2.5;
+  }
+  draw();
+}
+requestAnimationFrame(loop);
+window.__game={S,players:()=>players,ball:()=>ball,playerShoot,playerPass,defendAction,
+  start:()=>{$('startScreen').classList.add('hidden');reset();S.mode='play';}};
+</script>
+
+<!-- LaiberGame: xoay ngang de choi -->
+<style>
+#lg-rotate{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:rgba(4,10,24,.94);color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:24px}
+#lg-rotate .box{max-width:340px}
+#lg-rotate .ico{font-size:54px;display:inline-block;animation:lgr 1.6s ease-in-out infinite}
+@keyframes lgr{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+#lg-rotate h2{margin:14px 0 6px;font-size:22px}
+#lg-rotate p{margin:0 0 18px;color:#bcd3f5;font-size:15px;line-height:1.45}
+#lg-rotate button{background:linear-gradient(135deg,#22c55e,#0ea5e9);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:17px;font-weight:700;cursor:pointer}
+body.lg-force{position:fixed!important;top:0!important;left:100vw!important;width:100vh!important;height:100vw!important;transform:rotate(90deg);transform-origin:0 0;overflow:hidden!important}
+</style>
+<div id="lg-rotate"><div class="box"><span class="ico">📱</span><h2>Xoay ngang để chơi</h2>
+<p>Game này chơi đẹp nhất ở màn hình ngang. Bấm nút dưới hoặc xoay điện thoại của bạn.</p>
+<button id="lg-rotate-btn" type="button">↻ Chơi xoay ngang</button></div></div>
+<script>
+(function(){
+ var gate=document.getElementById('lg-rotate'),forced=false;
+ function portrait(){return matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth&&innerWidth<=1024}
+ function check(){gate.style.display=(!forced&&portrait())?'flex':'none'}
+ function remap(e){
+   if(!forced)return;
+   var W=innerWidth,vx=e.clientX,vy=e.clientY;
+   try{Object.defineProperty(e,'clientX',{value:vy});Object.defineProperty(e,'clientY',{value:W-vx})}catch(_){}
+ }
+ ['pointerdown','pointermove','pointerup','mousedown','mousemove','mouseup','click'].forEach(function(t){
+   addEventListener(t,remap,true);
+ });
+ function force(){
+   if(forced||!portrait()){check();return}
+   forced=true;document.body.classList.add('lg-force');gate.style.display='none';
+   var W=innerWidth,H=innerHeight;
+   try{Object.defineProperty(window,'innerWidth',{get:function(){return forced?H:W},configurable:true});
+       Object.defineProperty(window,'innerHeight',{get:function(){return forced?W:H},configurable:true})}catch(_){}
+   setTimeout(function(){dispatchEvent(new Event('resize'))},60);
+ }
+ document.getElementById('lg-rotate-btn').addEventListener('click',function(){
+   var p=document.documentElement.requestFullscreen?document.documentElement.requestFullscreen().catch(function(){}):Promise.resolve();
+   Promise.resolve(p).then(function(){
+     if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape').catch(function(){});
+   }).then(function(){setTimeout(function(){if(portrait())force();else check()},450)});
+ });
+ addEventListener('resize',function(){if(forced&&innerWidth>innerHeight){forced=false;document.body.classList.remove('lg-force');setTimeout(function(){dispatchEvent(new Event('resize'))},60)}check()});
+ addEventListener('orientationchange',function(){setTimeout(check,250)});
+ check();
+})();
+</script>
+</body>
+</html>
