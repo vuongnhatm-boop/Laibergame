@@ -53,7 +53,19 @@ canvas{display:block}
 @keyframes kopop{from{transform:scale(.2) rotate(-14deg)}to{transform:scale(1) rotate(-4deg)}}
 .hidden{display:none!important}
 #back{position:fixed;top:calc(66px + env(safe-area-inset-top));left:12px;z-index:6;background:rgba(255,255,255,.85);color:#0369a1;text-decoration:none;font:700 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:2px dashed #7dd3fc}
-@media (max-height:430px){#joy{width:104px;height:104px}#skills{transform:scale(.82);transform-origin:bottom right}.card{padding:16px 20px}}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 2px;text-align:left}
+.guide .col{background:#f0f9ff;border:2px dashed #7dd3fc;border-radius:18px;padding:11px 13px}
+.guide h3{font-size:15px;color:#0369a1;margin-bottom:7px}
+.guide ul{list-style:none;font-size:13.5px;line-height:1.85;color:#0c4a6e;font-weight:600}
+kbd{display:inline-block;min-width:24px;text-align:center;background:#fff;border:2px solid #38bdf8;border-bottom-width:4px;border-radius:7px;padding:0 6px;font:900 12.5px system-ui,sans-serif;color:#0369a1}
+.skill .key{position:absolute;top:-7px;left:-7px;background:#fff;color:#0369a1;border:2px solid #38bdf8;border-radius:8px;font-size:12px;font-weight:1000;padding:1px 7px;box-shadow:0 2px 0 rgba(2,132,199,.35)}
+#helpBar{position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(8,47,73,.78);color:#e0f2fe;font-weight:800;font-size:13px;padding:7px 16px;border-radius:999px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(8,47,73,.35)}
+#helpBar kbd{background:#0c4a6e;border-color:#38bdf8;color:#fff;min-width:20px;font-size:11.5px}
+#helpBtn{position:absolute;top:calc(66px + env(safe-area-inset-top));right:12px;width:56px;height:56px;border-radius:50%;border:3px dashed #38bdf8;background:rgba(255,255,255,.92);color:#0369a1;font-size:20px;font-weight:1000;pointer-events:auto;cursor:pointer;font-family:inherit}
+#muteBtn{position:absolute;top:calc(130px + env(safe-area-inset-top));right:12px;width:56px;height:56px;border-radius:50%;border:3px dashed #38bdf8;background:rgba(255,255,255,.92);font-size:22px;pointer-events:auto;cursor:pointer;font-family:inherit}
+@media (max-width:640px){.guide{grid-template-columns:1fr}#helpBar{font-size:11.5px;padding:6px 10px;max-width:96vw;white-space:normal;text-align:center}}
+@media (max-height:430px){#helpBar{max-width:46vw;white-space:normal;text-align:center;font-size:11.5px;line-height:1.5;bottom:6px}}
+@media (max-height:430px){#joy{width:104px;height:104px}#skills{transform:scale(.82);transform-origin:bottom right}.card{padding:16px 20px}.guide ul{line-height:1.6;font-size:12.5px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js"}}</script>
 </head>
@@ -71,17 +83,37 @@ canvas{display:block}
   <div id="dmgLayer"></div>
   <div id="joy"><div id="knob">🐾</div></div>
   <div id="skills">
-    <button class="skill" id="sk0"><span class="ico">🐾</span>CÀO</button>
-    <button class="skill" id="sk1"><span class="ico">⚡</span>DASH SÉT</button>
-    <button class="skill" id="sk2"><span class="ico">👥</span>PHÂN THÂN</button>
-    <button class="skill" id="sk3"><span class="ico">🌀</span>CÀO XOÁY</button>
+    <button class="skill" id="sk0"><span class="key">J</span><span class="ico">🐾</span>CÀO</button>
+    <button class="skill" id="sk1"><span class="key">K</span><span class="ico">⚡</span>DASH SÉT</button>
+    <button class="skill" id="sk2"><span class="key">L</span><span class="ico">👥</span>PHÂN THÂN</button>
+    <button class="skill" id="sk3"><span class="key">;</span><span class="ico">🌀</span>CÀO XOÁY</button>
   </div>
+  <div id="helpBar">💻 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / phím mũi tên: di chuyển &nbsp;·&nbsp; <kbd>J</kbd> Cào &nbsp;<kbd>K</kbd> Dash &nbsp;<kbd>L</kbd> Phân thân &nbsp;<kbd>;</kbd> Xoáy &nbsp;·&nbsp; 📱 Joystick + chạm nút kỹ năng &nbsp;·&nbsp; <kbd>H</kbd> ẩn/hiện</div>
+  <button id="helpBtn" title="Hướng dẫn điều khiển (phím H)">?</button>
+  <button id="muteBtn" title="Bật/tắt tiếng">🔊</button>
 </div>
 <div class="overlay" id="startOv">
   <div class="card">
     <h1>🐱 MÈO <b>ĐỐI KHÁNG</b><br>CHỢ NỈ 🧣</h1>
     <p>Mèo Cam viền trắng đấu Mèo Đen khăn đỏ giữa chợ vải nỉ! Cào, dash tia sét, phân thân 3 mèo màu và cào xoáy — hạ gục đối thủ bằng KO!</p>
-    <div class="keys"><span>🕹️ Joystick / WASD di chuyển</span><span>J Cào</span><span>K Dash sét</span><span>L Phân thân</span><span>; Cào xoáy</span></div>
+    <div class="guide">
+      <div class="col"><h3>💻 Chơi trên máy tính</h3><ul>
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> hoặc phím mũi tên — di chuyển</li>
+        <li><kbd>J</kbd> Cào &nbsp; <kbd>K</kbd> Dash tia sét</li>
+        <li><kbd>L</kbd> Phân thân 3 mèo &nbsp; <kbd>;</kbd> Cào xoáy</li>
+        <li>Phím <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> cũng dùng kỹ năng</li>
+        <li>Chuột: bấm trực tiếp nút kỹ năng góc phải</li>
+        <li><kbd>H</kbd> ẩn/hiện thanh hướng dẫn trong trận</li>
+      </ul></div>
+      <div class="col"><h3>📱 Chơi trên điện thoại</h3><ul>
+        <li>Xoay ngang màn hình để chơi đẹp nhất</li>
+        <li>🕹️ Kéo joystick góc trái — di chuyển</li>
+        <li>Chạm nút 🐾 CÀO / ⚡ DASH SÉT góc phải</li>
+        <li>Chạm 👥 PHÂN THÂN / 🌀 CÀO XOÁY</li>
+        <li>Số trên nút = giây hồi chiêu còn lại</li>
+        <li>Nút <b>?</b> góc phải — bật/tắt hướng dẫn</li>
+      </ul></div>
+    </div>
     <button class="bigbtn" id="startBtn">⚔️ VÀO TRẬN!</button>
   </div>
 </div>
@@ -398,13 +430,14 @@ function boltFx(a,b){
 }
 
 // ---- audio (synth) ----
-let AC=null;
+let AC=null,muted=localStorage.getItem('meoMuted')==='1';
 function audio(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
 function tone(f0,f1,dur,type='sine',vol=.16){
+  if(muted)return;
   try{const ac=audio(),o=ac.createOscillator(),gn=ac.createGain();
   o.type=type;o.frequency.setValueAtTime(f0,ac.currentTime);
   o.frequency.exponentialRampToValueAtTime(Math.max(f1,1),ac.currentTime+dur);
-  gn.gain.setValueAtTime(vol,ac.currentTime);gn.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);
+  gn.gain.setValueAtTime(vol*.8,ac.currentTime);gn.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);
   o.connect(gn).connect(ac.destination);o.start();o.stop(ac.currentTime+dur);}catch(e){}
 }
 const sfx={
@@ -534,6 +567,7 @@ addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;
   if(e.key==='k'||e.key==='K'||e.key==='2')skill(player,enemy,1);
   if(e.key==='l'||e.key==='L'||e.key==='3')skill(player,enemy,2);
   if(e.key===';'||e.key==='4')skill(player,enemy,3);
+  if(e.key==='h'||e.key==='H')$('helpBar').classList.toggle('hidden');
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 for(let i=0;i<4;i++){
@@ -808,6 +842,9 @@ $('againBtn').addEventListener('click',()=>{
   audio();$('koOv').classList.add('hidden');reset();playing=true;
   say(player,'Đấu lại nè!');say(enemy,'Tới luôn!');
 });
+$('helpBtn').addEventListener('click',()=>$('helpBar').classList.toggle('hidden'));
+const muteBtn=$('muteBtn');muteBtn.textContent=muted?'🔇':'🔊';
+muteBtn.addEventListener('click',()=>{muted=!muted;localStorage.setItem('meoMuted',muted?'1':'0');muteBtn.textContent=muted?'🔇':'🔊';if(!muted)sfx.clone();});
 // QA hooks
 window.__game={player,enemy,skill,reset,get playing(){return playing},start:()=>$('startBtn').click()};
 </script>
