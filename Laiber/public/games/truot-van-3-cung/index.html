@@ -44,7 +44,7 @@
 <div id="menu">
 <h1>🛹 Trượt Ván 3 Cung Đường</h1>
 <p><span class="pc"><b>1️⃣ Carve</b> A/D nghiêng qua cua &nbsp;·&nbsp; <b>2️⃣ Tuck</b> W/Shift cúi lấy tốc độ &nbsp;·&nbsp; <b>3️⃣ Slide</b> S phanh trước cua gắt</span><span class="mob"><b>1️⃣ Carve</b> ◀ ▶ nghiêng qua cua &nbsp;·&nbsp; <b>2️⃣ TUCK</b> cúi lấy tốc độ &nbsp;·&nbsp; <b>3️⃣ SLIDE</b> phanh trước cua gắt</span><br>
-Điểm = carve sạch + giữ tốc độ kiểm soát, combo tăng khi không chạm lan can. Đội mũ, đeo găng &amp; đệm gối nhé! 🪖</p>
+Điểm = carve sạch + giữ tốc độ kiểm soát, combo tăng khi không chạm lan can. Đội mũ, đeo găng &amp; đệm gối nhé! 🪖<br><b>⚠️ Chỉ trượt trong game. Ngoài đời hãy đội mũ, chọn đường vắng, có người lớn đi cùng.</b></p>
 <div class="cards">
 <button class="card" data-course="0"><h3>🌫️ Jeju 1100</h3><div>Cao nguyên sương mù, rừng rậm, đường ướt vũng nước, trạm xe buýt, biển nâu.</div><div class="go">▶ TRƯỢT</div></button>
 <button class="card" data-course="1"><h3>🗼 Namsan</h3><div>Đường núi trong phố, trời sáng, tháp Seoul phía xa, chim bay.</div><div class="go">▶ TRƯỢT</div></button>
@@ -177,7 +177,7 @@ function buildWorld(ci){
  const blob=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.05,1),leafM,tc);
  pine1.castShadow=blob.castShadow=true;
  const col=new THREE.Color();
- for(let i=0;i<tc;i++){const t=R(),p=P(t),sg=R()<.5?-1:1,d=13.5+Math.pow(R(),1.5)*44,sc=.95+R()*1.25,pine=i%3!==2;
+ for(let i=0;i<tc;i++){const t=.025+R()*.955,p=P(t),sg=R()<.5?-1:1,d=17+Math.pow(R(),1.5)*44,sc=.95+R()*1.25,pine=i%3!==2;
   V.copy(p).addScaledVector(side(t),sg*d);const gy=p.y-1.2+Math.max(0,d-14)*.34;
   Q.setFromEuler(new THREE.Euler((R()-.5)*.05,R()*6.3,(R()-.5)*.05));SC.set(sc,sc*(0.9+R()*.35),sc);
   const bx=V.x,bz=V.z;
@@ -405,7 +405,7 @@ for(const[id,k]of[['bL','left'],['bR','right'],['bTuck','tuck'],['bSlide','slide
 const msgEl=document.getElementById('msg'),warnEl=document.getElementById('warn');let msgTimer=0;
 function msg(s,hold=1.6){msgEl.textContent=s;msgEl.style.opacity=1;msgTimer=hold;}
 function start(ci){S.course=ci;buildWorld(ci);
- Object.assign(S,{t:0,lat:0,speed:7,steer:0,time:0,playing:true,finished:false,jumpY:0,jumpV:0,lean:0,slide:0,score:0,combo:1,clean:0});
+ Object.assign(S,{t:0,lat:0,speed:5,steer:0,time:0,playing:true,finished:false,jumpY:0,jumpV:0,lean:0,slide:0,score:0,combo:1,clean:0});
  document.getElementById('menu').style.display='none';
  document.getElementById('courseName').textContent=COURSES[ci].name;
  audio();AC?.resume();msg(COURSES[ci].name+' — GO! 🏁');beep(660,.18,'triangle',.2);}
@@ -430,9 +430,9 @@ function frame(now){
   const steerIn=((keys.KeyA||keys.ArrowLeft||touch.left)?-1:0)+((keys.KeyD||keys.ArrowRight||touch.right)?1:0);
   const slideIn=keys.KeyS||keys.ArrowDown||touch.slide;
   S.steer+=(steerIn-S.steer)*Math.min(1,dt*7);
-  let acc=7.5-(tuckIn?.0016:.0042)*S.speed*S.speed;
+  let acc=3.1-(tuckIn?.0022:.0055)*S.speed*S.speed;
   if(slideIn){acc-=9.5;S.slide=Math.min(1,S.slide+dt*5);}else S.slide=Math.max(0,S.slide-dt*4);
-  S.speed=THREE.MathUtils.clamp(S.speed+acc*dt,4,tuckIn?34:27);
+  S.speed=THREE.MathUtils.clamp(S.speed+acc*dt,3.5,tuckIn?23:18.5);
   const curveAhead=W.T(Math.min(1,S.t+.014)).x-W.T(S.t).x;
   const grip=THREE.MathUtils.clamp(1-Math.abs(curveAhead)*S.speed*.09-(S.slide?.25:0),.12,1);
   gripFill.style.width=(grip*100)+'%';gripFill.style.background=grip>.55?'#4ade80':grip>.3?'#ffd23f':'#ff5a3c';
@@ -441,7 +441,7 @@ function frame(now){
   S.lat+=S.steer*dt*(5.5+S.speed*.16)*(1-S.slide*.35);
   S.lat-=curveAhead*S.speed*dt*2.1;
   S.clean+=dt;if(S.clean>4){S.combo=Math.min(8,S.combo+1);S.clean=0;}
-  S.score+=dt*S.combo*(2+Math.abs(S.steer)*7+(S.speed>14&&S.speed<27?3:0));
+  S.score+=dt*S.combo*(2+Math.abs(S.steer)*7+(S.speed>10&&S.speed<19?3:0));
   if(Math.abs(S.lat)>4.6){S.lat=Math.sign(S.lat)*3.4;S.speed*=.62;S.combo=1;S.clean=0;msg('💥 Chạm lan can — mất combo!',1);beep(120,.2,'square',.14);}
   S.t+=S.speed*dt/W.LEN;
   if((keys.Space||touch.jump)&&S.jumpY===0){S.jumpV=4.6;beep(520,.12,'triangle',.1);}
