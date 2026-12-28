@@ -500,7 +500,7 @@ function draw(){
  ctx.fillStyle='#9fd8a8';ctx.fillRect(camX-20,camY-20,W+40,H+40);
  zones.forEach(z=>{ctx.fillStyle=z.c;ctx.fillRect(z.x,z.y,z.w,z.h);
    ctx.strokeStyle='rgba(255,255,255,.65)';ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.strokeRect(z.x,z.y,z.w,z.h);ctx.setLineDash([]);
-   ctx.font='900 21px system-ui';ctx.fillStyle='rgba(12,74,110,.75)';ctx.fillText(z.n,z.x+16,z.y+32)});
+   ctx.font='900 21px system-ui';ctx.fillStyle='rgba(12,74,110,.42)';ctx.fillText(z.n,z.x+16,z.y+32)});
  // vạch đường
  ctx.fillStyle='#fde68a';for(let x=80;x<WORLD.w-60;x+=90)ctx.fillRect(x,1224,48,8);
  // mái che / vùng an toàn mưa
@@ -582,6 +582,6 @@ $('startBtn').onclick=()=>{audio();SFX.meow();$('menu').classList.add('hidden');
 $('againBtn').onclick=()=>{$('endBox').classList.add('hidden');newGame();G.playing=true;G.paused=false;
  toast('🌅 Một ngày mới lại bắt đầu. Lần này thử lựa chọn khác nhé!',4)};
 requestAnimationFrame(loop);
-window.__meoTest={get G(){return G},interact,finishDay,setQuest,choose};
+window.__meoTest={get G(){return G},get npcs(){return npcs},interact,finishDay,setQuest,choose};
 </script>
 </body></html>
