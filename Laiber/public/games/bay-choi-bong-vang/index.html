@@ -40,10 +40,10 @@ body{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 #pauseBtn{top:calc(10px + env(safe-area-inset-top));right:12px;width:56px;height:56px;border-radius:50%;background:rgba(13,22,42,.78);color:#ffe9a8;font-size:19px;border-color:rgba(232,197,106,.85)}
 #homeBtn{top:calc(10px + env(safe-area-inset-top));left:12px;pointer-events:auto;display:flex;align-items:center;height:54px;padding:0 16px;border-radius:999px;background:rgba(13,22,42,.78);border:2px solid rgba(232,197,106,.85);color:#ffe9a8;font-weight:900;text-decoration:none;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .overlay{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:14px;background:linear-gradient(rgba(10,16,34,.28),rgba(10,16,34,.55))}
-.card{background:linear-gradient(165deg,rgba(24,34,62,.94),rgba(13,22,42,.96));border:3px solid #c9a86a;border-radius:26px;max-width:660px;width:100%;max-height:95vh;overflow:auto;padding:22px 26px;text-align:center;box-shadow:0 18px 54px rgba(0,0,0,.55)}
-.card h1{font-size:clamp(30px,6vw,48px);font-weight:950;color:#fff;line-height:1.08;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.card{background:linear-gradient(165deg,rgba(24,34,62,.94),rgba(13,22,42,.96));border:3px solid #c9a86a;border-radius:26px;max-width:680px;width:100%;max-height:96vh;overflow:auto;padding:16px 24px;text-align:center;box-shadow:0 18px 54px rgba(0,0,0,.55)}
+.card h1{font-size:clamp(28px,5vw,42px);font-weight:950;color:#fff;line-height:1.08;text-shadow:0 3px 0 rgba(0,0,0,.35)}
 .card h1 .gold{color:#ffc21f}
-.card p{margin:10px auto;color:#dbe7ff;font-size:15.5px;line-height:1.55;max-width:540px}
+.card p{margin:7px auto;color:#dbe7ff;font-size:14.5px;line-height:1.45;max-width:560px}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0;text-align:left}
 .rule{background:rgba(255,255,255,.07);border:1.5px solid rgba(201,168,106,.55);border-radius:16px;padding:11px 13px;font-size:13.5px;line-height:1.5;color:#e7efff}
 .rule b{display:block;font-size:14.5px;margin-bottom:2px;color:#ffe9a8}
@@ -54,6 +54,19 @@ body{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 #vignette{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at center,transparent 62%,rgba(8,14,30,.38) 100%)}
 #soundBtn,#pauseBtn,#homeBtn{z-index:40}
 #soundBtn{top:calc(10px + env(safe-area-inset-top));right:76px;width:56px;height:56px;border-radius:50%;background:rgba(13,22,42,.78);color:#ffe9a8;font-size:22px;border-color:rgba(232,197,106,.85)}
+#helpBtn{top:calc(10px + env(safe-area-inset-top));right:140px;width:56px;height:56px;border-radius:50%;background:rgba(13,22,42,.78);color:#ffe9a8;font-size:22px;border-color:rgba(232,197,106,.85);z-index:40}
+#reticle{top:50%;left:50%;width:14px;height:14px;transform:translate(-50%,-50%);border:2.5px solid rgba(255,233,168,.95);border-radius:50%;box-shadow:0 0 0 2px rgba(13,22,42,.45),0 0 12px rgba(245,185,33,.55);z-index:9}
+#arrow #arrowLabel{position:absolute;transform:translate(-50%,14px);background:rgba(58,38,0,.85);border:1.5px solid #ffc21f;color:#ffe9a8;font-weight:900;font-size:12.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;transition:opacity .2s}
+#boundWarn{top:calc(158px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(120,20,20,.9);border:2px solid #ffb3b3;color:#fff;font-weight:950;font-size:15px;padding:7px 18px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .18s;z-index:11}
+#helpBar{bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(13,22,42,.82);border:1.5px solid rgba(232,197,106,.75);border-radius:999px;padding:6px 14px;font-size:12px;max-width:52vw;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:#dbe7ff;white-space:nowrap;z-index:10;transition:opacity .4s}
+kbd{display:inline-block;background:#fff;color:#16233f;border-radius:6px;padding:1px 7px;margin:0 1px;font-family:inherit;font-weight:950;font-size:.92em;box-shadow:0 2px 0 #93a5c4}
+.ctl-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;text-align:left}
+.ctl{background:rgba(255,255,255,.07);border:1.5px solid rgba(201,168,106,.55);border-radius:16px;padding:9px 13px;font-size:13px;line-height:1.62;color:#e7efff}
+.ctl>b:first-child{display:block;font-size:14.5px;color:#ffe9a8;margin-bottom:2px}.ctl b{color:#ffe9a8}
+#joyLabel{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font-size:11px;font-weight:950;letter-spacing:1px;color:#ffe9a8;text-shadow:0 1px 3px rgba(0,0,0,.8);white-space:nowrap}
+@media(pointer:coarse){#helpBar{display:none}}
+@media(max-height:640px){.card{padding:12px 20px}.card h1{font-size:30px}.card p{font-size:13px;margin:5px auto}.ctl{font-size:12px;line-height:1.55;padding:7px 11px}.ctl-cols{margin:7px 0}.bigbtn{padding:12px 38px;font-size:18px}}
+@media(max-height:430px){.hide-short{display:none}.card{padding:10px 16px}.ctl-cols{gap:7px;margin:6px 0}.ctl{font-size:10.5px;line-height:1.45;padding:6px 9px}.ctl>b:first-child{font-size:11.5px}.card p{font-size:11.5px;margin:4px auto}.card h1{font-size:24px}.bigbtn{padding:10px 34px;font-size:16px;margin-top:4px}#boundWarn{top:calc(136px + env(safe-area-inset-top));font-size:13px;padding:5px 14px}#helpBtn{width:46px;height:46px;right:118px}#soundBtn{width:46px;height:46px;right:64px}#pauseBtn{width:46px;height:46px}}
 @media(max-height:430px){.rules{grid-template-columns:repeat(4,1fr);gap:7px;margin:9px 0}.rule{font-size:11.5px;padding:8px 9px}.rule b{font-size:12.5px}.card h1{font-size:30px}.bigbtn{padding:11px 36px;font-size:17px}.chip{min-width:66px;padding:4px 10px}.chip b{font-size:17px}#status{top:calc(64px + env(safe-area-inset-top));font-size:13.5px;padding:6px 16px}#dist{top:calc(104px + env(safe-area-inset-top));font-size:13px}#joy{width:108px;height:108px}#btnCatch{width:88px;height:88px;font-size:16px}#btnBoost{width:72px;height:72px}.card{padding:15px 20px}.card p{font-size:13.5px;margin:7px auto}#boostWrap{left:140px;width:min(170px,24vw)}#homeBtn{height:46px}#pauseBtn{width:56px;height:56px}}
 </style>
 </head>
@@ -64,6 +77,7 @@ body{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 <a id="homeBtn" class="hud" href="/">← LaiberGame</a>
 <button id="soundBtn" class="hud btn" aria-label="Bật/tắt tiếng">🔊</button>
 <button id="pauseBtn" class="hud btn" aria-label="Tạm dừng">⏸</button>
+<button id="helpBtn" class="hud btn" aria-label="Hướng dẫn điều khiển">?</button>
 <div id="topbar" class="hud">
   <div class="chip me"><small>BẠN</small><b id="scoreMe">0</b></div>
   <div class="chip"><small>THỜI GIAN</small><b id="timeLeft">90</b></div>
@@ -71,10 +85,13 @@ body{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 </div>
 <div id="status" class="hud">Sẵn sàng bay!</div>
 <div id="dist" class="hud">Bóng vàng: -- m</div>
-<div id="arrow" class="hud"><span id="arrowIcon">➤</span></div>
+<div id="reticle" class="hud"></div>
+<div id="arrow" class="hud"><span id="arrowIcon">➤</span><span id="arrowLabel">BÓNG</span></div>
+<div id="boundWarn" class="hud">⚠ SẮP RA BIÊN SÂN — QUAY LẠI!</div>
+<div id="helpBar" class="hud"><kbd>WASD</kbd>/mũi tên: lái · <kbd>Shift</kbd>: tăng tốc · <kbd>Space</kbd>: BẮT · <kbd>P</kbd>: dừng</div>
 <div id="toast" class="hud"></div>
 <div id="boostWrap" class="hud"><small>TĂNG TỐC</small><div id="boostBar"><div id="boostFill"></div></div></div>
-<div id="joy" class="hud"><div id="joyKnob"></div></div>
+<div id="joy" class="hud"><div id="joyKnob"></div><div id="joyLabel">CẦN LÁI</div></div>
 <div id="btns" class="hud">
   <button id="btnBoost" class="btn">TĂNG<br>TỐC</button>
   <button id="btnCatch" class="btn">BẮT!</button>
@@ -84,13 +101,22 @@ body{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
   <div class="card">
     <h1>Chổi Bay <span class="gold">Bóng Vàng</span></h1>
     <p>Bay chổi góc nhìn thứ nhất trong sân vận động phép thuật. Đuổi theo <b style="color:#ffc21f">bóng vàng nhỏ có cánh</b> và bắt trước đối thủ áo choàng xanh lá — bắt đủ <b>3 bóng</b> trước, hoặc dẫn điểm khi hết <b>90 giây</b>, là thắng!</p>
-    <div class="rules" style="grid-template-columns:repeat(3,1fr)">
-      <div class="rule"><b>1 · Lái chổi</b>Điện thoại: kéo cần lái trái. Máy tính: WASD / mũi tên.</div>
-      <div class="rule"><b>2 · Bắt bóng</b>Bóng vào tầm tay thì chạm nút BẮT / bấm Space.</div>
-      <div class="rule"><b>3 · Tăng tốc</b>Giữ nút TĂNG TỐC / Shift. Qua vòng gôn vàng để nạp đầy.</div>
+    <p class="hide-short" style="font-size:14px">🧭 <b style="color:#ffc21f">Mũi tên vàng</b> luôn chỉ hướng bóng + khoảng cách. Bay trong <b style="color:#ffc21f">vòng biên vàng phát sáng</b> quanh sân — chạm biên sẽ bị gió thổi quay lại. Đối thủ xanh lá bay nhanh, đừng để nó tới bóng trước!</p>
+    <div class="ctl-cols">
+      <div class="ctl"><b>🖥 Máy tính</b>
+        <kbd>W</kbd>/<kbd>↑</kbd> leo cao · <kbd>S</kbd>/<kbd>↓</kbd> bổ nhào<br>
+        <kbd>A</kbd>/<kbd>←</kbd> rẽ trái · <kbd>D</kbd>/<kbd>→</kbd> rẽ phải<br>
+        Giữ <kbd>Shift</kbd> tăng tốc · <kbd>Space</kbd> BẮT bóng<br>
+        Kéo chuột để nhìn quanh · <kbd>P</kbd> tạm dừng</div>
+      <div class="ctl"><b>📱 Điện thoại (xoay ngang)</b>
+        Kéo <b>cần lái</b> góc trái: lên = leo, xuống = bổ nhào, trái/phải = rẽ<br>
+        Giữ nút <b>TĂNG TỐC</b> góc phải để vọt lên<br>
+        Bóng vào tầm tay (nút nhấp nháy) → chạm <b>BẮT!</b><br>
+        Vuốt màn hình để nhìn quanh</div>
     </div>
+    <p class="hide-short" style="font-size:13.5px">💨 Qua <b style="color:#ffc21f">vòng gôn vàng</b> hai đầu sân để nạp đầy tăng tốc.</p>
     <button id="startBtn" class="bigbtn">▶ Bay thôi!</button>
-    <p style="font-size:13px;color:#a9c2e8">Xoay ngang điện thoại để chơi đẹp nhất</p>
+    <p class="hide-short" style="font-size:13px;color:#a9c2e8">Xoay ngang điện thoại để chơi đẹp nhất</p>
   </div>
 </div>
 
@@ -107,6 +133,10 @@ body{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
   <div class="card">
     <h1>Tạm dừng</h1>
     <p>Nghỉ một chút trên khán đài nhé.</p>
+    <div class="ctl-cols">
+      <div class="ctl"><b>🖥 Máy tính</b><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>/mũi tên: lái · giữ <kbd>Shift</kbd>: tăng tốc · <kbd>Space</kbd>: BẮT · kéo chuột: nhìn quanh</div>
+      <div class="ctl"><b>📱 Điện thoại</b>Kéo cần lái trái để lái · giữ TĂNG TỐC để vọt · chạm BẮT! khi bóng vào tầm tay · vuốt để nhìn quanh</div>
+    </div>
     <button id="resumeBtn" class="bigbtn">▶ Bay tiếp</button>
     <p><a href="/" style="color:#ffe9a8;font-weight:800">← Về LaiberGame</a></p>
   </div>
@@ -577,7 +607,7 @@ function halo(color,scale,opacity){
   const spr=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,color,transparent:true,opacity,depthWrite:false}));
   spr.scale.set(scale,scale,1);return spr;
 }
-const ballHalo=halo(0xffc94d,6,0.65);scene.add(ballHalo);
+const ballHalo=halo(0xffc94d,8.5,0.8);scene.add(ballHalo);
 const rivalHalo=halo(0x51e07a,9,0.4);scene.add(rivalHalo);
 function blobShadow(r,op){
   const m=new THREE.Mesh(new THREE.CircleGeometry(r,20),
@@ -585,9 +615,30 @@ function blobShadow(r,op){
   m.rotation.x=-Math.PI/2;m.position.y=0.32;scene.add(m);return m;
 }
 const ballBlob=blobShadow(2.2,0.3),rivalBlob=blobShadow(3.4,0.32);
-const beacon=new THREE.Mesh(new THREE.CylinderGeometry(0.35,1.05,52,12,1,true),
+const beacon=new THREE.Mesh(new THREE.CylinderGeometry(0.55,1.5,64,12,1,true),
   new THREE.MeshBasicMaterial({color:0xffd34d,transparent:true,opacity:0.2,side:THREE.DoubleSide,depthWrite:false}));
 scene.add(beacon);
+/* biên sân phát sáng: vòng vàng + cột mốc + tường mờ, khớp BOUND 122x88 */
+const boundGroup=new THREE.Group();scene.add(boundGroup);
+{
+  const ringMat=new THREE.MeshBasicMaterial({color:0xffc21f,transparent:true,opacity:0.85});
+  [10,42,74].forEach((y,i)=>{
+    const pts=[];
+    for(let k=0;k<96;k++){const a=k/96*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*122,y,Math.sin(a)*88));}
+    const ring=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),160,i===1?0.32:0.2,6,true),ringMat);
+    boundGroup.add(ring);
+  });
+  const wallGeo=new THREE.CylinderGeometry(1,1,64,96,1,true);
+  const wall=new THREE.Mesh(wallGeo,new THREE.MeshBasicMaterial({color:0xffd34d,transparent:true,opacity:0.055,side:THREE.DoubleSide,depthWrite:false}));
+  wall.scale.set(122,1,88);wall.position.y=42;boundGroup.add(wall);
+  const postGeo=new THREE.CylinderGeometry(0.32,0.32,64,6);
+  const postMat=new THREE.MeshBasicMaterial({color:0xffe9a8,transparent:true,opacity:0.42});
+  const orbGeo=new THREE.SphereGeometry(1.05,10,8);
+  for(let k=0;k<24;k++){const a=k/24*Math.PI*2,x=Math.cos(a)*122,z=Math.sin(a)*88;
+    const post=new THREE.Mesh(postGeo,postMat);post.position.set(x,42,z);boundGroup.add(post);
+    const orb=new THREE.Mesh(orbGeo,ringMat);orb.position.set(x,74,z);boundGroup.add(orb);
+    const orb2=new THREE.Mesh(orbGeo,ringMat);orb2.position.set(x,10,z);boundGroup.add(orb2);}
+}
 const TRAIL=34,trailPos=new Float32Array(TRAIL*3),trailHist=[];
 const trailGeo=new THREE.BufferGeometry();
 trailGeo.setAttribute('position',new THREE.BufferAttribute(trailPos,3));
@@ -761,7 +812,7 @@ const S={
   pos:new THREE.Vector3(0,34,72),yaw:Math.PI,pitch:0,roll:0,
   speed:30,boost:100,scoreMe:0,scoreRival:0,time:90,
   ballPos:new THREE.Vector3(0,42,-10),ballVel:new THREE.Vector3(15,2,7),ballT:0,
-  rivalPos:new THREE.Vector3(-42,38,48),rivalSpeed:25,catchCool:0
+  rivalPos:new THREE.Vector3(-34,40,34),rivalSpeed:32,catchCool:0
 };
 const keys={};
 let joyX=0,joyY=0,boostHeld=false,dragDX=0,dragDY=0;
@@ -769,7 +820,7 @@ function respawnBall(){
   for(let i=0;i<40;i++){
     const a=Math.random()*Math.PI*2,r=rand(0.25,0.95);
     S.ballPos.set(Math.cos(a)*100*r,rand(20,60),Math.sin(a)*68*r);
-    if(S.ballPos.distanceTo(S.pos)>75&&S.ballPos.distanceTo(S.rivalPos)>55)break;
+    if(S.ballPos.distanceTo(S.pos)>70&&S.ballPos.distanceTo(S.rivalPos)>45)break;
   }
   const a=Math.random()*Math.PI*2;
   S.ballVel.set(Math.cos(a)*16,rand(-2,2),Math.sin(a)*16);
@@ -778,7 +829,7 @@ function respawnBall(){
 function reset(){
   S.pos.set(0,34,72);S.yaw=Math.PI;S.pitch=0;S.roll=0;S.speed=30;
   S.boost=100;S.scoreMe=0;S.scoreRival=0;S.time=90;S.catchCool=0;
-  S.rivalPos.set(-42,38,48);S.rivalSpeed=25;
+  S.rivalPos.set(-34,40,34);S.rivalSpeed=32;
   respawnBall();updateHUD();
 }
 function toast(txt,color){
@@ -850,10 +901,14 @@ function togglePause(){
   else if(S.mode==='pause'){S.mode='play';$('pauseScreen').classList.add('hidden');}
 }
 $('pauseBtn').addEventListener('click',togglePause);
+$('helpBtn').addEventListener('click',()=>{if(S.mode==='play')togglePause();else if(S.mode==='pause')togglePause();});
+addEventListener('keydown',e=>{if(e.code==='KeyH'&&(S.mode==='play'||S.mode==='pause'))togglePause();});
 $('resumeBtn').addEventListener('click',togglePause);
 function startGame(){
   $('startScreen').classList.add('hidden');$('endScreen').classList.add('hidden');
   reset();S.mode='play';toast('Đuổi theo bóng vàng!');
+  const hb=$('helpBar');hb.style.opacity=1;
+  clearTimeout(hb._h);hb._h=setTimeout(()=>hb.style.opacity=0.35,9000);
 }
 $('startBtn').addEventListener('click',startGame);
 $('againBtn').addEventListener('click',startGame);
@@ -937,10 +992,14 @@ function animate(){
     const toBall=tmpV.copy(S.ballPos).sub(S.rivalPos);
     const rivalDist=toBall.length();
     const lead=S.scoreRival-S.scoreMe;
-    let rivalTarget=clamp(24.5+(distMe-rivalDist)*0.055-lead*1.7,19,34);
-    if(S.catchCool>0)rivalTarget=17;
-    S.rivalSpeed+=(rivalTarget-S.rivalSpeed)*Math.min(1,dt*1.6);
-    tmpV2.copy(S.ballPos).addScaledVector(S.ballVel,clamp(rivalDist/62,0,0.8));
+    /* đối thủ cạnh tranh thật: nền 32, vọt tới ~46 khi người chơi đang gần bóng hơn,
+       nhanh dần theo tổng điểm, chỉ nhường nhẹ khi đang dẫn trước */
+    let rivalTarget=clamp(32+(distMe-rivalDist)*0.09-lead*1.4+(S.scoreMe+S.scoreRival)*1.3,27,44);
+    S.rivalBoosting=false;
+    if(distMe<rivalDist+6&&rivalDist>16&&rivalDist<70&&S.catchCool<=0){rivalTarget=46;S.rivalBoosting=true;}
+    if(S.catchCool>0)rivalTarget=20;
+    S.rivalSpeed+=(rivalTarget-S.rivalSpeed)*Math.min(1,dt*2.4);
+    tmpV2.copy(S.ballPos).addScaledVector(S.ballVel,clamp(rivalDist/46,0,1.1));
     const rDir=tmpV2.sub(S.rivalPos).normalize();
     S.rivalPos.addScaledVector(rDir,S.rivalSpeed*dt);
     const re=(S.rivalPos.x/BOUND.rx)**2+(S.rivalPos.z/BOUND.rz)**2;
@@ -950,7 +1009,7 @@ function animate(){
     rival.lookAt(tmpV.copy(S.rivalPos).add(rDir));
     rival.rotateZ(Math.sin(t*2.1)*0.13);
     if(rival.userData.cape)rival.userData.cape.rotation.x=Math.PI/2.25+Math.sin(t*6)*0.09;
-    if(rivalDist<6.2&&S.catchCool<=0)scorePoint(false);
+    if(rivalDist<7.5&&S.catchCool<=0)scorePoint(false);
     for(const hp of hoops){
       if(hp.cool>0)hp.cool-=dt;
       else if(S.pos.distanceTo(hp.pos)<4.6){
@@ -958,11 +1017,22 @@ function animate(){
       }
     }
     const rivalNearMe=S.rivalPos.distanceTo(S.pos);
-    $('dist').textContent=`Bóng vàng: ${Math.round(distMe)} m`;
+    /* hướng tương đối tới bóng so với mũi chổi */
+    const toB=tmpV.copy(S.ballPos).sub(S.pos);
+    let rel=Math.atan2(-toB.x,-toB.z)-S.yaw;
+    while(rel>Math.PI)rel-=Math.PI*2;while(rel<-Math.PI)rel+=Math.PI*2;
+    const dirTxt=Math.abs(rel)<0.45?'⬆ phía trước':rel>2.6||rel<-2.6?'⬇ sau lưng':rel>0?'⬅ bên trái':'➡ bên phải';
+    const hTxt=toB.y>9?' · cao hơn':toB.y<-9?' · thấp hơn':'';
+    $('dist').textContent=`Bóng vàng: ${Math.round(distMe)} m · ${dirTxt}${hTxt}`;
+    /* cảnh báo biên: e gần 1 là sắp chạm vòng vàng */
+    const boundE=(S.pos.x/BOUND.rx)**2+(S.pos.z/BOUND.rz)**2;
+    $('boundWarn').style.opacity=(boundE>0.72||S.pos.y>BOUND.maxY-4||S.pos.y<BOUND.minY+3)?1:0;
+    boundGroup.children.forEach(c=>{if(c.material&&c.material.opacity!==undefined&&c.geometry&&c.geometry.type==='TubeGeometry')c.material.opacity=boundE>0.72?0.55+Math.sin(t*10)*0.4:0.85;});
     $('btnCatch').classList.toggle('ready',distMe<14);
     if(distMe<14)setStatus('Trong tầm tay — BẮT!','hot');
+    else if(S.rivalBoosting&&rivalDist<distMe+14)setStatus('Đối thủ TĂNG TỐC tranh bóng!','warn');
     else if(rivalNearMe<24&&rivalDist<distMe+10)setStatus('Đối thủ bám sát!','warn');
-    else if(rivalDist<distMe-16)setStatus('Đối thủ đang gần bóng hơn!','warn');
+    else if(rivalDist<distMe-10)setStatus('Đối thủ đang gần bóng hơn!','warn');
     else if(S.pitch>0.34)setStatus('Đang leo cao…');
     else if(S.pitch<-0.34)setStatus('Đang bổ nhào…');
     else if(boosting)setStatus('Tăng tốc!');
@@ -974,20 +1044,28 @@ function animate(){
     const ang=Math.atan2(-ay,ax);
     const rad=Math.min(innerWidth,innerHeight)*0.3;
     const onScreen=!behind&&Math.abs(tmpV.x)<0.72&&Math.abs(tmpV.y)<0.68;
-    const arrow=$('arrowIcon');
-    arrow.style.opacity=onScreen?0:1;
-    arrow.style.transform=`translate(calc(-50% + ${Math.cos(ang)*rad}px),calc(-50% + ${Math.sin(ang)*rad}px)) rotate(${-ang}rad)`;
+    const arrow=$('arrowIcon'),aLabel=$('arrowLabel');
+    /* mũi tên luôn hiện: nhỏ quanh tâm ngắm khi bóng trong màn, to + nhãn khi ngoài màn */
+    const rr=onScreen?rad*0.34:rad;
+    arrow.style.opacity=onScreen?0.55:1;
+    arrow.style.fontSize=onScreen?'22px':'42px';
+    arrow.style.transform=`translate(calc(-50% + ${Math.cos(ang)*rr}px),calc(-50% + ${Math.sin(ang)*rr}px)) rotate(${-ang}rad)`;
+    aLabel.style.opacity=onScreen?0:1;
+    aLabel.textContent=`BÓNG ${Math.round(distMe)}m`;
+    aLabel.style.transform=`translate(calc(-50% + ${Math.cos(ang)*rr}px),calc(16px + ${Math.sin(ang)*rr}px))`;
     updateHUD();
   }
   ball.position.copy(S.ballPos);
   ballHalo.position.copy(S.ballPos);
   rivalHalo.position.copy(rival.position);
+  const rh=S.rivalBoosting?13+Math.sin(t*14)*2.2:9;
+  rivalHalo.scale.set(rh,rh,1);rivalHalo.material.opacity=S.rivalBoosting?0.75:0.4;
   ballBlob.position.set(S.ballPos.x,0.32,S.ballPos.z);
   ballBlob.material.opacity=clamp(0.42-S.ballPos.y*0.004,0.08,0.35);
   rivalBlob.position.set(rival.position.x,0.32,rival.position.z);
   rivalBlob.material.opacity=clamp(0.45-rival.position.y*0.004,0.1,0.38);
-  beacon.position.set(S.ballPos.x,S.ballPos.y+26,S.ballPos.z);
-  beacon.material.opacity=0.04+Math.sin(t*4)*0.018;
+  beacon.position.set(S.ballPos.x,S.ballPos.y+32,S.ballPos.z);
+  beacon.material.opacity=0.13+Math.sin(t*4)*0.05;
   ball.rotation.y=t*2.2;ball.rotation.z=Math.sin(t*3)*0.22;
   const flap=Math.sin(t*30)*0.9;
   if(wingLRef)wingLRef.rotation.z=wingLBase+flap;

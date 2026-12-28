@@ -20,13 +20,15 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 .sb-xanh{background:linear-gradient(135deg,#2563eb,#1e3a8a)}
 .sb-mid{background:#0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 12px;line-height:1.05}
 .sb-mid .clock{font-size:19px}
-.sb-mid .q{font-size:9.5px;letter-spacing:1.5px;color:#93c5fd}
+.sb-mid .q{font-size:11.5px;letter-spacing:1.2px;color:#fde047;white-space:nowrap}
+.sb-name{display:flex;flex-direction:column;line-height:1.05;white-space:nowrap}
+.sb-name small{font-size:8.5px;letter-spacing:1.3px;opacity:.95;font-weight:800}
 .sb-shot{background:#111827;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 10px;border-left:1px solid #334155}
 .sb-shot small{font-size:8.5px;letter-spacing:1px;color:#fca5a5}
 .sb-shot b{font-size:21px;line-height:1;color:#f87171}
 .sb-shot.low{background:#7f1d1d}.sb-shot.low b{color:#fff;animation:blink .5s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
-.poss{font-size:13px;color:#fde047;width:14px;text-align:center}
+.poss{font-size:15px;width:23px;text-align:center}
 #homeBtn{top:calc(8px + env(safe-area-inset-top));left:10px;pointer-events:auto;display:flex;align-items:center;height:46px;padding:0 14px;border-radius:10px;background:rgba(15,23,42,.85);border:1.5px solid rgba(255,255,255,.5);color:#fff;font-weight:800;text-decoration:none;font-size:13px}
 #pauseBtn{z-index:40;top:calc(8px + env(safe-area-inset-top));right:10px;width:56px;height:56px;border-radius:12px;background:rgba(15,23,42,.85);color:#fff;font-size:19px;border:1.5px solid rgba(255,255,255,.5);pointer-events:auto;cursor:pointer;font-family:inherit;font-weight:900}
 #soundBtn{z-index:40;top:calc(8px + env(safe-area-inset-top));right:74px;width:56px;height:56px;border-radius:12px;background:rgba(15,23,42,.85);color:#fff;font-size:23px;border:1.5px solid rgba(255,255,255,.5);pointer-events:auto;cursor:pointer;font-family:inherit}
@@ -80,7 +82,8 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 .bigbtn:active{transform:scale(.96)}
 .hidden{display:none!important}
 @media(max-height:430px){
- .sb-team{font-size:14px;padding:4px 10px}.sb-team .pts{font-size:21px;min-width:30px}
+ .sb-team{font-size:13px;padding:4px 8px;gap:5px}.sb-team .pts{font-size:21px;min-width:28px}
+ .sb-name small{font-size:7px;letter-spacing:.6px}.sb-mid{padding:3px 7px}.sb-mid .q{font-size:9.5px}.poss{width:18px;font-size:13px}
  .sb-mid .clock{font-size:16px}.sb-shot b{font-size:17px}
  #msg{top:calc(52px + env(safe-area-inset-top));font-size:12.5px}
  #pbp{width:min(248px,40vw);padding:6px 9px}#pbp ul{font-size:11px;line-height:1.42}
@@ -103,17 +106,17 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 <button id="pauseBtn" class="hud" aria-label="Tạm dừng">⏸</button>
 <button id="soundBtn" class="hud" aria-label="Bật/tắt tiếng">🔊</button>
 <div id="scorebar" class="hud">
-  <div class="sb-team sb-cam"><span class="poss" id="possCam">▶</span>CAM<span class="pts" id="scoreCam">0</span></div>
-  <div class="sb-mid"><span class="q">HIỆP 1 · 3V3</span><span class="clock" id="clock">2:00</span></div>
+  <div class="sb-team sb-cam"><span class="poss" id="possCam" title="Đội đang cầm bóng">🏀</span><span class="sb-name">ĐỘI CAM<small>BẠN ĐIỀU KHIỂN</small></span><span class="pts" id="scoreCam">0</span></div>
+  <div class="sb-mid"><span class="q" id="periodLabel">HIỆP 1/2 · 3V3</span><span class="clock" id="clock">2:00</span></div>
   <div class="sb-shot" id="shotBox"><small>NÉM TRONG</small><b id="shotLeft">24</b></div>
-  <div class="sb-team sb-xanh"><span class="pts" id="scoreXanh">0</span>XANH<span class="poss" id="possXanh"></span></div>
+  <div class="sb-team sb-xanh"><span class="pts" id="scoreXanh">0</span><span class="sb-name">ĐỘI XANH<small>MÁY ĐIỀU KHIỂN</small></span><span class="poss" id="possXanh" title="Đội đang cầm bóng"></span></div>
 </div>
 <div id="msg" class="hud">Sẵn sàng ném bóng!</div>
 <div id="toast" class="hud"></div>
 <div id="pbp" class="hud"><h3>🔴 TRỰC TIẾP · DIỄN BIẾN TRẬN</h3><ul id="pbpList"></ul></div>
 <div id="statCard" class="hud">
   <div id="statNum">7</div>
-  <div><div class="tm" id="statTeam">CAM</div><div class="nm" id="statName">Tùng</div>
+  <div><div class="tm" id="statTeam">ĐỘI CAM</div><div class="nm" id="statName">Tùng</div>
   <div class="nums" id="statNums"></div></div>
 </div>
 <div id="ctrlName">▼ BẠN</div>
@@ -128,7 +131,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 <div id="startScreen" class="overlay"><div class="card">
   <span class="live">● TRỰC TIẾP · NHÀ THI ĐẤU LAIBER</span>
   <h1>🏀 <span class="cam">CAM</span> vs <span class="xanh">XANH</span> · Bóng Rổ 3v3</h1>
-  <p>Bạn dẫn đội <b style="color:#fb923c">CAM</b> tấn công rổ bên phải. Trận <b>2 phút</b>, mỗi lượt có <b>24 giây</b> để ném — trong vạch <b>2 điểm</b>, ngoài vạch <b>3 điểm</b>, áp sát rổ thì <b>úp rổ</b>! Cầu thủ có <b style="color:#4ade80">vòng xanh lá</b> là bạn điều khiển.</p>
+  <p>Bạn dẫn <b style="color:#fb923c">ĐỘI CAM</b> tấn công rổ bên phải, đối thủ là <b style="color:#60a5fa">ĐỘI XANH</b> (máy). Trận gồm <b>2 hiệp, mỗi hiệp 1 phút</b> (hiệp 2 đội XANH phát bóng trước), mỗi lượt có <b>24 giây</b> để ném — trong vạch <b>2 điểm</b>, ngoài vạch <b>3 điểm</b>, áp sát rổ thì <b>úp rổ</b>! Cầu thủ có <b style="color:#4ade80">vòng xanh lá</b> là bạn điều khiển.</p>
   <div class="rules" style="grid-template-columns:repeat(3,1fr)">
     <div class="rule"><b>🕹️ 1 · Chạy chỗ</b>PC: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / mũi tên.<br>Điện thoại: kéo cần trái.</div>
     <div class="rule"><b>🏀 2 · Tấn công</b><kbd>J</kbd> chuyền cho đồng đội trống · <kbd>K</kbd> ném, sát rổ là úp rổ. Điện thoại: bấm nút CHUYỀN / NÉM.</div>
@@ -552,7 +555,7 @@ const blobMat=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opaci
 
 // ---------- trạng thái trận ----------
 let players=[],ball=null;
-const S={mode:'menu',time:120,shot:24,score:[0,0],poss:0,control:0,
+const S={mode:'menu',time:120,shot:24,score:[0,0],poss:0,control:0,period:1,gen:0,
   camX:0,zoomT:0,zoomHoop:1,freeze:0,crowdT:0,elapsed:0};
 function mkPlayer(team,i,x,z){
   const mesh=buildPlayerMesh(team,i);
@@ -563,27 +566,39 @@ function mkPlayer(team,i,x,z){
   return {team,i,x,z,y:0,vy:0,vx:0,vz:0,face:team?-1:1,run:rand(0,9),
     name:TEAMS[team].names[i],num:TEAMS[team].nums[i],
     bubble:'',bubbleT:0,cool:0,aiT:rand(0.4,1.2),tx:x,tz:z,callT:rand(1,3),
-    lungeT:0,lungeX:0,lungeZ:0,mesh,blob,bubbleEl:bubble,
+    lungeT:0,lungeX:0,lungeZ:0,mesh,blob,bubbleEl:bubble,holdT:0,
+    checkT:rand(0.6,1.1),lastX:x,lastZ:z,spotT:rand(0.5,2),wx:0,wz:0,
     stats:{pts:0,ast:0,blk:0,stl:0,foul:0}};
 }
-function resetPositions(possTeam){
+function resetPositions(possTeam,keepStats=true){
+  const oldStats={};
+  if(keepStats)for(const p of players)oldStats[p.team+'-'+p.i]=p.stats;
   for(const p of players){scene.remove(p.mesh.group,p.blob);p.bubbleEl.remove();}
   players=[
     mkPlayer(0,0,-4.5,0),mkPlayer(0,1,-7.5,-3.8),mkPlayer(0,2,-7.5,3.8),
     mkPlayer(1,0,4.5,0),mkPlayer(1,1,7.5,3.8),mkPlayer(1,2,7.5,-3.8),
   ];
   if(possTeam===1)players.forEach(p=>{p.x*=-1;p.z*=-1;p.tx=p.x;p.tz=p.z;});
+  players.forEach(p=>{
+    p.lastX=p.x;p.lastZ=p.z;p.holdT=0;
+    const keep=oldStats[p.team+'-'+p.i];
+    if(keep)p.stats=keep;
+  });
   const holder=players[possTeam*3];
+  holder.aiT=rand(0.9,1.5);
   ball={x:holder.x,z:holder.z,y:1.1,vx:0,vz:0,vy:0,owner:possTeam*3,
     state:'held',target:null,from:null,shotBy:-1,shooter:null,
-    willScore:false,points:2,lastPasser:null,passAt:-99};
+    willScore:false,points:2,lastPasser:null,passAt:-99,passT:0,afterShot:false};
   S.poss=possTeam;S.shot=24;S.control=0;
+  refreshStatCard(); // thẻ đang hiện phải chuyển sang object cầu thủ mới
   syncMeshes(0);
 }
 function reset(){
-  S.time=120;S.score=[0,0];S.freeze=0;S.elapsed=0;
+  S.gen++; // hủy mọi setTimeout phát bóng của trận/lượt cũ
+  S.time=120;S.score=[0,0];S.freeze=0;S.elapsed=0;S.period=1;
   $('pbpList').innerHTML='';
-  resetPositions(0);updateHUD();
+  hideStat(); // không để thẻ thống kê trận cũ sang trận mới
+  resetPositions(0,false);updateHUD();
   log('Trận đấu bắt đầu — CAM cầm bóng!',true);
   setMsg('Đội CAM cầm bóng — tấn công rổ bên phải! 🏀');
 }
@@ -603,17 +618,34 @@ function log(text,hot){
   list.prepend(li);
   while(list.children.length>5)list.lastChild.remove();
 }
-function showStat(p,note){
+let statKey=null,statRendered='';
+function hideStat(){
+  statKey=null;statRendered='';
+  const card=$('statCard');
+  clearTimeout(card._h);card.classList.remove('show');
+}
+function renderStat(){
+  if(!statKey)return;
+  const p=players.find(q=>q.team===statKey.team&&q.i===statKey.i);
+  if(!p)return;
+  const nums=`<b>${p.stats.pts}</b> điểm · <b>${p.stats.ast}</b> kiến tạo · <b>${p.stats.blk}</b> block · <b>${p.stats.stl}</b> cướp`;
+  const sig=p.team+'|'+p.num+'|'+statKey.note+'|'+nums;
+  if(sig===statRendered)return; // chỉ ghi DOM khi số liệu thật sự đổi
+  statRendered=sig;
   $('statNum').textContent=p.num;
   $('statNum').style.background=TEAMS[p.team].css;
-  $('statTeam').textContent=TEAMS[p.team].code+(note?' · '+note:'');
+  $('statTeam').textContent='ĐỘI '+TEAMS[p.team].code+(statKey.note?' · '+statKey.note:'');
   $('statName').textContent=p.name;
-  $('statNums').innerHTML=
-    `<b>${p.stats.pts}</b> điểm · <b>${p.stats.ast}</b> kiến tạo · <b>${p.stats.blk}</b> block · <b>${p.stats.stl}</b> cướp`;
+  $('statNums').innerHTML=nums;
+}
+function refreshStatCard(){renderStat();}
+function showStat(p,note){
+  statKey={team:p.team,i:p.i,note:note||''};
+  statRendered='';renderStat();
   const card=$('statCard');
   card.classList.add('show');
   clearTimeout(card._h);
-  card._h=setTimeout(()=>card.classList.remove('show'),2700);
+  card._h=setTimeout(hideStat,3200);
 }
 function updateHUD(){
   $('scoreCam').textContent=S.score[0];
@@ -622,9 +654,11 @@ function updateHUD(){
   const sv=Math.max(0,Math.ceil(S.shot));
   $('shotLeft').textContent=sv;
   $('shotBox').className='sb-shot'+(S.shot<=5?' low':'');
-  $('possCam').textContent=S.poss===0?'▶':'';
-  $('possXanh').textContent=S.poss===1?'◀':'';
+  $('possCam').textContent=S.poss===0?'🏀':'';
+  $('possXanh').textContent=S.poss===1?'🏀':'';
+  $('periodLabel').textContent=`HIỆP ${S.period}/2 · 3V3`;
   drawShotClocks(sv);
+  refreshStatCard();
 }
 // ---------- âm thanh (WebAudio synth) ----------
 let AC=null,masterGain=null;
@@ -714,13 +748,22 @@ function passBall(from,forcedTarget){
   if(!forcedTarget){
     let bs=-1e9;
     for(const m of mates){
-      const nd=Math.min(...players.filter(p=>p.team!==from.team).map(p=>dist2(p,m)));
+      const defs=players.filter(p=>p.team!==from.team);
+      const nd=Math.min(...defs.map(p=>dist2(p,m)));
       const fwd=from.team===0?m.x-from.x:from.x-m.x;
-      const sc=nd*2.2+fwd*0.7;
+      // phạt đường chuyền có hậu vệ đứng chắn giữa hai người
+      let lane=9;
+      for(const d of defs){
+        const vx=m.x-from.x,vz=m.z-from.z,L2=vx*vx+vz*vz||1;
+        const tt=clamp(((d.x-from.x)*vx+(d.z-from.z)*vz)/L2,0,1);
+        lane=Math.min(lane,Math.hypot(d.x-(from.x+vx*tt),d.z-(from.z+vz*tt)));
+      }
+      const sc=nd*2.2+fwd*0.7+Math.min(lane,3)*1.7;
       if(sc>bs){bs=sc;best=m;}
     }
   }
-  ball.state='pass';ball.owner=-1;ball.target=best;ball.from=from;
+  ball.state='pass';ball.owner=-1;ball.target=best;ball.from=from;ball.passT=0;ball.afterShot=false;
+  ball.intTried=new Set(); // mỗi hậu vệ chỉ được "tung xúc xắc" chặn 1 lần cho mỗi đường chuyền
   ball.lastPasser=from;ball.passAt=S.elapsed;
   const t=clamp(dist2(from,best)/17,0.3,0.8);
   ball.x=from.x+from.face*0.5;ball.z=from.z;ball.y=from.y+1.9;
@@ -736,7 +779,7 @@ function shootBall(p){
   if(p.team===1)acc*=0.92;
   ball.willScore=Math.random()<acc;
   ball.points=d>6.25?3:2;
-  ball.state=isDunk?'dunk':'shot';ball.owner=-1;
+  ball.state=isDunk?'dunk':'shot';ball.owner=-1;ball.afterShot=true;
   ball.shotBy=p.team;ball.shooter=p;
   const t=isDunk?0.46:clamp(0.58+d*0.055,0.72,1.28);
   const mx=ball.willScore?0:rand(-0.6,0.6),mz=ball.willScore?0:rand(-0.55,0.55);
@@ -776,8 +819,8 @@ function attemptSteal(p){
   const successP=p.team===0?0.55:0.34;
   const r=Math.random();
   if(r<successP){
-    ball.owner=players.indexOf(p);ball.state='held';
-    S.poss=p.team;S.shot=24;p.stats.stl++;
+    ball.owner=players.indexOf(p);ball.state='held';ball.afterShot=false;
+    S.poss=p.team;S.shot=24;p.stats.stl++;p.aiT=rand(0.9,1.5);p.holdT=0;
     if(p.team===0)S.control=ball.owner;
     say(p,'Cướp được rồi! ⚡');
     toast(p.team===0?'⚡ CƯỚP BÓNG!':'⚡ BỊ CƯỚP BÓNG!',p.team===0?'#4ade80':'#f87171');
@@ -821,7 +864,10 @@ function defendAction(){
   }
 }
 function playerPass(){
-  if(S.mode==='play'&&S.freeze<=0&&ball.owner===S.control)passBall(players[S.control]);
+  if(S.mode!=='play'||S.freeze>0||ball.owner<0)return;
+  const holder=players[ball.owner];
+  if(ball.owner===S.control)passBall(holder);
+  else if(holder.team===0){say(players[S.control],'Chuyền cho mình!');passBall(holder,players[S.control]);}
 }
 function playerShoot(){
   if(S.mode!=='play'||S.freeze>0)return;
@@ -845,14 +891,14 @@ function scoreBasket(team,points,dunk,shooter){
   log(`${TEAMS[team].code} · ${shooter.name} (#${shooter.num}) ghi ${points} điểm${dunk?' bằng cú úp rổ':''}${assistNote} — tỉ số ${S.score[0]}-${S.score[1]}`,true);
   showStat(shooter,dunk?'ÚP RỔ':'GHI ĐIỂM');
   updateHUD();
-  S.freeze=1.25;
+  S.freeze=1.4;
+  players.forEach(p=>{p.vx=0;p.vz=0;});
+  const gen=S.gen;
   setTimeout(()=>{
+    if(gen!==S.gen)return; // trận mới đã bắt đầu: bỏ lượt phát bóng cũ
     if(S.mode==='play'||S.mode==='pause'){
-      // giữ nguyên thống kê qua các lượt phát bóng
-      const keep=players.map(p=>p.stats);
-      resetPositions(1-team);
-      players.forEach((p,i)=>p.stats=keep[i]);
-      setMsg(team===0?'Đội XANH cầm bóng — phòng thủ! 🖐️':'Đội CAM cầm bóng — tấn công! 🏀');
+      resetPositions(1-team); // thống kê tự giữ theo đội+số, thẻ stat tự bám người mới
+      setMsg(team===0?'ĐỘI XANH cầm bóng — phòng thủ! 🖐️':'ĐỘI CAM cầm bóng — tấn công! 🏀');
       updateHUD();
     }
   },1250);
@@ -860,89 +906,184 @@ function scoreBasket(team,points,dunk,shooter){
 function turnover(reason){
   toast(reason,'#c4b5fd');sfx.buzzer();
   log(reason.replace(/^[^\wÀ-ỹ]+/,'')+` — bóng về đội ${TEAMS[1-S.poss].code}`);
-  const next=1-S.poss;S.freeze=1.05;
+  const next=1-S.poss;S.freeze=1.2;
+  players.forEach(p=>{p.vx=0;p.vz=0;});
+  const gen=S.gen;
   setTimeout(()=>{
-    if(S.mode==='play'){
-      const keep=players.map(p=>p.stats);
+    if(gen!==S.gen)return;
+    if(S.mode==='play'||S.mode==='pause'){ // tạm dừng giữa chừng không làm kẹt lượt bóng
       resetPositions(next);
-      players.forEach((p,i)=>p.stats=keep[i]);
-      setMsg(next===0?'Đội CAM cầm bóng — tấn công! 🏀':'Đội XANH cầm bóng — phòng thủ! 🖐️');
+      setMsg(next===0?'ĐỘI CAM cầm bóng — tấn công! 🏀':'ĐỘI XANH cầm bóng — phòng thủ! 🖐️');
       updateHUD();
     }
   },1050);
 }
 
+function halftime(){
+  S.period=2;S.time=60;S.freeze=2.2;
+  players.forEach(p=>{p.vx=0;p.vz=0;});
+  toast('⏸ HẾT HIỆP 1','#fde047');sfx.whistle();
+  log(`Hết hiệp 1 — ĐỘI CAM ${S.score[0]} - ${S.score[1]} ĐỘI XANH. Hiệp 2 đội XANH phát bóng!`,true);
+  setMsg('Hiệp 2 bắt đầu — ĐỘI XANH cầm bóng, phòng thủ nhé! 🖐️');
+  updateHUD();
+  const gen=S.gen;
+  setTimeout(()=>{
+    if(gen!==S.gen)return;
+    if(S.mode==='play'||S.mode==='pause'){
+      resetPositions(1);
+      toast('🏀 HIỆP 2/2','#93c5fd');sfx.whistle();
+      updateHUD();
+    }
+  },2000);
+}
 // ---------- AI chạy chỗ ----------
 function moveToward(p,tx,tz,speed,dt){
   const dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz);
-  if(d<0.18){p.vx*=0.7;p.vz*=0.7;return;}
-  p.vx=dx/d*speed;p.vz=dz/d*speed;
+  if(d<0.16){p.vx=0;p.vz=0;return d;}
+  const sp=Math.min(speed,Math.max(1.2,d/dt*0.9)); // chậm dần khi tới nơi, không rung quanh điểm đích
+  p.vx=dx/d*sp;p.vz=dz/d*sp;
   p.x+=p.vx*dt;p.z+=p.vz*dt;
-  if(Math.abs(dx)>0.25)p.face=dx>0?1:-1;
-  p.run+=dt*speed*2.5;
+  if(Math.abs(dx)>0.22)p.face=dx>0?1:-1;
+  p.run+=dt*sp*2.5;
+  return d;
 }
 const CALLS=['Ở đây, ở đây!','Chuyền nè!','Em trống nè!','Đưa bóng đây!'];
+const nearestDefDist=p=>Math.min(...players.filter(q=>q.team!==p.team).map(q=>dist2(q,p)));
 function aiThink(dt){
   const holder=ball.owner>=0?players[ball.owner]:null;
+  // phân công phòng thủ duy nhất: 1 người áp sát, 2 người còn lại kèm 2 đối thủ còn lại
+  const press=new Set(),markOf=new Map();
+  if(holder){
+    const defs=players.filter(q=>q.team!==holder.team)
+      .sort((a,b)=>dist2(a,holder)-dist2(b,holder));
+    press.add(defs[0]);
+    const rest=players.filter(q=>q.team===holder.team&&q!==holder);
+    for(const d of defs.slice(1)){
+      rest.sort((a,b)=>dist2(a,d)-dist2(b,d));
+      if(rest.length)markOf.set(d,rest.shift());
+    }
+  }
+  // bóng không ai giữ: chỉ 2 người gần nhất tranh bóng, còn lại giữ vị trí (hết cảnh 5 người dồn một cục)
+  let rebounders=new Set(),receiver=null,laneDef=null;
+  if(!holder){
+    if(ball.state==='pass'&&ball.target){
+      receiver=ball.target;
+      laneDef=players.filter(q=>q.team!==receiver.team)
+        .sort((a,b)=>dist2(a,ball)-dist2(b,ball))[0];
+    }else{
+      const tgt=ball.state==='shot'||ball.state==='dunk'?hoopFor(ball.shotBy):ball;
+      rebounders=new Set([...players]
+        .sort((a,b)=>dist2(a,tgt)-dist2(b,tgt)).slice(0,2));
+    }
+  }
   for(const p of players){
     if(p.cool>0)p.cool-=dt;
     const idx=players.indexOf(p);
+    if(holder!==p)p.holdT=0;
     if(idx===S.control)continue; // người chơi
     const hoop=hoopFor(p.team),ownHoop=hoopFor(1-p.team);
+    // chống kẹt: 0,75 giây gần như không nhúc nhích thì đổi hướng / ra quyết định ngay
+    p.checkT-=dt;
+    if(p.checkT<=0){
+      const moved=Math.hypot(p.x-p.lastX,p.z-p.lastZ);
+      p.lastX=p.x;p.lastZ=p.z;p.checkT=0.75;
+      if(moved<0.22){
+        if(holder===p&&ball.state==='held'){
+          if(dist2(p,hoop)<4.6)shootBall(p);else passBall(p);
+          continue;
+        }
+        const side=Math.random()<0.5?-1:1; // lách ngang khỏi chỗ kẹt
+        p.wx=rand(-0.5,0.5);p.wz=side*rand(1.1,1.8);p.spotT=0.9;
+      }
+    }
     if(holder===p){
       // AI cầm bóng (XANH, hoặc đồng đội CAM vừa nhận chuyền)
-      const dHoop=dist2(p,hoop);
-      const defD=Math.min(...players.filter(q=>q.team!==p.team).map(q=>dist2(q,p)));
-      p.aiT-=dt;
+      p.holdT+=dt;p.aiT-=dt;
+      const dHoop=dist2(p,hoop),defD=nearestDefDist(p);
       if(p.team===0){
-        // đồng đội CAM: gần rổ thì dứt điểm, không thì chuyền lại cho bạn
-        if(dHoop<3.1||(dHoop<5&&defD>2.4&&p.aiT<=0))shootBall(p);
+        // đồng đội CAM: sát rổ dứt điểm, bị ép thì trả bóng, quá 2,6 giây bắt buộc quyết định
+        if(dHoop<3.0||p.holdT>2.6&&dHoop<5.2&&defD>2.0)shootBall(p);
+        else if(p.holdT>2.6)passBall(p,players[S.control]);
+        else if(defD<1.45&&p.holdT>0.55)passBall(p,players[S.control]);
         else if(p.aiT<=0){
-          p.aiT=rand(0.9,1.5);
-          if(Math.random()<0.72)passBall(p,players[S.control]);
-          else shootBall(p);
-        }else moveToward(p,hoop.x-(hoop.side)*2.6,clamp(p.z*0.6,-3,3),4.4,dt);
+          if(dHoop<5.2&&defD>2.2)shootBall(p);
+          else if(Math.random()<0.78)passBall(p,players[S.control]);
+          else p.aiT=0.7; // dẫn thêm một nhịp ngắn rồi quyết định lại
+        }else{
+          const laneZ=clamp(p.z*0.55+(p.i-1)*1.3,-3.4,3.4);
+          const left=moveToward(p,hoop.x-hoop.side*2.9,laneZ,4.6,dt);
+          if(left<0.4)p.aiT=Math.min(p.aiT,0.12); // tới nơi là quyết định, không đứng chờ
+        }
       }else{
-        if(dHoop<2.7||(dHoop<5.6&&defD>2.3&&Math.random()<dt*0.85))shootBall(p);
-        else if(defD<1.7&&Math.random()<dt*1.7)passBall(p);
-        else if(S.shot<4)shootBall(p);
+        if(dHoop<2.7)shootBall(p);
+        else if(S.shot<3.5){if(dHoop<7.5)shootBall(p);else passBall(p);}
+        else if(p.holdT>4){if(dHoop<5.5)shootBall(p);else passBall(p);}
+        else if(defD<1.55&&Math.random()<dt*2.4)passBall(p);
+        else if(dHoop<4.6&&defD>2.1&&Math.random()<dt*1.15)shootBall(p);
         else if(p.aiT<=0){
-          p.aiT=rand(0.7,1.5);
-          p.tx=hoop.x+rand(-0.5,3.2); // hoop.x âm: tiến về rổ trái
-          p.tz=clamp(rand(-3.6,3.6),-5.4,5.4);
-          if(Math.random()<0.2)passBall(p);
-        }else moveToward(p,p.tx,p.tz,4.7,dt);
+          p.aiT=rand(0.8,1.4);
+          if(Math.random()<0.22)passBall(p);
+          else{
+            // điểm đột phá trước rổ, né làn của hậu vệ gần nhất
+            p.tx=clamp(hoop.x-hoop.side*rand(2.4,4.6),-12.4,12.4);
+            p.tz=rand(-3.8,3.8);
+            const nd=players.filter(q=>q.team!==p.team)
+              .sort((a,b)=>dist2(a,p)-dist2(b,p))[0];
+            if(Math.abs(p.tz-nd.z)<1.3)p.tz=clamp(nd.z+(p.tz>=nd.z?1.8:-1.8),-5.2,5.2);
+          }
+        }else{
+          const left=moveToward(p,p.tx,p.tz,4.85,dt);
+          if(left<0.4)p.aiT=Math.min(p.aiT,0.12);
+        }
       }
     }else if(holder&&holder.team===p.team){
-      // chạy chỗ trống quanh rổ tấn công + gọi bóng
-      const dir=p.team===0?-1:1;
-      const spotX=hoop.x+dir*(3.4+p.i*1.7);
-      const spotZ=(p.i-1)*3.7+Math.sin(S.elapsed*0.9+p.i*2.1)*1.15;
-      moveToward(p,clamp(spotX,-12.6,12.6),clamp(spotZ,-6.1,6.1),4.3,dt);
+      // chạy chỗ theo vai: người 0 ở vòng ngoài, 1/2 hai cánh — kèm điểm lảng vảng để không đứng im
+      p.spotT-=dt;
+      if(p.spotT<=0){p.spotT=rand(1.6,3.0);p.wx=rand(-0.9,0.9);p.wz=rand(-0.85,0.85);}
+      const dir=hoop.side;
+      let sx=hoop.x-dir*(p.i===0?5.4:4.3)+p.wx;
+      let sz=(p.i===0?holder.z*0.3:(p.i-1)*4.6)+p.wz;
+      for(const m of players) // giãn cách với đồng đội, tránh dồn cục
+        if(m!==p&&m.team===p.team&&dist2(m,p)<1.7){sx+=p.x-m.x;sz+=p.z-m.z;}
+      const left=moveToward(p,clamp(sx,-12.7,12.7),clamp(sz,-6.2,6.2),4.45,dt);
+      if(left<0.35)p.spotT=Math.min(p.spotT,0.45);
+      if(Math.abs(holder.x-p.x)>0.4)p.face=holder.x>p.x?1:-1;
       if(p.team===0&&holder===players[S.control]){
         p.callT-=dt;
-        const open=Math.min(...players.filter(q=>q.team===1).map(q=>dist2(q,p)));
         if(p.callT<=0){
           p.callT=rand(2.2,4.2);
-          if(open>2.1)say(p,CALLS[(Math.random()*CALLS.length)|0],1.5);
+          if(nearestDefDist(p)>2.1)say(p,CALLS[(Math.random()*CALLS.length)|0],1.5);
         }
       }
     }else if(holder){
-      // phòng thủ: gần nhất áp sát người cầm bóng, còn lại kèm người/bảo vệ rổ
-      const mates=players.filter(q=>q.team===p.team);
-      const sorted=[...mates].sort((a,b)=>dist2(a,holder)-dist2(b,holder));
-      if(sorted[0]===p){
-        const gx=holder.x+(ownHoop.x>holder.x?1.0:-1.0);
-        moveToward(p,gx,holder.z,5.15,dt);
+      if(press.has(p)){
+        // đứng chắn giữa người cầm bóng và rổ nhà, không chỉ lệch theo trục x
+        const dx=ownHoop.x-holder.x,dz=ownHoop.z-holder.z,dl=Math.hypot(dx,dz)||1;
+        moveToward(p,holder.x+dx/dl*1.08,holder.z+dz/dl*1.08,5.3,dt);
         if(holder.team===0&&dist2(p,holder)<1.55&&Math.random()<dt*0.55)attemptSteal(p);
         if(holder.team===1&&dist2(p,holder)<1.6&&Math.random()<dt*0.5)p.vy=4.0;
       }else{
-        const mark=players[p.team===0?3+p.i:p.i];
-        moveToward(p,(mark.x+ownHoop.x*0.55)/1.55,(mark.z+ownHoop.z)/2,4.5,dt);
+        const mark=markOf.get(p)||holder;
+        moveToward(p,mark.x*0.62+ownHoop.x*0.38,mark.z*0.62+ownHoop.z*0.38,4.75,dt);
+        if(Math.abs(mark.x-p.x)>0.4)p.face=mark.x>p.x?1:-1;
+      }
+    }else if(receiver){
+      if(p===receiver)moveToward(p,ball.x+ball.vx*0.22,ball.z+ball.vz*0.22,5.2,dt); // chạy đón bóng
+      else if(p===laneDef)moveToward(p,(ball.x+receiver.x)/2,(ball.z+receiver.z)/2,5.1,dt); // cắt đường chuyền
+      else{ // còn lại giữ đội hình theo phía bóng
+        const base=p.team===S.poss?hoop:ownHoop,dir=base.side;
+        moveToward(p,clamp(base.x-dir*(3.6+p.i*1.5),-12.5,12.5),(p.i-1)*3.6,4.4,dt);
       }
     }else{
-      // bóng lỏng / đang bay: tranh bóng bật bảng
-      moveToward(p,ball.x+Math.sin(p.i*7)*0.6,ball.z+Math.cos(p.i*5)*0.6,4.9,dt);
+      const tgt=ball.state==='shot'||ball.state==='dunk'?hoopFor(ball.shotBy):ball;
+      if(rebounders.has(p)){
+        const side=p.i%2?0.75:-0.75;
+        moveToward(p,clamp(tgt.x,-13,13),clamp(tgt.z+side,-6.4,6.4),5.15,dt);
+      }else if(p.team===S.poss){ // đội ném: giãn ra chờ bóng bật / phản công
+        moveToward(p,clamp(hoop.x-hoop.side*(4.6+p.i*1.4),-12.5,12.5),(p.i-1)*3.9,4.4,dt);
+      }else{ // đội thủ: rút về bảo vệ rổ nhà
+        moveToward(p,clamp(ownHoop.x-ownHoop.side*(3.4+p.i*1.3),-12.5,12.5),(p.i-1)*3.4,4.6,dt);
+      }
     }
     p.x=clamp(p.x,-13.5,13.5);p.z=clamp(p.z,-6.95,6.95);
   }
@@ -954,11 +1095,16 @@ function update(dt){
   if(dt>0.017){update(dt/2);update(dt/2);return;} // bước vật lý nhỏ: bóng không trượt qua vành rổ khi máy yếu
   if(S.mode!=='play')return;
   S.elapsed+=dt;
-  if(S.freeze>0)S.freeze-=dt;
+  if(S.freeze>0){S.freeze-=dt;players.forEach(p=>{p.vx*=0.6;p.vz*=0.6;});}
   else{
-    S.time-=dt;S.shot-=dt;
+    S.time-=dt;
+    // đồng hồ ném chỉ chạy khi đội đang giữ/chuyền bóng; bóng đang bay vào rổ không bị xử thua oan
+    if(ball.state==='held'||ball.state==='pass')S.shot-=dt;
     if(S.time<=0){S.time=0;updateHUD();return endGame();}
-    if(S.shot<=0){updateHUD();return turnover('⏱ Hết 24 giây ném!');}
+    if(S.period===1&&S.time<=60){updateHUD();return halftime();}
+    if(S.shot<=0&&(ball.state==='held'||ball.state==='pass')){
+      updateHUD();return turnover('⏱ Hết 24 giây ném!');
+    }
   }
   // người chơi di chuyển
   const me=players[S.control];
@@ -982,12 +1128,15 @@ function update(dt){
   if(S.freeze<=0)aiThink(dt);
   // tách người chồng nhau
   for(let i=0;i<players.length;i++)for(let j=i+1;j<players.length;j++){
-    const a=players[i],b=players[j],d=dist2(a,b);
-    if(d<1.02&&d>0.01){
+    const a=players[i],b=players[j];let d=dist2(a,b);
+    if(d<1.02){
+      if(d<0.02){b.x+=0.35;b.z+=(j%2?0.3:-0.3);d=dist2(a,b);} // trùng khít cũng tách được, không kẹt cứng
       const push=(1.02-d)/2,ux=(b.x-a.x)/d,uz=(b.z-a.z)/d;
-      a.x-=ux*push;a.z-=uz*push;b.x+=ux*push;b.z+=uz*push;
+      if(a.lungeT<=0){a.x-=ux*push;a.z-=uz*push;}
+      if(b.lungeT<=0){b.x+=ux*push;b.z+=uz*push;}
     }
   }
+  for(const p of players){p.x=clamp(p.x,-13.5,13.5);p.z=clamp(p.z,-6.95,6.95);}
   // nhảy + lao úp rổ + bong bóng
   for(const p of players){
     if(p.lungeT>0){
@@ -1015,13 +1164,20 @@ function update(dt){
     ball.x+=ball.vx*dt;ball.z+=ball.vz*dt;ball.y+=ball.vy*dt;
     ball.prevY=prevY;
     if(ball.state==='pass'&&ball.target){
+      ball.passT+=dt;
+      if(ball.y<0.28&&ball.vy<0){ball.y=0.28;ball.vy*=-0.5;ball.vx*=0.8;ball.vz*=0.8;sfx.bounce();}
+      if(ball.passT>1.7){ball.state='loose';ball.target=null;} // chuyền hỏng: bóng lỏng để tranh, không chìm dưới sàn
       const t=ball.target;
-      ball.vx+=(t.x-ball.x)*dt*7;ball.vz+=(t.z-ball.z)*dt*7;
+      if(t){ball.vx+=(t.x-ball.x)*dt*7;ball.vz+=(t.z-ball.z)*dt*7;}
       let caught=false;
-      for(const p of players){
-        if(ball.from&&p.team!==ball.from.team&&dist2(ball,p)<0.72&&ball.y<2.3&&Math.random()<0.45){
-          ball.owner=players.indexOf(p);ball.state='held';
-          S.poss=p.team;S.shot=24;p.stats.stl++;
+      for(const p of t?players:[]){
+        const idx=players.indexOf(p);
+        if(ball.from&&p.team!==ball.from.team&&dist2(ball,p)<0.85&&ball.y<2.3
+           &&!ball.intTried.has(idx)){
+          ball.intTried.add(idx); // một lần thử chặn duy nhất, không tung lại mỗi khung hình
+          if(Math.random()>=0.38)continue;
+          ball.owner=players.indexOf(p);ball.state='held';ball.afterShot=false;
+          S.poss=p.team;S.shot=24;p.stats.stl++;p.aiT=rand(0.9,1.5);p.holdT=0;
           if(p.team===0)S.control=ball.owner;
           say(p,'Chặn được! ✋');toast('✋ CHẶN ĐƯỜNG CHUYỀN!','#c4b5fd');sfx.steal();
           log(`${TEAMS[p.team].code} · ${p.name} chặn đường chuyền!`,true);
@@ -1030,8 +1186,9 @@ function update(dt){
           caught=true;break;
         }
       }
-      if(!caught&&dist2(ball,t)<0.9&&ball.y<2.5){
+      if(!caught&&t&&dist2(ball,t)<1.0&&ball.y<2.5){
         ball.owner=players.indexOf(t);ball.state='held';S.poss=t.team;
+        t.aiT=rand(0.9,1.5);t.holdT=0;
         if(t.team===0){
           S.control=ball.owner;
           if(ball.from&&ball.from.team===0&&t!==players[S.control]){}
@@ -1072,6 +1229,8 @@ function update(dt){
         ball.owner=players.indexOf(best);ball.state='held';
         ball.lastPasser=null;
         if(best.team!==S.poss)S.shot=24;
+        else if(ball.afterShot)S.shot=Math.max(S.shot,14);
+        ball.afterShot=false;best.aiT=rand(0.9,1.5);best.holdT=0;
         S.poss=best.team;
         if(best.team===0){S.control=ball.owner;setMsg('Có bóng! Tấn công rổ bên phải! 🏀');}
         else setMsg('Đội XANH có bóng — phòng thủ! 🖐️');
@@ -1093,8 +1252,8 @@ function endGame(){
   const mvp=[...players].sort((a,b)=>b.stats.pts-a.stats.pts)[0];
   $('endText').innerHTML=
     `Tỉ số chung cuộc <b style="color:#fb923c">CAM ${S.score[0]}</b> – <b style="color:#60a5fa">${S.score[1]} XANH</b>.<br>`+
-    `⭐ Ghi điểm nhiều nhất: ${mvp.name} (${TEAMS[mvp.team].code}) — ${mvp.stats.pts} điểm, ${mvp.stats.ast} kiến tạo, ${mvp.stats.blk} block.`;
-  log(`Hết giờ! CAM ${S.score[0]} - ${S.score[1]} XANH`,true);
+    `⭐ Ghi điểm nhiều nhất: ${mvp.name} (ĐỘI ${TEAMS[mvp.team].code}) — ${mvp.stats.pts} điểm, ${mvp.stats.ast} kiến tạo, ${mvp.stats.blk} block.`;
+  log(`Hết giờ hiệp 2! ĐỘI CAM ${S.score[0]} - ${S.score[1]} ĐỘI XANH`,true);
   $('endScreen').classList.remove('hidden');
 }
 
@@ -1262,7 +1421,7 @@ function loop(now){
 requestAnimationFrame(loop);
 
 // móc kiểm thử tự chơi (QA)
-window.__game={S,players:()=>players,ball:()=>ball,
+window.__game={S,players:()=>players,ball:()=>ball,showStat,resetPositions,hideStat,
   start:startGame,playerShoot,playerPass,defendAction,
   setupDunk(){ // đặt cầu thủ điều khiển sát rổ phải, cầm bóng
     if(S.mode!=='play')startGame();
