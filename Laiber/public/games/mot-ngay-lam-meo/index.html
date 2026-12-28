@@ -17,7 +17,7 @@ html,body{height:100%;overflow:hidden;background:#0f172a;font-family:system-ui,-
 #quest{flex:1;background:rgba(255,251,235,.94);border:3px dashed #f59e0b;border-radius:16px;padding:8px 12px;font-weight:900;font-size:clamp(12px,2vw,16px);box-shadow:0 4px 0 rgba(217,119,6,.25)}
 #quest small{display:block;color:#92400e;font-weight:700;font-size:12px}
 .iconbtn{pointer-events:auto;width:56px;height:56px;border-radius:50%;border:3px dashed #38bdf8;background:#fff;font-size:24px;font-weight:900;color:#0284c7;box-shadow:0 4px 0 rgba(2,132,199,.3);cursor:pointer;flex:none}
-#toast{left:50%;top:calc(92px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(12,74,110,.92);color:#fff;font-weight:800;border-radius:14px;padding:9px 16px;max-width:min(92vw,560px);text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;font-size:15px;z-index:8}
+#toast{left:50%;top:calc(88px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(12,74,110,.9);color:#fff;font-weight:800;border-radius:12px;padding:6px 12px;max-width:min(86vw,430px);text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;font-size:13px;line-height:1.35;z-index:8}
 #prompt{left:50%;bottom:74px;transform:translateX(-50%);background:#fff;border:3px solid #f59e0b;color:#92400e;font-weight:1000;border-radius:99px;padding:8px 18px;display:none;pointer-events:none;box-shadow:0 4px 0 rgba(217,119,6,.35);z-index:8;white-space:nowrap}
 #joy{left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.35);border:3px dashed rgba(255,255,255,.8);z-index:6}
 #knob{position:absolute;left:37px;top:37px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
@@ -40,7 +40,7 @@ html,body{height:100%;overflow:hidden;background:#0f172a;font-family:system-ui,-
 #gate{z-index:40;background:#082f49;color:#fff}
 #mini{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(104px + env(safe-area-inset-bottom));width:132px;height:86px;border:3px solid rgba(255,255,255,.92);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:5;opacity:.94;pointer-events:none}
 #qarrow{position:fixed;z-index:6;display:none;flex-direction:column;align-items:center;transform:translate(-50%,-50%);pointer-events:none;color:#92400e;font-weight:1000;font-size:13px;text-shadow:0 1px 0 #fff}
-#qarrow span{font-size:38px;line-height:.9;color:#f59e0b;-webkit-text-stroke:2px #fff}
+#qarrow span{font-size:38px;line-height:.9;color:#f59e0b;-webkit-text-stroke:2px #fff}#qarrow.night{color:#fff;text-shadow:0 0 8px #f59e0b,0 1px 0 #92400e}#qarrow.night span{font-size:52px;color:#fde047;filter:drop-shadow(0 0 10px #f59e0b)}
 @media(max-width:700px){#mini{width:104px;height:68px;bottom:calc(100px + env(safe-area-inset-bottom))}#stats{min-width:132px}}
 @media(pointer:coarse){.pc-only{display:none!important}}
 @media(max-height:500px),(max-width:900px) and (orientation:landscape){.pc-only{display:none!important}.touch-only{display:block!important}}
@@ -49,7 +49,7 @@ html,body{height:100%;overflow:hidden;background:#0f172a;font-family:system-ui,-
 @media(max-height:500px){#top{top:calc(4px + env(safe-area-inset-top));gap:6px;max-height:15vh}#stats{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;min-width:224px;padding:4px 8px}.stat{font-size:10px;margin:0}.stat .bar{height:8px}#quest{padding:6px 10px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#quest small{display:none}#clock{padding:5px 9px;font-size:13px;white-space:nowrap}#clock small{display:inline;margin-left:5px;font-size:10px}.iconbtn{width:40px;height:40px;font-size:17px}#toast{top:calc(62px + env(safe-area-inset-top))}}
 #sideBtns{display:none;position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(104px + env(safe-area-inset-top));z-index:7;display:flex;flex-direction:column;gap:8px}
 .sidebtn{width:56px;height:56px;border-radius:18px;border:3px solid #fff;background:rgba(255,255,255,.94);font-size:23px;box-shadow:0 4px 0 rgba(2,132,199,.35);cursor:pointer}
-#zoneChip{position:fixed;left:50%;top:calc(168px + env(safe-area-inset-top));transform:translateX(-50%);z-index:7;background:rgba(8,47,73,.88);color:#fff;border:2px solid #fff;border-radius:99px;padding:7px 16px;font-weight:1000;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+#zoneChip{position:fixed;left:50%;top:calc(122px + env(safe-area-inset-top));transform:translateX(-50%);z-index:7;background:rgba(8,47,73,.86);color:#fff;border:2px solid #fff;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:1000;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;max-width:86vw;overflow:hidden;text-overflow:ellipsis}
 #bigMap{width:min(92vw,820px);height:auto;border-radius:16px;border:3px solid #bae6fd;background:#dbeafe}
 .mapLegend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:12px;font-weight:800;margin-top:8px}
 .mapLegend span{background:#f0f9ff;border-radius:99px;padding:4px 9px}
@@ -57,7 +57,7 @@ html,body{height:100%;overflow:hidden;background:#0f172a;font-family:system-ui,-
 .questRow.done{opacity:.55}.questRow.now{border-color:#f59e0b;background:#fffbeb}
 .featureChips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}.featureChips span{background:#ecfeff;border:2px dashed #67e8f9;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:900}
 .stat.low .bar{animation:pulse .7s infinite alternate}@keyframes pulse{from{box-shadow:0 0 0 0 rgba(239,68,68,.0)}to{box-shadow:0 0 0 4px rgba(239,68,68,.45)}}
-@media(max-height:500px){#sideBtns{top:calc(54px + env(safe-area-inset-top));gap:5px;opacity:.86}.sidebtn{width:44px;height:44px;font-size:18px;background:rgba(255,255,255,.82)}#mini{width:92px;height:60px;bottom:calc(96px + env(safe-area-inset-bottom));opacity:.85}#zoneChip{top:calc(108px + env(safe-area-inset-top))}.card{padding:10px 16px}.card p{margin:3px 0;font-size:13px}.card h1{font-size:26px}.card h2{font-size:17px;margin:2px}.featureChips{display:none}.cols{margin:6px 0}.big{padding:11px;font-size:17px}#toast{top:calc(58px + env(safe-area-inset-top));font-size:13px}#zoneChip{top:calc(116px + env(safe-area-inset-top));font-size:13px}}
+@media(max-height:500px){#sideBtns{top:calc(54px + env(safe-area-inset-top));gap:5px;opacity:.86}.sidebtn{width:44px;height:44px;font-size:18px;background:rgba(255,255,255,.82)}#mini{width:92px;height:60px;bottom:calc(96px + env(safe-area-inset-bottom));opacity:.85}#zoneChip{top:calc(108px + env(safe-area-inset-top))}.card{padding:10px 16px}.card p{margin:3px 0;font-size:13px}.card h1{font-size:26px}.card h2{font-size:17px;margin:2px}.featureChips{display:none}.cols{margin:6px 0}.big{padding:11px;font-size:17px}#toast{top:calc(54px + env(safe-area-inset-top));font-size:12px;padding:5px 10px;max-width:min(78vw,380px)}#zoneChip{top:calc(88px + env(safe-area-inset-top));font-size:12px;padding:3px 10px}}
 @media(orientation:portrait) and (pointer:coarse){#gate{display:flex!important}}
 </style></head><body>
 <canvas id="cv"></canvas><canvas id="mini" width="264" height="172"></canvas><div id="qarrow"><span>⬆</span><b></b></div>
@@ -228,7 +228,7 @@ const QUESTS=[
 ];
 const QUEST_ZONE=['Khu bắt giữ → Hẻm sau','Chợ sáng','Công viên / Quán nước / Ven sông','Công viên','Công viên','Khu nhà dân / Mái nhà','Khu nhà dân','Hẻm sau / Mái nhà / Nhà cô Lan'];
 function setQuest(i){G.quest=i;const q=QUESTS[i];if(q){$('qTitle').textContent=q.t;$('qHint').textContent='📍 '+QUEST_ZONE[i]+' · '+q.h}}
-function toast(msg,sec){$('toast').textContent=msg;$('toast').style.opacity=1;G.toastT=sec||3.2}
+let toastTimer=null;function toast(msg,sec){$('toast').textContent=msg;$('toast').style.opacity=1;G.toastT=sec||3.2;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').style.opacity=0;G.toastT=0},(sec||3.2)*1000)}
 function phaseName(t){return t<7?'🌅 Bình minh':t<11?'☀️ Buổi sáng':t<13.5?'🌞 Giữa trưa':t<16.5?'⛅ Buổi chiều':t<18.5?'🌇 Hoàng hôn':t<21?'🌆 Chập tối':'🌙 Đêm khuya'}
 </script>
 <script>
@@ -461,7 +461,7 @@ function update(dt){
    if(G.zone!==z.n){G.zone=z.n;const chip=$('zoneChip');chip.textContent=z.n;chip.style.opacity=1;G.zoneT=2.6;
    if(!G.seenZones.has(z.n)){G.seenZones.add(z.n);if(G.seenZones.size>1){addSt('energy',4);toast('🗺️ Khám phá khu mới: '+z.n+' (+4 năng lượng tò mò)',3);SFX.good()}}}}});
  if(G.zoneT>0){G.zoneT-=dt;if(G.zoneT<=0)$('zoneChip').style.opacity=0}
- const ph=phaseName(G.t);if(G.phase&&G.phase!==ph){const chip=$('zoneChip');chip.textContent=ph+' · '+QUESTS[G.quest].t;chip.style.opacity=1;G.zoneT=3.2}
+ const ph=phaseName(G.t);if(G.phase&&G.phase!==ph){const chip=$('zoneChip');chip.textContent=ph;chip.style.opacity=1;G.zoneT=2.4}
  G.phase=ph;
  if(G.quest===0&&p.x>600){G.safe={x:640,y:280};catcher.active=false;
    advanceQuest(0,'🎉 Thoát rồi! Tự do! Giờ kiếm bữa sáng ở chợ phía đông bắc nhé.')}
@@ -540,9 +540,9 @@ function loop(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
  if(G){update(dt);draw()}requestAnimationFrame(loop)}
 newGame();updateHUD();
 $('startBtn').onclick=()=>{audio();SFX.meow();$('menu').classList.add('hidden');
- G.playing=true;G.paused=false;$('sideBtns').style.display='flex';toast('🌅 Cửa lồng hé mở! Chạy về cổng phía đông, né người canh nhé!',4.5)};
+ G.playing=true;G.paused=false;$('sideBtns').style.display='flex';if(G.quest===0)toast('🌅 Bánh Bao, chạy về cổng phía đông!',3.2)};
 $('againBtn').onclick=()=>{$('endBox').classList.add('hidden');newGame();G.playing=true;G.paused=false;$('sideBtns').style.display='flex';
- toast('🌅 Một ngày mới lại bắt đầu. Lần này thử lựa chọn khác nhé!',4)};
+ if(G.quest===0)toast('🌅 Bánh Bao, chạy về cổng phía đông!',3.2)};
 requestAnimationFrame(loop);
 window.__meoTest={get G(){return G},get npcs(){return npcs},interact,finishDay,setQuest,choose};
 </script>
@@ -1060,14 +1060,14 @@ window.__draw3D=function(){
  const q=QUESTS[G.quest];
  if(q&&G.playing){beacon.visible=beaconRing.visible=true;
   beacon.position.set(X(q.x),3.5,Z(q.y));beaconRing.position.set(X(q.x),.06,Z(q.y));
-  beacon.material.opacity=.26+Math.sin(now/320)*.1;beaconRing.scale.setScalar(1+Math.sin(now/320)*.15);
+  const night=G.t>=18.5||G.quest===7;beacon.material.opacity=(night?.5:.26)+Math.sin(now/320)*(night?.18:.1);beaconRing.scale.setScalar((night?1.55:1)+Math.sin(now/320)*.15);arrowEl.classList.toggle('night',night);
   const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);
-  if(d>150){const a=Math.atan2(dy,dx);
+  if(d>(night?70:150)){const a=Math.atan2(dy,dx);
    arrowEl.style.display='flex';
    arrowEl.style.left=(innerWidth/2+Math.cos(a)*Math.min(innerWidth,innerHeight)*.33)+'px';
    arrowEl.style.top=(innerHeight/2+Math.sin(a)*Math.min(innerWidth,innerHeight)*.33)+'px';
    arrowEl.querySelector('span').style.transform='rotate('+(a*180/Math.PI+90)+'deg)';
-   arrowEl.querySelector('b').textContent=Math.round(d/10)+'m';
+   arrowEl.querySelector('b').textContent=(night?'🌙 ':'')+Math.round(d/10)+'m';
   }else arrowEl.style.display='none';
  }else{beacon.visible=beaconRing.visible=false;arrowEl.style.display='none'}
  /* ngày đêm / mưa */
