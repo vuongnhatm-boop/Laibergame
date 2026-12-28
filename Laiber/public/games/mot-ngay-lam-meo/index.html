@@ -1,0 +1,587 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#7dd3fc"><title>Một Ngày Làm Mèo — LaiberGame</title>
+<meta name="description" content="Thoát khỏi nơi giam giữ, sống một ngày làm mèo hoang: kiếm ăn, né nguy hiểm, kết bạn, tìm chỗ ngủ và nhiều kết thúc.">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0f172a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.panel{position:fixed;z-index:5;color:#0c4a6e}
+#top{top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+#stats{background:rgba(255,255,255,.92);border:3px dashed #38bdf8;border-radius:16px;padding:7px 10px;min-width:210px;box-shadow:0 4px 0 rgba(2,132,199,.25)}
+.stat{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900;margin:2px 0}
+.stat .bar{flex:1;height:10px;background:#e0f2fe;border-radius:99px;overflow:hidden;border:1px solid #bae6fd}
+.stat .fill{height:100%;border-radius:99px;transition:width .25s}
+#clock{background:rgba(255,255,255,.92);border:3px dashed #fbbf24;border-radius:16px;padding:7px 12px;text-align:center;font-weight:1000;box-shadow:0 4px 0 rgba(217,119,6,.25)}
+#clock small{display:block;color:#b45309;font-size:11px}
+#quest{flex:1;background:rgba(255,251,235,.94);border:3px dashed #f59e0b;border-radius:16px;padding:8px 12px;font-weight:900;font-size:clamp(12px,2vw,16px);box-shadow:0 4px 0 rgba(217,119,6,.25)}
+#quest small{display:block;color:#92400e;font-weight:700;font-size:12px}
+.iconbtn{pointer-events:auto;width:56px;height:56px;border-radius:50%;border:3px dashed #38bdf8;background:#fff;font-size:24px;font-weight:900;color:#0284c7;box-shadow:0 4px 0 rgba(2,132,199,.3);cursor:pointer;flex:none}
+#toast{left:50%;bottom:118px;transform:translateX(-50%);background:rgba(12,74,110,.92);color:#fff;font-weight:800;border-radius:14px;padding:9px 16px;max-width:min(92vw,560px);text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;font-size:15px;z-index:8}
+#prompt{left:50%;bottom:74px;transform:translateX(-50%);background:#fff;border:3px solid #f59e0b;color:#92400e;font-weight:1000;border-radius:99px;padding:8px 18px;display:none;pointer-events:none;box-shadow:0 4px 0 rgba(217,119,6,.35);z-index:8;white-space:nowrap}
+#joy{left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.35);border:3px dashed rgba(255,255,255,.8);z-index:6}
+#knob{position:absolute;left:37px;top:37px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+#btns{right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:flex-end;z-index:6}
+.act{width:76px;height:76px;border-radius:50%;border:3px solid #fff;background:rgba(245,158,11,.92);color:#fff;font-weight:1000;font-size:13px;box-shadow:0 5px 0 rgba(146,64,14,.5);cursor:pointer}
+.act.small{width:62px;height:62px;background:rgba(2,132,199,.9);font-size:12px}
+.act:active{transform:translateY(3px)}
+.overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(8,47,73,.55);padding:14px}
+.card{background:#fffdf5;border:4px dashed #38bdf8;border-radius:24px;max-width:640px;width:100%;max-height:94vh;overflow:auto;padding:20px 22px;color:#0c4a6e;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:center}
+.card h1{font-size:clamp(26px,5vw,40px);color:#0284c7}
+.card h2{color:#d97706;margin:6px 0}
+.card p{font-weight:700;line-height:1.5;margin:8px 0}
+.cols{display:flex;gap:12px;text-align:left;margin:12px 0}
+.cols>div{flex:1;background:#f0f9ff;border-radius:14px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.65}
+.big{display:block;width:100%;margin:10px 0 4px;padding:16px;border:none;border-radius:16px;background:linear-gradient(180deg,#38bdf8,#0284c7);color:#fff;font-size:20px;font-weight:1000;cursor:pointer;box-shadow:0 6px 0 #075985}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #075985}
+.choice{display:block;width:100%;margin:9px 0;padding:14px;border:3px solid #f59e0b;border-radius:16px;background:#fffbeb;color:#92400e;font-size:16px;font-weight:900;cursor:pointer;text-align:left}
+.choice:hover{background:#fef3c7}
+.hidden{display:none!important}
+#gate{z-index:40;background:#082f49;color:#fff}
+@media(max-width:700px){#stats{min-width:150px;padding:5px 8px}.stat{font-size:10px}#quest{font-size:12px}#quest small{display:none}#clock{padding:5px 8px;font-size:13px}.cols{flex-direction:column;gap:6px}.cols>div{font-size:12px;line-height:1.45}}
+@media(orientation:portrait) and (pointer:coarse){#gate{display:flex!important}}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div class="panel" id="top">
+ <div id="stats">
+  <div class="stat">🍗<div class="bar"><div class="fill" id="sFood" style="background:#f97316"></div></div><span id="vFood"></span></div>
+  <div class="stat">💧<div class="bar"><div class="fill" id="sWater" style="background:#0ea5e9"></div></div><span id="vWater"></span></div>
+  <div class="stat">⚡<div class="bar"><div class="fill" id="sEnergy" style="background:#eab308"></div></div><span id="vEnergy"></span></div>
+  <div class="stat">❤️<div class="bar"><div class="fill" id="sHealth" style="background:#ef4444"></div></div><span id="vHealth"></span></div>
+ </div>
+ <div id="quest">🐾 <span id="qTitle"></span><small id="qHint"></small></div>
+ <div id="clock"><span id="clockT">05:30</span><small id="clockP">🌅 Bình minh</small></div>
+ <button class="iconbtn" id="muteBtn" title="Bật/tắt tiếng (M)">🔊</button>
+ <button class="iconbtn" id="helpBtn" title="Hướng dẫn (H)">?</button>
+</div>
+<div class="panel" id="prompt"></div>
+<div class="panel" id="toast"></div>
+<div class="panel" id="joy"><div id="knob">🐾</div></div>
+<div class="panel" id="btns">
+ <button class="act small" id="runBtn">💨<br>CHẠY</button>
+ <button class="act" id="actBtn">🐾<br>TƯƠNG<br>TÁC</button>
+</div>
+<div class="overlay" id="menu"><div class="card">
+ <h1>🐱 Một Ngày Làm Mèo</h1><h2>Thoát ra ngoài — sống trọn một ngày tự do</h2>
+ <p>Sáng nay, cửa lồng hé mở. Bạn là <b>Bánh Bao</b>, chú mèo cam nhỏ. Hãy trốn khỏi nơi giam giữ, băng qua khu phố, kiếm ăn, né xe và chó dữ, kết bạn — rồi tìm một chỗ ngủ an toàn trước nửa đêm. Mỗi lựa chọn đều có hậu quả, và có <b>4 kết thúc</b> khác nhau!</p>
+ <div class="cols">
+  <div>💻 <b>Máy tính</b><br>WASD / phím mũi tên: di chuyển<br><b>E</b>: tương tác &nbsp; <b>Shift</b>: chạy nhanh<br><b>H</b>: hướng dẫn &nbsp; <b>M</b>: tắt tiếng</div>
+  <div>📱 <b>Điện thoại (xoay ngang)</b><br>Joystick trái: di chuyển<br>Nút 🐾: tương tác &nbsp; Nút 💨: chạy<br>Trốn vào bụi cây / thùng giấy để ẩn mình</div>
+ </div>
+ <p>🍗 Đói &nbsp;💧 Khát &nbsp;⚡ Năng lượng &nbsp;❤️ Sức khỏe — đừng để thanh nào cạn nhé!</p>
+ <button class="big" id="startBtn">🌅 BẮT ĐẦU NGÀY MỚI</button>
+ <p style="font-size:12px;color:#64748b">Câu chuyện nhẹ nhàng, không máu me — chỉ có trốn thoát, khám phá và tình bạn.</p>
+</div></div>
+<div class="overlay hidden" id="choiceBox"><div class="card">
+ <h2 id="chTitle"></h2><p id="chText"></p><div id="chBtns"></div>
+</div></div>
+<div class="overlay hidden" id="endBox"><div class="card">
+ <h1 id="endEmoji">🌙</h1><h2 id="endTitle"></h2><p id="endText"></p><p id="endStats" style="background:#f0f9ff;border-radius:12px;padding:10px"></p>
+ <button class="big" id="againBtn">🔁 SỐNG LẠI MỘT NGÀY KHÁC</button>
+ <button class="big" style="background:linear-gradient(180deg,#fbbf24,#d97706);box-shadow:0 6px 0 #92400e" onclick="location.href='/games/meo-doi-khang/'">⚔️ VỀ MÈO ĐỐI KHÁNG</button>
+</div></div>
+<div class="overlay hidden" id="helpBox"><div class="card">
+ <h2>🐾 Cách chơi</h2>
+ <div class="cols">
+  <div>💻 <b>Máy tính</b><br>WASD/mũi tên: đi<br>E: tương tác, Shift: chạy<br>H: đóng hướng dẫn, M: tiếng</div>
+  <div>📱 <b>Điện thoại</b><br>Joystick trái, nút 🐾 tương tác, 💨 chạy. Xoay ngang màn hình.</div>
+ </div>
+ <p>Đi theo <b>mũi tên vàng</b> tới nhiệm vụ. Trốn trong bụi cây/thùng giấy khi bị đuổi. Xe chạy trên đường nhựa — nhìn hai bên trước khi qua! Chiều sẽ mưa: tìm mái che. Tối đến, chọn chỗ ngủ thật an toàn.</p>
+ <button class="big" id="helpClose">ĐÃ HIỂU, CHƠI TIẾP</button>
+</div></div>
+<div class="overlay hidden" id="gate"><div class="card" style="text-align:center">
+ <h1>📱↔️</h1><h2>Xoay ngang điện thoại để chơi nhé!</h2><p>Thế giới khu phố rộng lắm, màn hình ngang mới thấy hết đường.</p>
+</div></div>
+<script>
+"use strict";
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',resize);resize();
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+/* Âm thanh tổng hợp */
+let AC=null,muted=localStorage.getItem('motNgayMeoMute')==='1';
+function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type,g,slide){if(muted||!audio())return;const t=AC.currentTime,o=AC.createOscillator(),v=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,slide),t+d);v.gain.setValueAtTime(g||.12,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+d)}
+function noise(d,g,fc){if(muted||!audio())return;const t=AC.currentTime,len=Math.floor(AC.sampleRate*d),buf=AC.createBuffer(1,len,AC.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);const s=AC.createBufferSource();s.buffer=buf;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=fc||1200;const v=AC.createGain();v.gain.value=g||.1;s.connect(f).connect(v).connect(AC.destination);s.start(t)}
+const SFX={
+ meow(){tone(720,.28,'sine',.13,980);setTimeout(()=>tone(980,.22,'sine',.09,620),140)},
+ purr(){for(let i=0;i<6;i++)setTimeout(()=>tone(90,.09,'triangle',.15,70),i*110)},
+ eat(){[0,150,300].forEach(t=>setTimeout(()=>noise(.08,.13,700),t))},
+ drink(){[0,180,360].forEach(t=>setTimeout(()=>tone(500,.1,'sine',.07,300),t))},
+ good(){[660,880,1100].forEach((f,i)=>setTimeout(()=>tone(f,.18,'triangle',.11),i*110))},
+ bad(){tone(220,.35,'sawtooth',.06,140)},
+ dog(){[0,220].forEach(t=>setTimeout(()=>{tone(180,.14,'square',.09,120);noise(.1,.07,900)},t))},
+ car(){noise(.5,.09,500);tone(120,.5,'sawtooth',.035,90)},
+ thunder(){noise(1.1,.15,300)},
+ rain(){noise(.7,.03,2400)},
+ splash(){noise(.25,.11,1600)},
+ trap(){tone(1400,.12,'square',.08,700);noise(.15,.09,2000)},
+ sleep(){[520,420,340].forEach((f,i)=>setTimeout(()=>tone(f,.4,'sine',.08),i*260))},
+ step(){noise(.05,.02,600)},
+ bird(){tone(rnd(1800,2600),.12,'sine',.04,rnd(2400,3200))}
+};
+function setMute(m){muted=m;localStorage.setItem('motNgayMeoMute',m?'1':'0');$('muteBtn').textContent=m?'🔇':'🔊'}
+setMute(muted);
+$('muteBtn').onclick=()=>{audio();setMute(!muted);if(!muted)SFX.meow()};
+/* Thế giới */
+const WORLD={w:2600,h:1700};
+const zones=[
+ {x:60,y:60,w:520,h:420,c:'#e7dcc8',n:'🏚️ Khu bắt giữ'},
+ {x:60,y:560,w:520,h:500,c:'#dbe4ee',n:'🧱 Hẻm sau'},
+ {x:660,y:60,w:760,h:560,c:'#fde9a8',n:'🧺 Chợ sáng'},
+ {x:1500,y:60,w:1040,h:560,c:'#b7ecc4',n:'🌳 Công viên'},
+ {x:660,y:700,w:760,h:420,c:'#ffe1c2',n:'🏠 Khu nhà dân'},
+ {x:1500,y:700,w:1040,h:420,c:'#e9e4dc',n:'🏘️ Mái nhà & sân thượng'},
+ {x:60,y:1140,w:2480,h:180,c:'#4b5a6a',n:'🛣️ Đường lớn — coi chừng xe!'},
+ {x:60,y:1400,w:2480,h:240,c:'#a9e8c8',n:'🌿 Bãi cỏ ven sông'}
+];
+const solids=[];
+function solid(x,y,w,h,c,label){solids.push({x,y,w,h,c,label:label||''})}
+solid(80,80,480,26,'#8a7f72');solid(80,80,26,380,'#8a7f72');solid(80,434,480,26,'#8a7f72');
+solid(534,80,26,150,'#8a7f72');solid(534,330,26,130,'#8a7f72');
+solid(150,150,120,90,'#b8ab98','Chuồng trống');solid(330,150,120,90,'#b8ab98','Chuồng trống');solid(150,300,120,80,'#b8ab98','Kho');
+for(let i=0;i<5;i++)solid(700+i*145,110,110,80,['#f87171','#60a5fa','#fbbf24','#34d399','#f472b6'][i],'Sạp chợ');
+for(let i=0;i<4;i++)solid(740+i*170,330,120,80,['#a78bfa','#fb923c','#38bdf8','#4ade80'][i],'Sạp chợ');
+solid(720,760,220,170,'#fca5a5','Nhà cô Lan');solid(1010,760,200,170,'#93c5fd','Nhà chú Tư');solid(720,980,220,120,'#fcd34d','Quán nước');
+solid(1580,740,300,220,'#c26a2d','Mái ngói');solid(1960,740,300,220,'#9a5a24','Mái tôn');solid(1580,1010,680,90,'#8a7f72','Tường sân thượng');
+const trees=[];for(let i=0;i<26;i++)trees.push({x:rnd(1560,2480),y:rnd(100,560),r:rnd(34,54)});
+for(let i=0;i<16;i++)trees.push({x:rnd(120,2480),y:rnd(1440,1600),r:rnd(30,48)});
+const hides=[{x:640,y:280},{x:640,y:640},{x:900,y:560},{x:1450,y:640},{x:1750,y:640},{x:1200,y:1150},{x:300,y:1180},{x:2200,y:1150},{x:500,y:1450},{x:1600,y:1450}].map((p,i)=>({...p,box:i%2===1}));
+const shelters=[{x:830,y:960,r:170,n:'Hiên nhà cô Lan'},{x:1730,y:850,r:210,n:'Mái ngói'},{x:2110,y:850,r:210,n:'Mái tôn'},{x:830,y:1060,r:140,n:'Quán nước'},{x:420,y:980,r:110,n:'Thùng giấy'}];
+let items,npcs,cars,dog,catcher,butterfly;
+function resetWorld(){
+ items=[
+  {id:'fish1',x:760,y:250,e:'🐟',n:'Cá thừa bà bán cá để lại',type:'food',v:38},
+  {id:'fish2',x:1180,y:470,e:'🐠',n:'Cá nhỏ rơi dưới sạp',type:'food',v:26},
+  {id:'trash',x:300,y:760,e:'🗑️',n:'Thùng rác hẻm',type:'trash'},
+  {id:'milk',x:850,y:960,e:'🥛',n:'Bát sữa cô Lan để sẵn',type:'food',v:24},
+  {id:'water1',x:2000,y:420,e:'⛲',n:'Vòi nước công viên',type:'water',v:45},
+  {id:'water2',x:700,y:1500,e:'🏞️',n:'Bờ sông',type:'water',v:40},
+  {id:'water3',x:1250,y:1050,e:'🚰',n:'Vòi nước quán',type:'water',v:40},
+  {id:'yarn',x:2300,y:300,e:'🧶',n:'Cuộn len',type:'gift'},
+  {id:'feather',x:1750,y:150,e:'🪶',n:'Lông vũ đẹp',type:'gift'},
+  {id:'box',x:420,y:980,e:'📦',n:'Thùng giấy ấm trong hẻm',type:'sleep'},
+  {id:'roofbed',x:2110,y:850,e:'🌙',n:'Góc mái tôn yên tĩnh',type:'sleep'},
+  {id:'ladder',x:1560,y:980,e:'🪜',n:'Thang lên mái nhà',type:'ladder'},
+  {id:'trap1',x:1050,y:600,e:'🪤',n:'Bẫy lồng — tránh xa!',type:'trap'},
+  {id:'trap2',x:1900,y:1250,e:'🪤',n:'Bẫy lồng ven đường',type:'trap'}
+ ];
+ npcs=[
+  {id:'mun',x:1850,y:350,e:'🐈‍⬛',n:'Mun — mèo hoang',col:'#1f2937',wander:120,home:{x:1850,y:350},tx:1850,ty:350,wt:0},
+  {id:'be',x:2250,y:480,e:'🐈',n:'Bé Miu — mèo con lạc mẹ',col:'#f59e0b',wander:55,home:{x:2250,y:480},tx:2250,ty:480,wt:0},
+  {id:'lan',x:900,y:960,e:'👩',n:'Cô Lan tốt bụng',col:'#ec4899',wander:90,home:{x:900,y:960},tx:900,ty:960,wt:0},
+  {id:'ba',x:1050,y:280,e:'👵',n:'Bà bán cá',col:'#8b5cf6',wander:70,home:{x:1050,y:280},tx:1050,ty:280,wt:0},
+  {id:'kid',x:2050,y:250,e:'🧒',n:'Bé An',col:'#22c55e',wander:160,home:{x:2050,y:250},tx:2050,ty:250,wt:0}
+ ];
+ cars=[];for(let i=0;i<7;i++)cars.push({x:rnd(100,2500),y:i%2?1215:1285,dir:i%2?-1:1,sp:rnd(260,420),c:['#ef4444','#3b82f6','#f59e0b','#10b981','#8b5cf6'][i%5],horn:0});
+ dog={x:1300,y:850,home:{x:1300,y:850},state:'idle',tx:1300,ty:850,wt:0,bark:0};
+ catcher={x:430,y:270,state:'patrol',wp:0,alert:0,active:true};
+ butterfly={x:2100,y:180,a:0,caught:false};
+}
+const patrolPts=[{x:430,y:270},{x:430,y:400},{x:180,y:400},{x:180,y:270}];
+/* Trạng thái */
+let G=null;
+function newGame(){
+ resetWorld();
+ G={playing:false,paused:true,t:5.5, // giờ
+  p:{x:300,y:270,r:20,dir:1,face:0,hidden:false,onRoof:false,step:0},
+  st:{food:55,water:60,energy:85,health:90},
+  quest:0,friend:0,trust:0,explore:new Set(),gifts:0,shared:false,helpedKitten:false,
+  rained:false,raining:false,caught:0,hurt:0,events:{},toastT:0,shake:0,rainSnd:0,birdSnd:0,
+  safe:{x:640,y:280},endReason:[]};
+ setQuest(0);
+}
+const QUESTS=[
+ {t:'🌅 Thoát khỏi khu bắt giữ!',h:'Cổng phía đông hé mở — né người canh, trốn vào bụi cây nếu bị thấy',x:640,y:280},
+ {t:'🍗 Kiếm bữa sáng ở chợ',h:'Bà bán cá hay để cá thừa — hoặc lục thùng rác hẻm (rủi ro đau bụng)',x:760,y:250},
+ {t:'💧 Uống nước cho đỡ khát',h:'Vòi nước công viên / quán nước / bờ sông',x:2000,y:420},
+ {t:'🐈‍⬛ Kết bạn với Mun ở công viên',h:'Lại gần Mun và bấm tương tác — chia sẻ đồ ăn sẽ thân nhanh hơn',x:1850,y:350},
+ {t:'🧒 Chiều ở công viên: giúp Bé Miu',h:'Mèo con lạc mẹ ở góc công viên — hoặc đuổi bướm chơi với bé An',x:2250,y:480},
+ {t:'🌧️ Mưa chiều! Tìm mái che',h:'Đứng dưới hiên/mái nhà tới khi mưa tạnh, đừng để ướt lạnh',x:830,y:960},
+ {t:'🌆 Hoàng hôn: ghé nhà cô Lan',h:'Cô Lan để bát sữa trước hiên — tin người hay giữ khoảng cách?',x:900,y:960},
+ {t:'🌙 Đêm xuống: tìm chỗ ngủ an toàn',h:'Thùng giấy hẻm, mái tôn, hoặc hiên nhà cô Lan — trước nửa đêm!',x:420,y:980}
+];
+function setQuest(i){G.quest=i;const q=QUESTS[i];if(q){$('qTitle').textContent=q.t;$('qHint').textContent=q.h}}
+function toast(msg,sec){$('toast').textContent=msg;$('toast').style.opacity=1;G.toastT=sec||3.2}
+function phaseName(t){return t<7?'🌅 Bình minh':t<11?'☀️ Buổi sáng':t<13.5?'🌞 Giữa trưa':t<16.5?'⛅ Buổi chiều':t<18.5?'🌇 Hoàng hôn':t<21?'🌆 Chập tối':'🌙 Đêm khuya'}
+</script>
+<script>
+/* Điều khiển */
+const keys={};let joyVec={x:0,y:0},runHeld=false;
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;
+ if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase()))e.preventDefault();
+ if(!G||!G.playing)return;
+ if(e.key.toLowerCase()==='e')interact();
+ if(e.key.toLowerCase()==='m')setMute(!muted);
+ if(e.key.toLowerCase()==='h')toggleHelp();
+});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+const joy=$('joy'),knob=$('knob');let joyId=null;
+function joyMove(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const d=Math.hypot(dx,dy),max=44;if(d>max){dx*=max/d;dy*=max/d}knob.style.left=(37+dx)+'px';knob.style.top=(37+dy)+'px';joyVec={x:dx/max,y:dy/max}}
+joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);joyMove(e)});
+joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});
+const joyEnd=e=>{if(e.pointerId===joyId){joyId=null;joyVec={x:0,y:0};knob.style.left='37px';knob.style.top='37px'}};
+joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
+$('actBtn').addEventListener('pointerdown',e=>{e.preventDefault();audio();interact()});
+$('runBtn').addEventListener('pointerdown',e=>{e.preventDefault();runHeld=true});
+addEventListener('pointerup',()=>runHeld=false);
+function toggleHelp(){if(!G.playing)return;const h=$('helpBox');h.classList.toggle('hidden');G.paused=!h.classList.contains('hidden')}
+$('helpBtn').onclick=()=>{audio();toggleHelp()};
+$('helpClose').onclick=toggleHelp;
+/* Lựa chọn có hậu quả */
+function choose(title,text,opts){
+ G.paused=true;$('chTitle').textContent=title;$('chText').textContent=text;
+ const box=$('chBtns');box.innerHTML='';
+ opts.forEach(o=>{const b=document.createElement('button');b.className='choice';b.textContent=o.label;
+  b.onclick=()=>{$('choiceBox').classList.add('hidden');G.paused=false;o.fn()};box.appendChild(b)});
+ $('choiceBox').classList.remove('hidden');
+}
+function addSt(k,v){G.st[k]=clamp(G.st[k]+v,0,100)}
+function advanceQuest(from,msg){if(G.quest===from){setQuest(from+1);if(msg)toast(msg,4);SFX.good()}}
+/* Tương tác */
+function nearestInteract(){
+ const p=G.p;let best=null,bd=95;
+ items.forEach(it=>{if(it.used)return;const d=dist(p,it);if(d<bd){bd=d;best={kind:'item',o:it,label:it.e+' '+it.n}}});
+ npcs.forEach(n=>{const d=dist(p,n);if(d<bd){bd=d;best={kind:'npc',o:n,label:n.e+' '+n.n}}});
+ hides.forEach(hd=>{const d=dist(p,hd);if(d<80&&d<bd+20){best={kind:'hide',o:hd,label:(hd.box?'📦 Trốn trong thùng giấy':'🌿 Trốn vào bụi cây')}}});
+ if(!butterfly.caught&&dist(p,butterfly)<70)best={kind:'butterfly',o:butterfly,label:'🦋 Đuổi theo bướm!'};
+ return best;
+}
+function interact(){
+ if(!G.playing||G.paused)return;audio();
+ const p=G.p;
+ if(p.hidden){p.hidden=false;toast('🐾 Bạn chui ra khỏi chỗ trốn.');SFX.meow();return}
+ const n=nearestInteract();if(!n){SFX.meow();return}
+ if(n.kind==='hide'){p.hidden=true;p.x=n.o.x;p.y=n.o.y;toast('🤫 Trốn kỹ rồi… bấm tương tác để chui ra.');SFX.purr();return}
+ if(n.kind==='butterfly'){butterfly.caught=true;addSt('energy',-6);G.friend+=1;toast('🦋 Bắt được bướm rồi thả ra! Bé An cười khanh khách. (+thân thiện)');SFX.good();return}
+ if(n.kind==='npc')return talkNPC(n.o);
+ const it=n.o;
+ if(it.type==='food'){
+   if(it.id==='fish1'&&G.quest<=3&&!G.events.shareAsked){G.events.shareAsked=true;
+     return choose('🐟 Cá thừa thơm phức!','Bà bán cá để lại con cá thừa cho mèo hoang. Mun ở công viên chắc cũng đang đói…',[
+      {label:'🍽️ Ăn hết một mình (no nhanh, +38 đói)',fn:()=>eatItem(it,38,'Ngon quá! Bụng no căng.')},
+      {label:'💛 Để dành một nửa chia cho Mun (no ít hơn, bạn thân hơn)',fn:()=>{G.shared=true;eatItem(it,20,'Ăn một nửa, ngậm nửa còn lại đi tìm Mun…')}}]);}
+   eatItem(it,it.v,'Ngon quá!');return}
+ if(it.type==='water'){addSt('water',it.v);SFX.drink();toast('💧 Uống nước mát lạnh, đỡ khát hẳn!');advanceQuest(2,'✅ Đỡ khát rồi! Giờ đi kết bạn với Mun ở công viên nhé.');return}
+ if(it.type==='trash'){
+   return choose('🗑️ Thùng rác hẻm','Có mùi cá ươn lẫn cơm nguội. Ăn vào có thể no, nhưng bụng mèo nhỏ dễ đau…',[
+    {label:'😋 Lục ăn thử (no +30, rủi ro đau bụng −sức khỏe)',fn:()=>{addSt('food',30);SFX.eat();
+      if(Math.random()<.45){addSt('health',-14);toast('🤢 Ôi… cá ươn! Bụng đau quặn, sức khỏe giảm.');SFX.bad()}
+      else toast('😺 May quá, vẫn ăn được! No bụng rồi.');
+      advanceQuest(1,'✅ Có bữa sáng rồi! Tiếp theo: tìm nước uống.')}},
+    {label:'🙀 Thôi, đi tìm cá thừa ở chợ cho lành',fn:()=>toast('🐾 Quyết định khôn ngoan. Chợ ở phía đông bắc nhé!')}]);return}
+ if(it.type==='gift'){it.used=true;G.gifts++;SFX.good();toast(it.e+' Nhặt được '+it.n.toLowerCase()+'! Mang tặng bạn bè sẽ rất vui.');return}
+ if(it.type==='ladder'){p.onRoof=!p.onRoof;
+   if(p.onRoof){p.x=1730;p.y=850;toast('🪜 Leo lên mái nhà! Từ đây nhìn khắp khu phố, chó và người bắt mèo không với tới.');}
+   else{p.x=1560;p.y=1030;toast('🐾 Trèo xuống đất.')}
+   SFX.meow();G.explore.add('roof');return}
+ if(it.type==='sleep'){
+   if(G.t<18.5){toast('☀️ Trời còn sáng, chưa buồn ngủ. Đi khám phá thêm đi!');return}
+   return choose('🌙 Chỗ ngủ đêm nay','Mắt đã díu lại. Ngủ ở đây an toàn chứ?',[
+    {label:'😴 Cuộn tròn ngủ tại đây',fn:()=>finishDay(it.id)},
+    {label:'🐾 Chưa, đi tìm chỗ khác tốt hơn',fn:()=>toast('🐾 Ừ, đêm còn dài mà… nhưng đừng quá nửa đêm nhé!')}]);return}
+ if(it.type==='trap'){toast('⚠️ Bẫy lồng! Tránh xa ra, đừng chạm vào!');SFX.bad();return}
+}
+function eatItem(it,v,msg){it.used=true;addSt('food',v);SFX.eat();toast('🍗 '+msg);
+ advanceQuest(1,'✅ No bụng rồi! Tiếp theo: tìm nước uống cho đỡ khát.')}
+function talkNPC(n){
+ if(n.id==='mun'){
+   if(G.events.munDone){toast('🐈‍⬛ Mun dụi đầu vào bạn: “Mai lại chơi nhé!”');SFX.purr();return}
+   if(G.shared){G.events.munDone=true;G.friend+=3;SFX.purr();
+     toast('🐈‍⬛ Mun ăn nửa con cá, mắt sáng lên: “Bạn tốt! Từ nay mình bảo vệ nhau.” (+3 thân thiện)',5);
+     advanceQuest(3,'✅ Có bạn rồi! Chiều nay ở công viên có mèo con lạc mẹ…');return}
+   return choose('🐈‍⬛ Mun — mèo hoang công viên','Mun gầy, cảnh giác nhìn bạn. Nó từng bị người đuổi nên khó tin ai.',[
+    {label:'💛 Nằm xuống, kêu nhỏ nhẹ làm quen',fn:()=>{G.events.munDone=true;G.friend+=2;SFX.purr();
+      toast('🐈‍⬛ Mun dần thả lỏng, nằm cạnh bạn sưởi nắng. (+2 thân thiện)',4);
+      advanceQuest(3,'✅ Có bạn rồi! Chiều nay ở công viên có mèo con lạc mẹ…')}},
+    {label:'😼 Xù lông dọa nó tránh xa',fn:()=>{G.friend-=1;SFX.bad();toast('🐈‍⬛ Mun bỏ chạy lên cây. Một mình ngoài phố sẽ khó hơn…')}}]);}
+ if(n.id==='be'){
+   if(G.events.beDone){toast('🐈 Bé Miu quấn quýt bên chân bạn.');SFX.meow();return}
+   return choose('🐈 Bé Miu lạc mẹ','Mèo con run rẩy dưới ghế đá, kêu meo meo tìm mẹ. Trời sắp mưa rồi…',[
+    {label:'💛 Dẫn bé về mái hiên nhà cô Lan trú mưa',fn:()=>{G.events.beDone=true;G.helpedKitten=true;G.friend+=2;G.trust+=1;SFX.good();
+      n.home={x:860,y:1000};n.x=860;n.y=1000;
+      toast('🏠 Bé Miu an toàn dưới hiên nhà cô Lan. Cô Lan nhìn bạn mỉm cười. (+thân thiện, +tin tưởng)',5);
+      advanceQuest(4,'✅ Bé Miu an toàn! Mưa sắp tới — tìm mái che cho mình nữa.')}},
+    {label:'🐾 Bỏ đi, mình còn lo chưa xong',fn:()=>{G.events.beDone=true;toast('🌧️ Tiếng kêu nhỏ dần sau lưng… lòng hơi nhói.');SFX.bad();
+      advanceQuest(4,'Mưa sắp tới — tìm mái che thôi.')}}]);}
+ if(n.id==='lan'){
+   if(G.events.lanDone){toast('👩 Cô Lan: “Bánh Bao ngoan, lại đây cô vuốt đầu nào.”');SFX.purr();return}
+   return choose('👩 Cô Lan tốt bụng','Cô Lan ngồi trước hiên, tay cầm bát sữa, gọi nhỏ: “Mèo con ơi, lại đây nào…”',[
+    {label:'💛 Lại gần, dụi đầu vào tay cô',fn:()=>{G.events.lanDone=true;G.trust+=3;addSt('food',15);addSt('health',8);SFX.purr();
+      toast('🥛 Cô Lan cho uống sữa, vuốt ve nhẹ nhàng. Ấm áp quá! (+3 tin tưởng)',5);
+      advanceQuest(6,'✅ Ấm bụng rồi. Đêm xuống, tìm chỗ ngủ an toàn nhé.')}},
+    {label:'🙀 Giữ khoảng cách, chỉ ăn rồi đi',fn:()=>{G.events.lanDone=true;G.trust+=1;addSt('food',10);SFX.eat();
+      toast('🐾 Cô Lan không ép, chỉ để bát sữa rồi lùi lại. Người tốt thật. (+1 tin tưởng)',4);
+      advanceQuest(6,'Đêm xuống rồi, tìm chỗ ngủ an toàn nhé.')}}]);}
+ if(n.id==='ba'){toast('👵 Bà bán cá: “Mèo ngoan, cá thừa bà để góc sạp đó, ăn đi con.”');SFX.meow();return}
+ if(n.id==='kid'){G.friend+=1;toast('🧒 Bé An chìa tay: “Mèo ơi chơi với mình!” (+thân thiện)');SFX.good();return}
+}
+/* Kết thúc */
+function finishDay(where){
+ G.playing=false;SFX.sleep();
+ const fed=G.st.food>45&&G.st.water>35,healthy=G.st.health>45;
+ let emoji,title,text;
+ if(where==='lanHome'||(G.trust>=3&&where==='box'&&G.helpedKitten)){
+  emoji='🏠';title='Kết thúc: Một mái nhà';
+  text='Cô Lan mở cửa, đặt chiếc đệm nhỏ cạnh bếp ấm. Bé Miu đã ngủ say trong giỏ. Bạn cuộn tròn, nghe mưa ngoài hiên — lần đầu tiên, đêm không còn đáng sợ. Từ mai, bạn có nhà.';}
+ else if(G.friend>=4&&healthy){
+  emoji='🐈‍⬛';title='Kết thúc: Bầy mèo khu phố';
+  text='Mun dẫn bạn về góc mái tôn nơi bầy mèo hoang tụ họp. Chia nhau miếng cá, sưởi ấm cho nhau. Tự do, có bạn, có chỗ ngủ cao ráo — một ngày làm mèo thật trọn vẹn!';}
+ else if(fed&&healthy){
+  emoji='🌙';title='Kết thúc: Đêm yên bình';
+  text='Bụng no, người ấm, bạn ngủ một giấc sâu dưới bầu trời sao. Khu phố này không tệ — mai lại khám phá tiếp. Bạn đã sống sót và tự do.';}
+ else{
+  emoji='🌧️';title='Kết thúc: Đêm dài lạnh lẽo';
+  text='Bụng đói và người mệt, giấc ngủ chập chờn. Nhưng bạn vẫn tự do — và ngày mai là cơ hội mới để kiếm ăn, kết bạn, tìm mái ấm. Đừng bỏ cuộc nhé, Bánh Bao!';}
+ G.endReason=[];
+ G.endReason.push(fed?'🍗 No ấm: đạt':'🍗 No ấm: chưa đủ');
+ G.endReason.push(G.friend>=4?'🐾 Bạn bè: thân thiết ('+G.friend+')':'🐾 Bạn bè: còn ít ('+G.friend+')');
+ G.endReason.push(G.trust>=3?'💛 Tin người tốt: cao':'💛 Tin người tốt: còn dè chừng');
+ G.endReason.push('🗺️ Khám phá: '+G.explore.size+'/8 khu');
+ $('endEmoji').textContent=emoji;$('endTitle').textContent=title;$('endText').textContent=text;
+ $('endStats').innerHTML='📋 <b>Thẻ kỷ niệm ngày hôm nay</b><br>'+G.endReason.join(' &nbsp;·&nbsp; ')+
+  '<br>❤️ Sức khỏe '+Math.round(G.st.health)+' · 🍗 Đói '+Math.round(G.st.food)+' · ⚡ Năng lượng '+Math.round(G.st.energy);
+ $('endBox').classList.remove('hidden');
+}
+function caughtBy(who){
+ G.caught++;addSt('health',-8);addSt('energy',-15);G.shake=8;SFX.bad();
+ G.p.x=G.safe.x;G.p.y=G.safe.y;G.p.hidden=true;
+ toast('🙀 '+who+' Bạn trốn thoát được và nấp vào chỗ an toàn. Quan hệ bạn bè vẫn nguyên!',4.5);
+ if(catcher.state==='chase'){catcher.state='patrol';catcher.alert=0;catcher.x=430;catcher.y=270}
+ dog.state='idle';dog.x=dog.home.x;dog.y=dog.home.y;
+}
+</script>
+<script>
+/* Cập nhật */
+function collide(p){
+ p.x=clamp(p.x,40,WORLD.w-40);p.y=clamp(p.y,40,WORLD.h-40);
+ if(p.onRoof)return;
+ solids.forEach(s=>{const nx=clamp(p.x,s.x,s.x+s.w),ny=clamp(p.y,s.y,s.y+s.h);
+  const dx=p.x-nx,dy=p.y-ny,d=Math.hypot(dx,dy);
+  if(d<p.r&&d>0){p.x=nx+dx/d*p.r;p.y=ny+dy/d*p.r}
+  else if(d===0){p.y=s.y-p.r}});
+}
+let lastT=performance.now();
+function update(dt){
+ if(!G.playing||G.paused)return;
+ const p=G.p,st=G.st;
+ // thời gian: 1 giờ game = 28 giây thật, 5:30 -> 24:00
+ G.t+=dt/28;
+ if(G.t>=24){finishDay('box');return}
+ // mưa chiều 15:30-17:00
+ const wasRain=G.raining;G.raining=G.t>=15.5&&G.t<17;
+ if(G.raining&&!wasRain){SFX.thunder();toast('🌧️ Mưa rồi! Tìm mái che kẻo ướt lạnh!',4);
+   if(G.quest<5)setQuest(5)}
+ if(!G.raining&&wasRain){toast('🌤️ Mưa tạnh, trời quang đãng!');advanceQuest(5,'✅ Qua cơn mưa rồi! Hoàng hôn, ghé nhà cô Lan nhé.')}
+ if(G.raining){G.rainSnd-=dt;if(G.rainSnd<=0){SFX.rain();G.rainSnd=.8}
+   const sheltered=p.onRoof||shelters.some(s=>dist(p,s)<s.r)||p.hidden;
+   if(!sheltered){addSt('energy',-dt*1.6);addSt('health',-dt*.7)}}
+ if(G.t>18.5&&G.quest<7&&G.quest>=6)setQuest(7);
+ // chỉ số
+ addSt('food',-dt*.55);addSt('water',-dt*.7);addSt('energy',-dt*.35);
+ if(st.food<=0||st.water<=0)addSt('health',-dt*1.2);
+ else if(st.food>50&&st.water>50)addSt('health',dt*.5);
+ if(st.health<=0){st.health=25;st.food=Math.max(st.food,30);st.water=Math.max(st.water,30);
+   p.x=G.safe.x;p.y=G.safe.y;p.hidden=true;
+   toast('💛 Bạn mệt lả và ngất đi… tỉnh dậy ở chỗ an toàn, được ai đó để lại ít nước. Cố lên!',5);SFX.bad()}
+ if(G.t>6&&G.t<17){G.birdSnd-=dt;if(G.birdSnd<=0){SFX.bird();G.birdSnd=rnd(2,5)}}
+ // di chuyển
+ let mx=(keys['d']||keys['arrowright']?1:0)-(keys['a']||keys['arrowleft']?1:0)+joyVec.x;
+ let my=(keys['s']||keys['arrowdown']?1:0)-(keys['w']||keys['arrowup']?1:0)+joyVec.y;
+ const ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml}
+ const running=(keys['shift']||runHeld)&&st.energy>2&&ml>.1;
+ const sp=(running?330:205)*(st.energy<12?.72:1);
+ if(ml>.08&&!p.hidden){
+   p.x+=mx*sp*dt;p.y+=my*sp*dt;p.face=Math.atan2(my,mx);if(mx)p.dir=mx>0?1:-1;
+   p.step+=dt*(running?11:7);if(Math.floor(p.step*2)!==Math.floor((p.step-dt*7)*2))SFX.step();
+   if(running)addSt('energy',-dt*4.5);
+ }
+ collide(p);
+ // khám phá khu
+ zones.forEach(z=>{if(p.x>z.x&&p.x<z.x+z.w&&p.y>z.y&&p.y<z.y+z.h)G.explore.add(z.n)});
+ if(G.quest===0&&p.x>600){G.safe={x:640,y:280};catcher.active=false;
+   advanceQuest(0,'🎉 Thoát rồi! Tự do! Giờ kiếm bữa sáng ở chợ phía đông bắc nhé.')}
+ // NPC lang thang
+ npcs.forEach(n=>{n.wt-=dt;
+   if(n.wt<=0){n.tx=n.home.x+rnd(-n.wander,n.wander);n.ty=n.home.y+rnd(-n.wander,n.wander);n.wt=rnd(2,5)}
+   const d=Math.hypot(n.tx-n.x,n.ty-n.y);
+   if(d>8){n.x+=(n.tx-n.x)/d*42*dt;n.y+=(n.ty-n.y)/d*42*dt}});
+ // bướm
+ butterfly.a+=dt*2;butterfly.x=2100+Math.cos(butterfly.a*.7)*130;butterfly.y=200+Math.sin(butterfly.a)*70;
+ // xe
+ cars.forEach(c=>{c.x+=c.dir*c.sp*dt;if(c.x>2620)c.x=-60;if(c.x<-60)c.x=2620;
+   const d=Math.hypot(p.x-c.x,p.y-c.y);
+   if(d<170&&Math.abs(p.y-c.y)<46){c.horn-=dt;if(c.horn<=0){SFX.car();c.horn=1.6}}
+   if(d<52&&!p.onRoof){addSt('health',-16);G.hurt++;G.shake=10;SFX.splash();
+     p.y=c.y>1230?1380:1120;toast('🚗 Suýt bị xe quẹt! Bạn nhảy vọt lên vỉa hè, tim đập thình thịch. Nhìn hai bên nhé!',4)}});
+ // chó dữ khu nhà dân
+ const dd=dist(p,dog);
+ if(!p.hidden&&!p.onRoof&&dd<230&&dog.state==='idle'){dog.state='chase';SFX.dog();toast('🐕 Chó dữ phát hiện! Chạy hoặc trốn vào bụi cây/thùng giấy!',3)}
+ if(dog.state==='chase'){
+   if(p.hidden||p.onRoof||dd>420){dog.state='return'}
+   else{dog.x+=(p.x-dog.x)/dd*238*dt;dog.y+=(p.y-dog.y)/dd*238*dt;
+     dog.bark-=dt;if(dog.bark<=0){SFX.dog();dog.bark=1.4}
+     if(dd<40)caughtBy('Chó dữ vồ hụt, bạn chui tọt vào bụi cây!')}}
+ else if(dog.state==='return'){const d2=dist(dog,dog.home);
+   if(d2<20)dog.state='idle';else{dog.x+=(dog.home.x-dog.x)/d2*150*dt;dog.y+=(dog.home.y-dog.y)/d2*150*dt}}
+ // người bắt mèo (chỉ khi còn trong khu bắt giữ / buổi tối tuần tra chợ)
+ const catcherOn=catcher.active||G.t>=19;
+ if(catcherOn&&!p.onRoof){
+   if(catcher.state==='patrol'){
+     const wp=patrolPts[catcher.wp];
+     if(catcher.active){const d=Math.hypot(wp.x-catcher.x,wp.y-catcher.y);
+       if(d<16)catcher.wp=(catcher.wp+1)%patrolPts.length;
+       else{catcher.x+=(wp.x-catcher.x)/d*95*dt;catcher.y+=(wp.y-catcher.y)/d*95*dt}}
+     else{catcher.x=1050+Math.sin(performance.now()/4000)*260;catcher.y=520}
+     if(!p.hidden&&dist(p,catcher)<190){catcher.alert+=dt;
+       if(catcher.alert>.55){catcher.state='chase';toast('🧑‍🦱 Người bắt mèo thấy bạn! Chạy trốn vào bụi cây!',3);SFX.bad()}}
+     else catcher.alert=Math.max(0,catcher.alert-dt);
+   }else{const d=dist(p,catcher);
+     if(p.hidden||d>460){catcher.state='patrol';catcher.alert=0;toast('🤫 Cắt đuôi được rồi…')}
+     else{catcher.x+=(p.x-catcher.x)/d*225*dt;catcher.y+=(p.y-catcher.y)/d*225*dt;
+       if(d<42)caughtBy('Lưới chụp hụt trong gang tấc!')}}}
+ // bẫy
+ items.forEach(it=>{if(it.type==='trap'&&!it.used&&dist(p,it)<34&&!p.onRoof){
+   it.used=true;SFX.trap();G.shake=8;addSt('health',-10);addSt('energy',-18);
+   toast('🪤 Bẫy lồng sập! Bạn vùng vẫy thoát ra được, chân hơi đau. Nhớ tránh bẫy nhé!',4.5)}});
+ // ngủ khi quá khuya ở hiên cô Lan nếu đủ tin
+ if(G.quest===7&&G.trust>=3&&dist(p,{x:900,y:960})<90&&!G.events.lanSleep){
+   G.events.lanSleep=true;
+   choose('🏠 Hiên nhà cô Lan','Cô Lan mở hé cửa, đặt đệm ấm: “Vào ngủ trong nhà cho ấm nhé, Bánh Bao?”',[
+    {label:'💛 Vào nhà ngủ ấm áp',fn:()=>finishDay('lanHome')},
+    {label:'🐾 Ngủ ngoài hiên cho tự do',fn:()=>finishDay('box')}])}
+ if(G.toastT>0){G.toastT-=dt;if(G.toastT<=0)$('toast').style.opacity=0}
+ G.shake=Math.max(0,G.shake-dt*22);
+ updateHUD();
+}
+function updateHUD(){
+ const st=G.st;
+ [['Food',st.food],['Water',st.water],['Energy',st.energy],['Health',st.health]].forEach(([k,v])=>{
+   $('s'+k).style.width=v+'%';$('v'+k).textContent=Math.round(v);
+   $('s'+k).style.filter=v<25?'brightness(1.5) saturate(2)':''});
+ const hh=Math.floor(G.t),mm=Math.floor((G.t-hh)*60);
+ $('clockT').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+ $('clockP').textContent=phaseName(G.t)+(G.raining?' 🌧️':'');
+ const n=G.playing&&!G.paused?nearestInteract():null;
+ const pr=$('prompt');
+ if(G.p.hidden){pr.style.display='block';pr.textContent='🤫 Đang trốn — E / nút 🐾 để chui ra'}
+ else if(n){pr.style.display='block';pr.textContent='E / 🐾 '+n.label}
+ else pr.style.display='none';
+ $('actBtn').innerHTML=n?'🐾<br>'+(n.kind==='hide'?'TRỐN':n.kind==='npc'?'NÓI<br>CHUYỆN':'TƯƠNG<br>TÁC'):'🐾<br>TƯƠNG<br>TÁC';
+}
+/* Vẽ */
+function drawCat(x,y,dir,scale,col,hidden,step){
+ ctx.save();ctx.translate(x,y);ctx.scale(dir*scale,scale);
+ if(hidden)ctx.globalAlpha=.55;
+ const bob=Math.sin(step)*2;
+ ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(0,16,22,7,0,0,7);ctx.fill();
+ ctx.strokeStyle=col;ctx.lineWidth=7;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(-18,4+bob);ctx.quadraticCurveTo(-34,-8+bob,-30,-24+Math.sin(step*1.4)*4);ctx.stroke();
+ ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(0,2+bob,24,16,0,0,7);ctx.fill();
+ const leg=Math.sin(step)*7;
+ ctx.fillRect(-16,10,7,13+leg*.4);ctx.fillRect(9,10,7,13-leg*.4);
+ ctx.beginPath();ctx.arc(20,-8+bob,14,0,7);ctx.fill();
+ ctx.beginPath();ctx.moveTo(10,-18+bob);ctx.lineTo(13,-30+bob);ctx.lineTo(19,-19+bob);ctx.fill();
+ ctx.beginPath();ctx.moveTo(22,-19+bob);ctx.lineTo(28,-30+bob);ctx.lineTo(31,-17+bob);ctx.fill();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(25,-9+bob,3.4,0,7);ctx.fill();
+ ctx.fillStyle='#111';ctx.beginPath();ctx.arc(26,-9+bob,1.8,0,7);ctx.fill();
+ ctx.fillStyle='#f9a8d4';ctx.beginPath();ctx.arc(33,-4+bob,2.4,0,7);ctx.fill();
+ ctx.restore();
+}
+function draw(){
+ const p=G.p;
+ const camX=clamp(p.x-W/2,0,Math.max(0,WORLD.w-W)),camY=clamp(p.y-H/2,0,Math.max(0,WORLD.h-H));
+ ctx.save();
+ if(G.shake>0)ctx.translate(rnd(-G.shake,G.shake),rnd(-G.shake,G.shake));
+ ctx.translate(-camX,-camY);
+ ctx.fillStyle='#9fd8a8';ctx.fillRect(camX-20,camY-20,W+40,H+40);
+ zones.forEach(z=>{ctx.fillStyle=z.c;ctx.fillRect(z.x,z.y,z.w,z.h);
+   ctx.strokeStyle='rgba(255,255,255,.65)';ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.strokeRect(z.x,z.y,z.w,z.h);ctx.setLineDash([]);
+   ctx.font='900 21px system-ui';ctx.fillStyle='rgba(12,74,110,.75)';ctx.fillText(z.n,z.x+16,z.y+32)});
+ // vạch đường
+ ctx.fillStyle='#fde68a';for(let x=80;x<WORLD.w-60;x+=90)ctx.fillRect(x,1224,48,8);
+ // mái che / vùng an toàn mưa
+ if(G.raining)shelters.forEach(s=>{ctx.fillStyle='rgba(56,189,248,.16)';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill()});
+ solids.forEach(s=>{ctx.fillStyle='rgba(0,0,0,.15)';ctx.fillRect(s.x+5,s.y+7,s.w,s.h);
+   ctx.fillStyle=s.c;ctx.beginPath();ctx.roundRect(s.x,s.y,s.w,s.h,10);ctx.fill();
+   ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=3;ctx.stroke();
+   if(s.label){ctx.font='800 15px system-ui';ctx.fillStyle='rgba(255,255,255,.95)';ctx.textAlign='center';
+     ctx.fillText(s.label,s.x+s.w/2,s.y+s.h/2+5);ctx.textAlign='left'}});
+ trees.forEach(t=>{ctx.fillStyle='#7c4a21';ctx.fillRect(t.x-5,t.y,10,26);
+   ctx.fillStyle='#22c55e';ctx.beginPath();ctx.arc(t.x,t.y-8,t.r,0,7);ctx.fill();
+   ctx.fillStyle='#4ade80';ctx.beginPath();ctx.arc(t.x-t.r*.35,t.y-t.r*.45,t.r*.55,0,7);ctx.fill()});
+ hides.forEach(hd=>{ctx.font='44px system-ui';ctx.textAlign='center';
+   ctx.fillText(hd.box?'📦':'🌿',hd.x,hd.y+16);ctx.textAlign='left'});
+ items.forEach(it=>{if(it.used)return;
+   const bobY=Math.sin(performance.now()/350+it.x)*4;
+   ctx.fillStyle=it.type==='trap'?'rgba(239,68,68,.28)':'rgba(255,255,255,.75)';
+   ctx.beginPath();ctx.arc(it.x,it.y,27,0,7);ctx.fill();
+   ctx.font='34px system-ui';ctx.textAlign='center';ctx.fillText(it.e,it.x,it.y+12+bobY);ctx.textAlign='left';
+   if(it.type==='trap'){ctx.font='900 20px system-ui';ctx.fillStyle='#dc2626';ctx.fillText('⚠️',it.x+16,it.y-18)}});
+ if(!butterfly.caught){ctx.font='30px system-ui';ctx.fillText('🦋',butterfly.x-15,butterfly.y+10)}
+ npcs.forEach(n=>{ctx.font='42px system-ui';ctx.textAlign='center';ctx.fillText(n.e,n.x,n.y+14);ctx.textAlign='left';
+   ctx.font='800 13px system-ui';const w=ctx.measureText(n.n).width+14;
+   ctx.fillStyle='rgba(255,255,255,.88)';ctx.beginPath();ctx.roundRect(n.x-w/2,n.y-52,w,20,9);ctx.fill();
+   ctx.fillStyle='#0c4a6e';ctx.textAlign='center';ctx.fillText(n.n,n.x,n.y-38);ctx.textAlign='left'});
+ // chó
+ ctx.font='46px system-ui';ctx.fillText('🐕',dog.x-23,dog.y+16);
+ if(dog.state==='chase'){ctx.font='900 24px system-ui';ctx.fillStyle='#dc2626';ctx.fillText('💢',dog.x+12,dog.y-26)}
+ // người bắt mèo
+ if(catcher.active||G.t>=19){ctx.font='48px system-ui';ctx.fillText('🧑‍🦱',catcher.x-24,catcher.y+16);
+   ctx.font='30px system-ui';ctx.fillText('🥅',catcher.x+16,catcher.y+6);
+   if(catcher.alert>0||catcher.state==='chase'){ctx.font='900 26px system-ui';ctx.fillStyle='#dc2626';
+     ctx.fillText(catcher.state==='chase'?'❗':'❓',catcher.x-8,catcher.y-34)}}
+ // xe
+ cars.forEach(c=>{ctx.save();ctx.translate(c.x,c.y);ctx.scale(c.dir,1);
+   ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(0,20,58,12,0,0,7);ctx.fill();
+   ctx.fillStyle=c.c;ctx.beginPath();ctx.roundRect(-56,-20,112,40,14);ctx.fill();
+   ctx.fillStyle='#bae6fd';ctx.beginPath();ctx.roundRect(-26,-15,48,30,9);ctx.fill();
+   ctx.fillStyle='#111827';[-34,34].forEach(x=>{ctx.beginPath();ctx.arc(x,19,11,0,7);ctx.fill()});
+   ctx.fillStyle='#fef08a';ctx.beginPath();ctx.arc(54,-8,6,0,7);ctx.arc(54,10,6,0,7);ctx.fill();
+   ctx.restore()});
+ drawCat(p.x,p.y,p.dir,1.05,'#f59e0b',p.hidden,p.step);
+ ctx.font='900 14px system-ui';ctx.fillStyle='#92400e';ctx.textAlign='center';
+ ctx.fillText(p.onRoof?'🐱 Bánh Bao (trên mái)':'🐱 Bánh Bao',p.x,p.y-42);ctx.textAlign='left';
+ ctx.restore();
+ // ánh sáng theo giờ (đêm vẫn thấy đường)
+ const t=G.t;let dark=0;
+ if(t<6.5)dark=.32;else if(t>18)dark=clamp((t-18)/4,0,1)*.5;
+ if(dark>0){ctx.fillStyle='rgba(15,23,64,'+dark+')';ctx.fillRect(0,0,W,H);
+   const g=ctx.createRadialGradient(W/2,H/2,60,W/2,H/2,340);
+   g.addColorStop(0,'rgba(255,220,130,.30)');g.addColorStop(1,'rgba(255,220,130,0)');
+   ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+ if(G.raining){ctx.strokeStyle='rgba(186,230,253,.75)';ctx.lineWidth=2;ctx.beginPath();
+   for(let i=0;i<110;i++){const x=(i*97+performance.now()*.55)%W,y=(i*61+performance.now()*.95)%H;
+     ctx.moveTo(x,y);ctx.lineTo(x-7,y+22)}ctx.stroke()}
+ // mũi tên nhiệm vụ
+ const q=QUESTS[G.quest];
+ if(q&&G.playing){const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);
+   if(d>150){const a=Math.atan2(dy,dx),ax=W/2+Math.cos(a)*Math.min(W,H)*.34,ay=H/2+Math.sin(a)*Math.min(W,H)*.34;
+     ctx.save();ctx.translate(ax,ay);ctx.rotate(a);
+     ctx.fillStyle='#f59e0b';ctx.strokeStyle='#fff';ctx.lineWidth=3;
+     ctx.beginPath();ctx.moveTo(26,0);ctx.lineTo(-14,-15);ctx.lineTo(-6,0);ctx.lineTo(-14,15);ctx.closePath();ctx.fill();ctx.stroke();
+     ctx.restore();
+     ctx.font='900 13px system-ui';ctx.fillStyle='#92400e';ctx.textAlign='center';
+     ctx.fillText(Math.round(d/10)+'m',ax,ay+34);ctx.textAlign='left'}}
+ // minimap
+ const mw=150,mh=98,mx=W-mw-12,my=H-mh-96;
+ ctx.fillStyle='rgba(255,255,255,.88)';ctx.beginPath();ctx.roundRect(mx-4,my-4,mw+8,mh+8,10);ctx.fill();
+ zones.forEach(z=>{ctx.fillStyle=z.c;ctx.fillRect(mx+z.x/WORLD.w*mw,my+z.y/WORLD.h*mh,z.w/WORLD.w*mw,z.h/WORLD.h*mh)});
+ if(q){ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.arc(mx+q.x/WORLD.w*mw,my+q.y/WORLD.h*mh,5+Math.sin(performance.now()/200)*1.5,0,7);ctx.fill()}
+ ctx.fillStyle='#ea580c';ctx.beginPath();ctx.arc(mx+p.x/WORLD.w*mw,my+p.y/WORLD.h*mh,5,0,7);ctx.fill();
+ ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+}
+function loop(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+ if(G){update(dt);draw()}requestAnimationFrame(loop)}
+newGame();updateHUD();
+$('startBtn').onclick=()=>{audio();SFX.meow();$('menu').classList.add('hidden');
+ G.playing=true;G.paused=false;toast('🌅 Cửa lồng hé mở! Chạy về cổng phía đông, né người canh nhé!',4.5)};
+$('againBtn').onclick=()=>{$('endBox').classList.add('hidden');newGame();G.playing=true;G.paused=false;
+ toast('🌅 Một ngày mới lại bắt đầu. Lần này thử lựa chọn khác nhé!',4)};
+requestAnimationFrame(loop);
+window.__meoTest={get G(){return G},interact,finishDay,setQuest,choose};
+</script>
+</body></html>
